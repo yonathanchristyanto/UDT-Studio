@@ -1980,7 +1980,7 @@ body.has-pdf-preview:has(.udt-modal-backdrop) .pdf-pane { top: 0; z-index: 10010
             <b>BS Mid / BS End Tidak Diinjeksi atau Berada di File Terpisah</b>
             <ul style="margin:4px 0 0 18px;padding:0">
               <li><b>Jika tidak diinjeksi:</b> Kotak BS yang kosong (0/2) otomatis disembunyikan dan status standar tetap sah. Jika ada kotak kosong yang muncul, klik tombol <code>×</code> pada kotak <b>Bracketing Mid (BS Mid)</b> / <b>Bracketing End (BS End)</b> tersebut. Jika perlu menambah input manual, klik <b>+ Tambah BS Mid</b> / <b>+ Tambah BS End</b>.</li>
-              <li><b>Jika berada di file terpisah:</b> Ikuti aturan penamaan file khusus BS pada Bagian C lalu unggah di kotak produk yang sama. Aplikasi otomatis menggabungkan BS Mid/End tersebut ke kartu Standar Utama terkait beserta nilai <b>Dev. BS Mid</b> dan <b>Dev. BS End</b>.</li>
+              <li><b>Jika berada di file terpisah:</b> Ikuti aturan penamaan file khusus BS pada Bagian C lalu unggah di kotak produk yang sama. Aplikasi otomatis menggabungkan BS Mid/End tersebut ke kartu Standar Utama terkait beserta evaluasi <b>% Recovery BS Mid</b> dan <b>% Recovery BS End</b> terhadap rata-rata standar.</li>
             </ul>
           </li>
           <li style="margin-bottom:8px">
@@ -2012,10 +2012,9 @@ body.has-pdf-preview:has(.udt-modal-backdrop) .pdf-pane { top: 0; z-index: 10010
             <ul style="margin:4px 0 0 18px;padding:0">
               <li><b>Langkah 3 (Parameter &amp; Perhitungan):</b>
                 <ul style="margin:4px 0 4px 18px;padding:0">
-                  <li>Lengkapi <b>Media Disolusi</b>, <b>Identitas Produk Uji</b> dan <b>Identitas Produk Pembanding</b> (Nama Produk, Nomor Batch, Manufaktur / Produsen, MD / ED (Mfg &amp; Exp Date), Nama Analis, Tanggal Pengujian).</li>
-                  <li>Isi seluruh <b>Parameter Perhitungan Terpadu</b> (Label Claim (mg), Volume Media (mL), Volume Media Replace (mL), Faktor Pengenceran Standar, Faktor Pengenceran Sampel) dan <b>% Potensi WS</b>.</li>
-                  <li>Centang <b>Gunakan Koreksi Bobot Molekul (Mr)</b> hanya jika standar berbentuk garam sedangkan klaim etiket zat aktif bebas, lalu isi <b>Mr Bentuk Garam / Standar</b> dan <b>Mr Zat Aktif Bebas</b>.</li>
-                  <li>Isi <b>Bobot Penimbangan Baku Kerja / WS (mg)</b> pada semua kartu standar (gunakan <b>Set semua → Terapkan</b> bila seluruh penimbangan WS bernilai sama).</li>
+                  <li>Lengkapi <b>Media Disolusi</b>, <b>Identitas Produk Uji</b> dan <b>Identitas Produk Pembanding</b> (Nama Produk, Nomor Batch, Manufaktur, MD / ED, Nama Analis). <b>Tanggal Pengujian</b> diambil otomatis dari file PDF/CSV dan dipisahkan per media (menampilkan rentang tanggal jika &gt; 1 hari).</li>
+                  <li>Isi <b>Parameter Perhitungan Sampel</b> (Label Claim (mg), Volume Media (mL), Volume Media Replace (mL), Faktor Pengenceran Sampel).</li>
+                  <li>Pada setiap kartu <b>Standar Terdeteksi</b>, isi <b>Bobot WS Ditimbang (mg)</b>, <b>Faktor Pengenceran Standar</b>, <b>% Potensi WS</b>, serta centang <b>Gunakan Koreksi Bobot Molekul (Mr)</b> bila standar berbentuk garam (gunakan tombol <b>Samakan ke semua standar</b> bila seluruh standar memakai larutan induk/parameter WS yang sama).</li>
                 </ul>
               </li>
               <li><b>Langkah 4 (Hasil &amp; <i>f</i><sub>2</sub>):</b>
@@ -2100,10 +2099,10 @@ body.has-pdf-preview:has(.udt-modal-backdrop) .pdf-pane { top: 0; z-index: 10010
       </div>
     </div>
 
-    <!-- Parameter Perhitungan & Bobot WS -->
+    <!-- Parameter Perhitungan & Standar (WS) -->
     <div class="card" style="margin-bottom:16px">
       <div class="mhead" style="margin-bottom:12px">
-        <h2>Parameter Perhitungan &amp; Bobot WS</h2>
+        <h2>Parameter Perhitungan &amp; Baku Kerja (WS)</h2>
       </div>
       <div class="grid" id="pcalcCommon"></div>
       <div id="pwsBox"></div>
@@ -2195,9 +2194,20 @@ body.has-pdf-preview:has(.udt-modal-backdrop) .pdf-pane { top: 0; z-index: 10010
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function fmtDateEN(d){
   if(!d) return '';
-  const dt = (d instanceof Date) ? d : new Date(d+'T00:00:00');
-  if(isNaN(dt.getTime())) return String(d);
+  const s = String(d).trim();
+  if (/^\d{4}-\d{2}-\d{2}\s*[–-]\s*\d{4}-\d{2}-\d{2}$/.test(s)){
+    const parts = s.split(/\s*[–-]\s*/);
+    return fmtDateRangeEN([parts[0], parts[1]]);
+  }
+  const dt = (d instanceof Date) ? d : (/^\d{4}-\d{2}-\d{2}$/.test(s) ? new Date(s+'T00:00:00') : new Date(NaN));
+  if(isNaN(dt.getTime())) return s;
   return String(dt.getDate()).padStart(2,'0')+' '+MON_EN[dt.getMonth()]+' '+dt.getFullYear();
+}
+function fmtDateRangeEN(isoDates){
+  const uniq = [...new Set((isoDates || []).map(x => String(x || '').trim().slice(0, 10)).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x)))].sort();
+  if (!uniq.length) return '';
+  if (uniq.length === 1) return fmtDateEN(uniq[0]);
+  return `${fmtDateEN(uniq[0])} – ${fmtDateEN(uniq[uniq.length - 1])}`;
 }
 function normMedium(s){
   if (!s) return '';
@@ -3179,12 +3189,60 @@ function parseCaryPdfPages(pagesLines){
   return rows;
 }
 
-function parseHeaderMeta(text){
+function extractRunDatesFromText(text, dfHeader, fileName){
+  const found = new Set();
+  const addIso = (iso) => {
+    if (!iso || !/^20\d{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])$/.test(iso)) return;
+    found.add(iso);
+  };
+  const cleanText = String(text || '').replace(/(?:report\s+printed|print(?:ed)?\s+(?:on|date)|generated\s+(?:on|at))[^\r\n]*/gi, ' ');
+  const combinedWithTime = (dfHeader ? dfHeader + '\n' : '') + cleanText;
+
+  // Prioritas 1: Timestamp akuisisi lengkap (YYYY-MM-DD HH:MM atau YYYY-MM-DD HH-MM pada Data file & Injection Acquired Date)
+  const reWithTime = /\b(20\d{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01]))(?=[T\s_]+\d{1,2}[:-]\d{2})/g;
+  let m;
+  while ((m = reWithTime.exec(combinedWithTime)) !== null) addIso(m[1]);
+
+  // Prioritas 2: Tanggal ISO YYYY-MM-DD pada Data file atau isi dokumen
+  if (!found.size){
+    const reIso = /\b(20\d{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01]))\b/g;
+    const src = (dfHeader ? dfHeader + '\n' : '') + cleanText;
+    while ((m = reIso.exec(src)) !== null) addIso(m[1]);
+  }
+
+  // Prioritas 3: Format slash MM/DD/YYYY atau DD/MM/YYYY
+  if (!found.size){
+    const reSlash = /\b(\d{1,2})\/(\d{1,2})\/(20\d{2})\b/g;
+    while ((m = reSlash.exec(cleanText)) !== null){
+      const a = parseInt(m[1], 10), b = parseInt(m[2], 10), y = parseInt(m[3], 10);
+      let mo = a, dy = b;
+      if (a > 12 && b <= 12){ dy = a; mo = b; }
+      if (mo >= 1 && mo <= 12 && dy >= 1 && dy <= 31){
+        addIso(`${y}-${String(mo).padStart(2,'0')}-${String(dy).padStart(2,'0')}`);
+      }
+    }
+  }
+
+  // Prioritas 4: Fallback tanggal DDMMYY pada nama file (misal 220426 Lyrica MD Release 60'.pdf -> 2026-04-22)
+  if (!found.size && fileName){
+    const fnMatch = String(fileName).match(/(?:^|\D)(\d{2})(\d{2})(\d{2})(?:\D|$)/);
+    if (fnMatch){
+      const dd = parseInt(fnMatch[1], 10), mm = parseInt(fnMatch[2], 10);
+      if (dd >= 1 && dd <= 31 && mm >= 1 && mm <= 12){
+        addIso(`20${fnMatch[3]}-${String(mm).padStart(2,'0')}-${String(dd).padStart(2,'0')}`);
+      }
+    }
+  }
+
+  return [...found].sort();
+}
+
+function parseHeaderMeta(text, fileName){
   const g = (re) => { const m = text.match(re); return m ? m[1].trim() : null; };
-  const df = g(/Data file:\s*["']?([\s\S]+?\.dx)/i) || g(/Data file:\s*([^\r\n]+)/i) || g(/Batch name\s*[:\t]?\s*([^\r\n"]+)/i);
-  const op = g(/Acq\.\s*operator:[, \t]*([^\r\n]+?)(?:\s+Column name|\r|\n|$)/i) || g(/Operator\s*[:\t]?\s*([^\r\n"]+?)(?:\s*\(|\s+Instrument|\r|\n|$)/i);
-  const col = g(/Column name:[, \t]*([^\r\n]+?)(?:\s+Serial|\r|\n|$)/i);
-  const ser = g(/Serial\s*(?:Number|\\?#)?\s*[:=, \t]*([^\s,\r\n;]+)/i);
+  let df = g(/Data file:\s*["']?([\s\S]+?\.dx)/i) || g(/Data file:\s*([^\r\n]+)/i) || g(/Batch name\s*[:\t]?\s*([^\r\n"]+)/i);
+  let op = g(/Acq\.\s*operator:[, \t]*([^\r\n]+?)(?:\s+Column name|\r|\n|$)/i) || g(/Operator\s*[:\t]?\s*([^\r\n"]+?)(?:\s*\(|\s+Instrument|\r|\n|$)/i);
+  let col = g(/Column name:[, \t]*([^\r\n]+?)(?:\s+Serial|\r|\n|$)/i);
+  let ser = g(/Serial\s*(?:Number|\\?#)?\s*[:=, \t]*([^\s,\r\n;]+)/i);
   let cmp = g(/(?:Compound|Compound Name)[:\s]+([A-Za-z0-9 _+-]+?)(?:\s+(?:Sample Name|Name\b)|\r|\n|$)/i);
   if (!cmp){
     for (const mName of text.matchAll(/\bName:\s*([A-Za-z0-9][A-Za-z0-9 _+-]{1,50}?)(?=\s+(?:Name\b|RT\b|Area\b|Sample\s+Name\b|Peak\b|Injection\b|Acq\.)|\r|\n|$)/ig)){
@@ -3194,30 +3252,34 @@ function parseHeaderMeta(text){
       break;
     }
   }
+  const headLines = text.split(/\r?\n/).slice(0, 15);
+  for (const hl of headLines){
+    const parts = hl.split(/[;,\t]/).map(s => s.trim().replace(/^"|"$/g, ''));
+    if (parts.length >= 2 && parts[1]){
+      const k = parts[0].toLowerCase();
+      if (!op && /acq.*operator|^operator$/i.test(k)) op = parts[1];
+      if (!col && /column\s*name|^column$/i.test(k)) col = parts[1];
+      if (!ser && /serial/i.test(k)) ser = parts[1];
+      if (!cmp && /compound/i.test(k)) cmp = parts[1];
+      if (!df && /data\s*file/i.test(k)) df = parts[1];
+    }
+  }
   if (!cmp && df){
     const mCmp = df.match(/\\([^\\]+?\s+\d+\s*(?:mg|g|mcg|ml))\b/i) || df.match(/Sampel UDT\s+([^\\\/]+?)\s+MD/i);
     if (mCmp) cmp = mCmp[1].replace(/^\d{6}[\s_-]+/, '').trim();
   }
-  const mDate = (df || text).match(/(\d{4}-\d{2}-\d{2})/) || text.match(/(\d{1,2}\/\d{1,2}\/\d{4})/);
-  let runDate = null;
-  if (mDate){
-    if (mDate[1].includes('/')){
-      const parts = mDate[1].split('/');
-      const m = parseInt(parts[0], 10), d = parseInt(parts[1], 10), y = parseInt(parts[2], 10);
-      runDate = `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-    } else {
-      runDate = mDate[1];
-    }
-  }
+  const runDates = extractRunDatesFromText(text, df, fileName);
+  const runDate = runDates[0] || null;
   return {
     operator: op ? op.replace(/^[\"']|[\"']$/g,'').replace(/^Andev\\Andev\\/i,'').trim() : null,
     column: col ? col.replace(/^[\"']|[\"']$/g,'').trim() : null,
     serial: ser ? ser.replace(/^[\"']|[\"']$/g,'').trim() : null,
     compound: cmp ? cmp.replace(/^[\"']|[\"']$/g,'').trim() : null,
     runDate: runDate,
+    runDates: runDates,
   };
 }
-function parsePdfText(pagesLines){
+function parsePdfText(pagesLines, fileName){
   const all = pagesLines.flat();
   const fullText = all.join(' ');
   let rows = [];
@@ -3233,7 +3295,7 @@ function parsePdfText(pagesLines){
     rows = parseRowsFromLines(all);
     if (!rows.length){ rows = parseRowsFromStream(fullText); mode = 'stream'; }
   }
-  return {rows, meta: parseHeaderMeta(fullText), mode};
+  return {rows, meta: parseHeaderMeta(fullText, fileName), mode};
 }
 
 // --- CSV parser (mulai baca data dari baris 11 / indeks 10 pada file CSV CDS) ---
@@ -3583,14 +3645,16 @@ function buildUnifiedModel(injections, fileMetaMap){
       m = applyMediaAlias(m) || m;
       if (m === '__ignore__') continue;
       if (!rawStdByMed[m]) rawStdByMed[m] = [];
-      const fMeta = fileMetaMap[inj.file] || {};
+      const fMeta = fileMetaMap[(inj.role || 'test') + '::' + inj.file] || fileMetaMap[inj.file] || {};
+      const eDates = Array.isArray(fMeta.runDates) && fMeta.runDates.length ? [...fMeta.runDates] : (fMeta.runDate ? [fMeta.runDate] : []);
       rawStdByMed[m].push({
         type: c.type,
         role: inj.role || 'test',
         area: inj.area,
         rt: inj.rt,
         file: inj.file || 'Manual',
-        runDate: fMeta.runDate || null,
+        runDate: fMeta.runDate || eDates[0] || null,
+        runDates: eDates,
         name: inj.name
       });
     }
@@ -3602,7 +3666,8 @@ function buildUnifiedModel(injections, fileMetaMap){
     const fileGroups = {};
     for (const e of entries){
       const fgKey = (e.role || 'test') + '::' + e.file;
-      const fg = fileGroups[fgKey] || (fileGroups[fgKey] = {file: e.file, role: e.role, runDate: e.runDate, std:[], bsMid:[], bsEnd:[]});
+      const fg = fileGroups[fgKey] || (fileGroups[fgKey] = {file: e.file, role: e.role, runDate: e.runDate, runDates: [...(e.runDates || [])], std:[], bsMid:[], bsEnd:[]});
+      (e.runDates || []).forEach(d => { if (d && !fg.runDates.includes(d)) fg.runDates.push(d); });
       const maxCap = e.type === 'std' ? 5 : 2;
       if (fg[e.type].length < maxCap){
         fg[e.type].push(e.area);
@@ -3655,6 +3720,8 @@ function buildUnifiedModel(injections, fileMetaMap){
         orphan.bsEnd.forEach(a => { if (bestAnchor.bsEnd.length < 2) bestAnchor.bsEnd.push(a); });
         bestAnchor.mergedFiles = bestAnchor.mergedFiles || [bestAnchor.file];
         if (!bestAnchor.mergedFiles.includes(orphan.file)) bestAnchor.mergedFiles.push(orphan.file);
+        bestAnchor.runDates = bestAnchor.runDates || (bestAnchor.runDate ? [bestAnchor.runDate] : []);
+        (orphan.runDates || []).forEach(d => { if (d && !bestAnchor.runDates.includes(d)) bestAnchor.runDates.push(d); });
       }
     }
 
@@ -3665,13 +3732,17 @@ function buildUnifiedModel(injections, fileMetaMap){
       const roleKey = a.role || 'test';
       const omitMidKey = m + '|' + roleKey + '|' + fileNames + '|mid';
       const omitEndKey = m + '|' + roleKey + '|' + fileNames + '|end';
+      const sortedDates = [...new Set([...(a.runDates || []), ...(a.runDate ? [a.runDate] : [])].filter(Boolean))].sort();
+      const dispRange = sortedDates.length > 1 ? `${sortedDates[0]} – ${sortedDates[sortedDates.length - 1]}` : (sortedDates[0] || a.runDate || null);
       return {
         id: 'std_' + m.replace(',','_') + '_' + roleKey + '_' + (idx+1),
         medium: m,
         role: roleKey,
         file: fileNames,
         sourceFiles: a.mergedFiles ? [...a.mergedFiles] : [a.file],
-        runDate: a.runDate,
+        runDate: sortedDates[0] || a.runDate || null,
+        runDates: sortedDates,
+        runDateRange: dispRange,
         name: `Standar ${(m.toLowerCase()==='air'||m.toLowerCase()==='release'||m.toLowerCase()==='rilis') ? m : ('pH ' + m)} (${fileNames})`,
         std: a.std,
         bsMid: omitMap[omitMidKey] ? [] : a.bsMid,
@@ -3715,7 +3786,8 @@ function buildUnifiedModel(injections, fileMetaMap){
         file: inj.file
       });
       const k = c.vessel + '|' + c.time;
-      const fMeta = fileMetaMap[inj.file] || {};
+      const fMeta = fileMetaMap[(inj.role || 'test') + '::' + inj.file] || fileMetaMap[inj.file] || {};
+      const cellDates = Array.isArray(fMeta.runDates) && fMeta.runDates.length ? [...fMeta.runDates] : (fMeta.runDate ? [fMeta.runDate] : []);
       if (!B.cellCandidates[k]) B.cellCandidates[k] = [];
       const fnNorm = inj.file || 'Manual';
       B.cellCandidates[k].push({
@@ -3726,7 +3798,8 @@ function buildUnifiedModel(injections, fileMetaMap){
         rt: inj.rt,
         name: inj.name,
         file: fnNorm,
-        runDate: fMeta.runDate || ''
+        runDate: fMeta.runDate || cellDates[0] || '',
+        runDates: cellDates
       });
       const isExactDup = B.rawInjections.some(r => r.file === fnNorm && r.vessel === c.vessel && r.time === c.time && r.area === inj.area);
       if (!isExactDup){
@@ -3739,7 +3812,8 @@ function buildUnifiedModel(injections, fileMetaMap){
           rt: inj.rt,
           name: inj.name,
           file: fnNorm,
-          runDate: fMeta.runDate || ''
+          runDate: fMeta.runDate || cellDates[0] || '',
+          runDates: cellDates
         });
       }
     } else if (c.type === 'other'){
@@ -3905,15 +3979,20 @@ function checkMediumValidation(M, stdSets){
   } else {
     stdSets.forEach(s => {
       const sVals = fin(s.std).slice(0, 5);
+      const stdM = mean(sVals);
       const bmM = fin(s.bsMid).slice(0, 2);
       const beM = fin(s.bsEnd).slice(0, 2);
+      const bmRec = (bmM.length >= 1 && stdM > 0) ? (mean(bmM) / stdM * 100) : NaN;
+      const beRec = (beM.length >= 1 && stdM > 0) ? (mean(beM) / stdM * 100) : NaN;
       const sOk = sVals.length >= 5;
       const bmPartial = bmM.length > 0 && bmM.length < 2;
       const bePartial = beM.length > 0 && beM.length < 2;
-      const lvl = !sOk ? 'err' : ((bmPartial || bePartial) ? 'warn' : 'ok');
+      const bmOut = bmM.length > 0 && isFinite(bmRec) && (bmRec < 98.0 || bmRec > 102.0);
+      const beOut = beM.length > 0 && isFinite(beRec) && (beRec < 98.0 || beRec > 102.0);
+      const lvl = !sOk ? 'err' : ((bmPartial || bePartial || bmOut || beOut) ? 'warn' : 'ok');
       const parts = [`Std ${sVals.length}/5`];
-      if (bmM.length > 0) parts.push(`BS Mid ${bmM.length}/2`);
-      if (beM.length > 0) parts.push(`BS End ${beM.length}/2`);
+      if (bmM.length > 0) parts.push(`BS Mid ${bmM.length}/2${isFinite(bmRec) ? ' (Recovery ' + fmt(bmRec, 2) + '%)' : ''}`);
+      if (beM.length > 0) parts.push(`BS End ${beM.length}/2${isFinite(beRec) ? ' (Recovery ' + fmt(beRec, 2) + '%)' : ''}`);
       if (bmM.length === 0 && beM.length === 0) parts.push('tanpa BS Mid/End');
       add('std:'+s.id, lvl, `${s.name}: ${parts.join(', ')}`);
     });
@@ -4083,27 +4162,53 @@ function getBatchUsedStdGroups(mId, B, role, stdSets){
   }));
 }
 
-function buildCalcStdSpec(mId, B, role, stdSets, paramsObj){
-  const wsMap = (typeof S !== 'undefined' && S && S.wsWeights) ? S.wsWeights : {};
-  const wsOf = (sObj) => {
-    if (sObj && wsMap[sObj.id] !== undefined && wsMap[sObj.id] !== null && isFinite(toNum(wsMap[sObj.id]))){
-      return toNum(wsMap[sObj.id]);
+function resolveStdCalcParams(sObj, paramsObj){
+  const hasS = typeof S !== 'undefined' && S;
+  const spMap = (hasS && S.stdParams) ? S.stdParams : {};
+  const wsMap = (hasS && S.wsWeights) ? S.wsWeights : {};
+  const sp = (sObj && sObj.id && spMap[sObj.id]) ? spMap[sObj.id] : {};
+  const pickPos = (...vals) => {
+    for (const v of vals){
+      if (v !== undefined && v !== null && v !== '' && isFinite(toNum(v)) && toNum(v) > 0) return toNum(v);
     }
-    return (paramsObj && paramsObj.wsDefault !== undefined) ? paramsObj.wsDefault : null;
+    return null;
   };
+  const ws = pickPos(sp.ws, sObj && wsMap[sObj.id], paramsObj && paramsObj.ws, paramsObj && paramsObj.wsDefault);
+  const dilStd = pickPos(sp.dilStd, paramsObj && paramsObj.dilStd);
+  const pctWS = pickPos(sp.pctWS, paramsObj && paramsObj.pctWS);
+  const hasExplicitUseMr = sp.useMr !== undefined;
+  const fallbackUseMr = Boolean((hasS && S.useMr) || (paramsObj && ((paramsObj.mrCa && Number(paramsObj.mrCa) !== 1) || (paramsObj.mr && Number(paramsObj.mr) !== 1))));
+  const useMr = hasExplicitUseMr ? Boolean(sp.useMr) : fallbackUseMr;
+  const mrCa = useMr ? (pickPos(sp.mrCa, paramsObj && paramsObj.mrCa) || 1) : 1;
+  const mr = useMr ? (pickPos(sp.mr, paramsObj && paramsObj.mr) || 1) : 1;
+  return { ws, dilStd, pctWS, useMr, mrCa, mr };
+}
+
+function buildCalcStdSpec(mId, B, role, stdSets, paramsObj){
   const usedGroups = getBatchUsedStdGroups(mId, B, role, stdSets);
   const byVessel = {};
   usedGroups.forEach(ug => {
-    const wsVal = wsOf(ug.stdSet);
+    const sp = resolveStdCalcParams(ug.stdSet, paramsObj);
     (ug.vessels || []).forEach(v => {
-      byVessel[v] = { stdSet: ug.stdSet, ws: wsVal, file: ug.file, runDate: ug.runDate };
+      byVessel[v] = {
+        stdSet: ug.stdSet,
+        ws: sp.ws,
+        dilStd: sp.dilStd,
+        pctWS: sp.pctWS,
+        mrCa: sp.mrCa,
+        mr: sp.mr,
+        file: ug.file,
+        runDate: ug.runDate
+      };
     });
   });
   const defaultStd = (usedGroups[0] && usedGroups[0].stdSet) || resolveBatchFileStdSet(mId, B ? B.name : '', role, stdSets, B ? B.file : '', '');
+  const defaultStdParams = resolveStdCalcParams(defaultStd, paramsObj);
   return {
     isSpec: true,
     defaultStd,
-    defaultWs: wsOf(defaultStd),
+    defaultWs: defaultStdParams.ws,
+    defaultStdParams,
     byVessel,
     usedGroups
   };
@@ -4116,7 +4221,15 @@ function calcBatchWithStdMapping(mId, M, batchName, role, paramsObj){
   if (!B) return null;
   const stdSets = (typeof S !== 'undefined' && S && S.model && S.model.standardSets && S.model.standardSets[mId]) || [];
   const spec = buildCalcStdSpec(mId, B, role, stdSets, paramsObj);
-  return calcBatchProfile(M, B, { ...paramsObj, ws: spec.defaultWs }, spec);
+  const dp = spec.defaultStdParams || {};
+  return calcBatchProfile(M, B, {
+    ...paramsObj,
+    ws: dp.ws !== null && dp.ws !== undefined ? dp.ws : paramsObj?.ws,
+    dilStd: dp.dilStd !== null && dp.dilStd !== undefined ? dp.dilStd : paramsObj?.dilStd,
+    pctWS: dp.pctWS !== null && dp.pctWS !== undefined ? dp.pctWS : paramsObj?.pctWS,
+    mrCa: dp.mrCa !== null && dp.mrCa !== undefined ? dp.mrCa : (paramsObj?.mrCa ?? 1),
+    mr: dp.mr !== null && dp.mr !== undefined ? dp.mr : (paramsObj?.mr ?? 1)
+  }, spec);
 }
 
 // --- Kalkulasi Profil Disolusi Aman ---
@@ -4176,16 +4289,24 @@ function calcBatchProfile(M, B, p, stdSetOrSpec){
     const stdRsdV = (stV.length >= 2 && stdMeanV > 0) ? (sdev(stV) / stdMeanV * 100) : NaN;
     const wsRaw = isSpec ? ve.ws : fallbackWs;
     const wsNumV = (wsRaw !== null && wsRaw !== undefined && isFinite(toNum(wsRaw)) && toNum(wsRaw) > 0) ? toNum(wsRaw) : NaN;
+    const dilStdV = (isSpec && ve.dilStd !== undefined && ve.dilStd !== null && isFinite(toNum(ve.dilStd)) && toNum(ve.dilStd) > 0) ? toNum(ve.dilStd) : dilStd;
+    const pctWSV = (isSpec && ve.pctWS !== undefined && ve.pctWS !== null && isFinite(toNum(ve.pctWS)) && toNum(ve.pctWS) > 0) ? toNum(ve.pctWS) : pctWS;
+    const mrCaV = (isSpec && ve.mrCa !== undefined && ve.mrCa !== null && isFinite(toNum(ve.mrCa)) && toNum(ve.mrCa) > 0) ? toNum(ve.mrCa) : mrCa;
+    const mrV = (isSpec && ve.mr !== undefined && ve.mr !== null && isFinite(toNum(ve.mr)) && toNum(ve.mr) > 0) ? toNum(ve.mr) : mr;
 
     if (stV.length && stdMeanV > 0) validStdCount++;
 
-    vesselStdInfo[v] = { stdSet: sObj, wsWeight: wsNumV, stdMean: stdMeanV, stdRSD: stdRsdV, file: ve.file || '' };
+    vesselStdInfo[v] = { stdSet: sObj, wsWeight: wsNumV, dilStd: dilStdV, pctWS: pctWSV, mrCa: mrCaV, mr: mrV, stdMean: stdMeanV, stdRSD: stdRsdV, file: ve.file || '' };
     if (sObj){
       if (!stdGroupMap[sObj.id]){
         stdGroupMap[sObj.id] = {
           stdSet: sObj,
           vessels: [],
           wsWeight: wsNumV,
+          dilStd: dilStdV,
+          pctWS: pctWSV,
+          mrCa: mrCaV,
+          mr: mrV,
           stdMean: stV.length && stdMeanV > 0 ? stdMeanV : NaN,
           stdRSD: stdRsdV
         };
@@ -4194,9 +4315,9 @@ function calcBatchProfile(M, B, p, stdSetOrSpec){
       stdGroupMap[sObj.id].vessels.push(v);
     }
 
-    const kV = (!stV.length || stdMeanV <= 0 || !isFinite(wsNumV) || !isFinite(lc) || !isFinite(dilStd) || !isFinite(dilSample) || !isFinite(volMedia) || !isFinite(pctWS))
+    const kV = (!stV.length || stdMeanV <= 0 || !isFinite(wsNumV) || !isFinite(lc) || !isFinite(dilStdV) || !isFinite(dilSample) || !isFinite(volMedia) || !isFinite(pctWSV))
       ? NaN
-      : (wsNumV / lc) * (dilSample / dilStd) * (mr / mrCa) * pctWS / stdMeanV;
+      : (wsNumV / lc) * (dilSample / dilStdV) * (mrV / mrCaV) * pctWSV / stdMeanV;
 
     const raw = times.map(t => (B.cells[v+'|'+t] ? B.cells[v+'|'+t].area * kV : NaN));
     const corr = []; let cum = 0;
@@ -4387,7 +4508,11 @@ function buildTabWrites(a){
   const calcF = (col,i) => {
     const ov = a.vesselStdOverrides && a.vesselStdOverrides[i];
     if (ov && ov.isCustom && isFinite(ov.stdMean) && ov.stdMean > 0 && isFinite(ov.ws) && ov.ws > 0){
-      return `=(${col}${21+i}/${Number(ov.stdMean.toFixed(6))})*(${Number(ov.ws)}/$E$14)*($E$16/$E$15)*($M$18/$M$17)*($M$16)`;
+      const dStdExpr = (isFinite(ov.dilStd) && ov.dilStd > 0 && ov.dilStd !== P.dilStd) ? Number(ov.dilStd) : '$E$15';
+      const pctExpr = (isFinite(ov.pctWS) && ov.pctWS > 0 && ov.pctWS !== P.pctWS) ? Number(ov.pctWS) : '$M$16';
+      const mrCaExpr = (isFinite(ov.mrCa) && ov.mrCa > 0 && ov.mrCa !== P.mrCa) ? Number(ov.mrCa) : '$M$17';
+      const mrExpr = (isFinite(ov.mr) && ov.mr > 0 && ov.mr !== P.mr) ? Number(ov.mr) : '$M$18';
+      return `=(${col}${21+i}/${Number(ov.stdMean.toFixed(6))})*(${Number(ov.ws)}/$E$14)*($E$16/${dStdExpr})*(${mrExpr}/${mrCaExpr})*(${pctExpr})`;
     }
     return `=(${col}${21+i}/$M$27)*($N$22/$E$14)*($E$16/$E$15)*($M$18/$M$17)*($M$16)`;
   };
@@ -4512,6 +4637,8 @@ const S = {
   stdMapping:{}, stdMappingByFile:{}, manualStdMapping:{}, splitSharedMap:{},
   omittedBracketing:{}, manualBracketingOpen:{},
   wsWeights:{},
+  stdParams:{}, // s.id -> { ws, dilStd, pctWS, useMr, mrCa, mr }
+  mediaRunDates:{ test:{}, ref:{} }, // override manual tanggal per media & role
   condParams:{
     api:'',
     apparatusPreset:'',
@@ -4608,6 +4735,8 @@ function resetAllParams(){
   Object.assign(S.refParams, { product:'', batch:'', manufacturer:'', mdEd:'', analyst:'', runDate:'', ...DEF_CALC });
   Object.assign(S.condParams, { api:'', apparatusPreset:'', apparatus:'', instrumentPreset:'', instrument:'', rpm:'', methodRef:'' });
   S.wsWeights = {};
+  S.stdParams = {};
+  S.mediaRunDates = { test:{}, ref:{} };
   S.useMr = false;
   store();
   renderParams();
@@ -4618,6 +4747,81 @@ function todayISO(){ const d=new Date(); return d.getFullYear()+'-'+String(d.get
 function suggestedDate(){
   const ds = [...S.testFiles, ...S.refFiles].map(f => f.meta && f.meta.runDate).filter(Boolean).sort();
   return ds[0] || '';
+}
+
+function getAutoMediaDatesISO(mId, role){
+  if (!S.model || !S.model.media || !S.model.media[mId]) return [];
+  const rKey = role === 'ref' ? 'ref' : 'test';
+  const M = S.model.media[mId];
+  const batchDict = rKey === 'ref' ? M.refBatches : M.testBatches;
+  const roleFiles = (rKey === 'ref' ? S.refFiles : S.testFiles).filter(f => !isFileIgnored(rKey, f.name));
+  const byName = {};
+  roleFiles.forEach(f => { byName[f.name] = f; });
+
+  const dateSet = new Set();
+  const activeFileNames = new Set();
+  const addIso = (d) => {
+    const s = String(d || '').trim().slice(0, 10);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s) && s !== '9999-99-99') dateSet.add(s);
+  };
+
+  Object.values(batchDict || {}).forEach(B => {
+    const cells = Object.values(B && B.cells ? B.cells : {});
+    if (cells.length){
+      cells.forEach(cell => {
+        if (!cell) return;
+        if (cell.file && cell.file !== 'Manual') activeFileNames.add(cell.file);
+        if (Array.isArray(cell.runDates) && cell.runDates.length) cell.runDates.forEach(addIso);
+        else if (cell.runDate) addIso(cell.runDate);
+      });
+    } else if (B && B.file && B.file !== 'Manual'){
+      activeFileNames.add(B.file);
+    }
+  });
+
+  activeFileNames.forEach(fn => {
+    const fEntry = byName[fn];
+    if (fEntry && fEntry.meta){
+      const rds = Array.isArray(fEntry.meta.runDates) && fEntry.meta.runDates.length
+        ? fEntry.meta.runDates
+        : (fEntry.meta.runDate ? [fEntry.meta.runDate] : []);
+      rds.forEach(addIso);
+    } else {
+      const ck = getFileChronoKey(fn, '');
+      if (ck !== '9999-99-99') addIso(ck);
+    }
+  });
+
+  // Fallback: jika file sampel belum memuat tanggal tetapi standar media terkait memuat tanggal akuisisi
+  if (!dateSet.size && Object.keys(batchDict || {}).length > 0){
+    const stdSets = S.model.standardSets[mId] || [];
+    Object.values(batchDict).forEach(B => {
+      getBatchUsedStdGroups(mId, B, rKey, stdSets).forEach(g => {
+        const s = g.stdSet;
+        if (!s) return;
+        if (Array.isArray(s.runDates) && s.runDates.length) s.runDates.forEach(addIso);
+        else if (s.runDate) addIso(s.runDate);
+      });
+    });
+  }
+
+  return [...dateSet].sort();
+}
+
+function getAutoMediaDateDisplay(mId, role){
+  return fmtDateRangeEN(getAutoMediaDatesISO(mId, role));
+}
+
+function getEffectiveMediaDateStr(mId, role){
+  const rKey = role === 'ref' ? 'ref' : 'test';
+  if (S.mediaRunDates && S.mediaRunDates[rKey] && S.mediaRunDates[rKey][mId] !== undefined){
+    return String(S.mediaRunDates[rKey][mId]).trim();
+  }
+  const autoDisp = getAutoMediaDateDisplay(mId, rKey);
+  if (autoDisp) return autoDisp;
+  const pObj = rKey === 'ref' ? S.refParams : S.testParams;
+  if (pObj && pObj.runDate) return fmtDateEN(pObj.runDate);
+  return '';
 }
 
 // ===================== Navigasi =====================
@@ -4671,7 +4875,7 @@ async function readPdf(file, role){
     const tc=await pg.getTextContent();
     pages.push(itemsToLines(tc.items));
   }
-  const r=parsePdfText(pages);
+  const r=parsePdfText(pages, file.name);
   const rawText=pages.map(lines=>lines.join('\n')).join('\n\n');
   const blobUrl=(typeof URL!=='undefined' && typeof URL.createObjectURL==='function') ? URL.createObjectURL(file) : '';
   return {role, kind:'pdf', name:file.name, blobUrl, rows:r.rows, meta:r.meta, mode:r.mode, pages:doc.numPages, rawText};
@@ -4680,7 +4884,7 @@ async function readPdf(file, role){
 function textEntry(name, text, role, isPaste=false){
   const lines=text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
   const pr=parseRowsFromLines(lines);
-  const meta=parseHeaderMeta(text);
+  const meta=parseHeaderMeta(text, isPaste ? '' : name);
   if(pr.length>=3 && pr.length>=lines.length*0.5) return {role, kind:'text', name, rawText:text, rows:pr, meta};
   let parsed=parseCSV(text, isPaste ? 1 : 11);
   let map=guessCSVColumns(parsed.header);
@@ -4803,7 +5007,9 @@ async function tryAiTableFallback(entry, onProgress){
       if (!entry.meta.compound && res.meta.compound) entry.meta.compound = String(res.meta.compound).trim();
       if (!entry.meta.operator && res.meta.operator) entry.meta.operator = String(res.meta.operator).trim();
       if (!entry.meta.runDate && /^\d{4}-\d{2}-\d{2}$/.test(String(res.meta.runDate || '').trim())){
-        entry.meta.runDate = String(res.meta.runDate).trim();
+        const dAi = String(res.meta.runDate).trim();
+        entry.meta.runDate = dAi;
+        if (!Array.isArray(entry.meta.runDates) || !entry.meta.runDates.length) entry.meta.runDates = [dAi];
       }
     }
     return true;
@@ -5110,6 +5316,8 @@ function removeFile(id, role){
     S.splitSharedMap = {};
     S.omittedBracketing = {};
     S.manualBracketingOpen = {};
+    S.stdParams = {};
+    S.mediaRunDates = { test:{}, ref:{} };
   }
   S.lastSkippedSig = '';
   S.manualStdMapping = {};
@@ -5151,6 +5359,8 @@ function clearRoleFiles(role){
     S.splitSharedMap = {};
     S.omittedBracketing = {};
     S.manualBracketingOpen = {};
+    S.stdParams = {};
+    S.mediaRunDates = { test:{}, ref:{} };
   }
   S.lastSkippedSig = '';
   S.manualStdMapping = {};
@@ -5201,7 +5411,11 @@ function renderFileList(boxEl, files, role){
       if (f.kind === 'pdf') subParts.push(`PDF · ${f.pages} hal`);
       else if (f.kind === 'csv') subParts.push(`CSV · baris ${f.parsed?.startRow || 11}`);
       else subParts.push(f.wasCsv ? 'CSV' : 'Teks');
-      if (f.meta && f.meta.runDate) subParts.push(f.meta.runDate);
+      if (f.meta){
+        const rds = Array.isArray(f.meta.runDates) && f.meta.runDates.length ? f.meta.runDates : (f.meta.runDate ? [f.meta.runDate] : []);
+        if (rds.length > 1) subParts.push(`${rds[0]} – ${rds[rds.length - 1]}`);
+        else if (rds.length === 1) subParts.push(rds[0]);
+      }
     }
 
     const infoLeft = h('div', { class: 'file-info' },
@@ -5286,6 +5500,7 @@ function rebuild(){
   const collect = (files, role) => {
     for(const f of files){
       fileMetaMap[f.name] = f.meta || {};
+      fileMetaMap[role + '::' + f.name] = f.meta || {};
       for(const r of fileRows(f)){
         allInjections.push({...r, file:f.name, role});
         const cls = classifyName(r.name, f.name, role);
@@ -5340,6 +5555,10 @@ function rebuild(){
     sets.forEach(s => {
       if(S.wsWeights[s.id] === undefined) {
         S.wsWeights[s.id] = null;
+      }
+      S.stdParams = S.stdParams || {};
+      if(!S.stdParams[s.id]) {
+        S.stdParams[s.id] = { ws: S.wsWeights[s.id], dilStd: null, pctWS: null, useMr: undefined, mrCa: 1, mr: 1 };
       }
     });
   }
@@ -5552,14 +5771,14 @@ function computeStdDisplayStats(s){
 
   const bsMidVals = fin(s.bsMid).slice(0, 2);
   const bsMidM = mean(bsMidVals);
-  const bsMidDev = (bsMidVals.length >= 1 && stdM > 0) ? (Math.abs(bsMidM - stdM) / stdM * 100) : NaN;
-  const bsMidSigned = (bsMidVals.length >= 1 && stdM > 0) ? ((bsMidM - stdM) / stdM * 100) : NaN;
+  const bsMidRec = (bsMidVals.length >= 1 && stdM > 0) ? (bsMidM / stdM * 100) : NaN;
+  const isBsMidOk = isFinite(bsMidRec) && bsMidRec >= 98.0 && bsMidRec <= 102.0;
 
   const bsEndVals = fin(s.bsEnd).slice(0, 2);
   const bsEndM = mean(bsEndVals);
-  const bsEndDev = (bsEndVals.length >= 1 && stdM > 0) ? (Math.abs(bsEndM - stdM) / stdM * 100) : NaN;
-  const bsEndSigned = (bsEndVals.length >= 1 && stdM > 0) ? ((bsEndM - stdM) / stdM * 100) : NaN;
-  return { stdVals, stdM, stdSd, stdRsd, isStdOk, bsMidVals, bsMidM, bsMidDev, bsMidSigned, bsEndVals, bsEndM, bsEndDev, bsEndSigned };
+  const bsEndRec = (bsEndVals.length >= 1 && stdM > 0) ? (bsEndM / stdM * 100) : NaN;
+  const isBsEndOk = isFinite(bsEndRec) && bsEndRec >= 98.0 && bsEndRec <= 102.0;
+  return { stdVals, stdM, stdSd, stdRsd, isStdOk, bsMidVals, bsMidM, bsMidRec, isBsMidOk, bsEndVals, bsEndM, bsEndRec, isBsEndOk };
 }
 
 function renderMediumSection(id){
@@ -5659,19 +5878,19 @@ function renderMediumSection(id){
         stdAvgEl.textContent = stD.stdM > 0 ? `Rerata: ${fmt(stD.stdM, 2)}` : '';
         midMetaWrap.innerHTML = '';
         if (stD.bsMidM > 0) midMetaWrap.append(h('span',{class:'small muted'},`Rerata: ${fmt(stD.bsMidM, 2)}`));
-        if (isFinite(stD.bsMidDev)){
+        if (isFinite(stD.bsMidRec)){
           midMetaWrap.append(h('span',{
-            class:'badge info', style:'font-size:10.5px;padding:1px 6px',
-            title:`Deviasi rata-rata BS Mid terhadap Std Utama (${stD.bsMidSigned >= 0 ? '+' : ''}${fmt(stD.bsMidSigned, 2)}%)`
-          }, `Dev: ${fmt(stD.bsMidDev, 2)}%`));
+            class:'badge ' + (stD.isBsMidOk ? 'ok' : 'warn'), style:'font-size:10.5px;padding:1px 6px',
+            title:`% Recovery rata-rata BS Mid terhadap rata-rata Standar Utama (keberterimaan: 98,0% – 102,0%)`
+          }, `Recovery: ${fmt(stD.bsMidRec, 2)}%`));
         }
         endMetaWrap.innerHTML = '';
         if (stD.bsEndM > 0) endMetaWrap.append(h('span',{class:'small muted'},`Rerata: ${fmt(stD.bsEndM, 2)}`));
-        if (isFinite(stD.bsEndDev)){
+        if (isFinite(stD.bsEndRec)){
           endMetaWrap.append(h('span',{
-            class:'badge info', style:'font-size:10.5px;padding:1px 6px',
-            title:`Deviasi rata-rata BS End terhadap Std Utama (${stD.bsEndSigned >= 0 ? '+' : ''}${fmt(stD.bsEndSigned, 2)}%)`
-          }, `Dev: ${fmt(stD.bsEndDev, 2)}%`));
+            class:'badge ' + (stD.isBsEndOk ? 'ok' : 'warn'), style:'font-size:10.5px;padding:1px 6px',
+            title:`% Recovery rata-rata BS End terhadap rata-rata Standar Utama (keberterimaan: 98,0% – 102,0%)`
+          }, `Recovery: ${fmt(stD.bsEndRec, 2)}%`));
         }
       };
       refreshStdBadges();
@@ -5691,7 +5910,7 @@ function renderMediumSection(id){
               usage.isShared ? 'Standar Bersama (Uji & Pembanding)' : (isRef ? 'Pembanding' : 'Produk Uji'))
           ),
           h('div',{class:'small muted',style:'display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px'},
-            s.runDate ? h('span',null,'Tanggal CDS: ' + s.runDate + ' ·') : null,
+            (s.runDateRange || s.runDate) ? h('span',null,'Tanggal CDS: ' + (s.runDateRange || s.runDate) + ' ·') : null,
             h('span',null,'Sumber:'),
             ...((() => {
               const srcList = (s.sourceFiles && s.sourceFiles.length) ? s.sourceFiles : (s.file && s.file !== 'Manual' ? [s.file] : []);
@@ -6317,6 +6536,8 @@ function renderCondSection(){
       const cfg = getMedConfig(mId);
       const refreshMedDependentViews = () => {
         store();
+        if($('#pgenTest')) renderRoleIdentityFields($('#pgenTest'), 'test');
+        if($('#pgenRef')) renderRoleIdentityFields($('#pgenRef'), 'ref');
         if($('#pwsBox')) renderWeightsForRole($('#pwsBox'), 'all');
         renderResults();
       };
@@ -6381,40 +6602,103 @@ function renderCondSection(){
   }
 }
 
+function renderRoleIdentityFields(boxEl, role){
+  if(!boxEl) return;
+  boxEl.innerHTML = '';
+  const rKey = role === 'ref' ? 'ref' : 'test';
+  const pObj = rKey === 'ref' ? S.refParams : S.testParams;
+
+  boxEl.append(
+    paramField(pObj, 'Nama Produk', 'product'),
+    paramField(pObj, 'Nomor Batch', 'batch'),
+    paramField(pObj, 'Manufaktur', 'manufacturer'),
+    paramField(pObj, 'MD / ED', 'mdEd'),
+    paramField(pObj, 'Nama Analis', 'analyst')
+  );
+
+  // Tanggal Pengujian: otomatis diambil dari file PDF/CSV, dipisahkan per media, tampilkan range bila > 1 hari
+  const dateWrap = h('div',{style:'grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line)'});
+  dateWrap.append(h('div',{style:'display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px'},
+    h('b',{style:'font-size:12.5px;color:var(--fg)'},'Tanggal Pengujian per Media')
+  ));
+
+  const mIds = S.model ? sortedMediaIds(S.model) : [];
+  const roleMediaIds = mIds.filter(mId => {
+    const M = S.model.media[mId];
+    if (!M) return false;
+    const dict = rKey === 'ref' ? M.refBatches : M.testBatches;
+    return Object.keys(dict || {}).length > 0;
+  });
+
+  if (!roleMediaIds.length){
+    dateWrap.append(h('div',{class:'small muted'},'Otomatis terisi per media dari file PDF/CSV yang diunggah.'));
+  } else {
+    const dGrid = h('div',{class:'grid',style:'grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:8px 12px'});
+    S.mediaRunDates = S.mediaRunDates || { test:{}, ref:{} };
+    S.mediaRunDates[rKey] = S.mediaRunDates[rKey] || {};
+
+    roleMediaIds.forEach(mId => {
+      const cfg = getMedConfig(mId);
+      const medLbl = formatMedLabel(mId, cfg);
+      const isoDates = getAutoMediaDatesISO(mId, rKey);
+      const isManual = S.mediaRunDates[rKey][mId] !== undefined;
+      const curVal = getEffectiveMediaDateStr(mId, rKey);
+
+      const resetLink = h('button',{
+        type:'button',
+        class:'link small',
+        style:`font-size:11px;display:${isManual ? 'inline' : 'none'}`,
+        title:'Kembalikan ke tanggal otomatis dari file PDF/CSV',
+        onclick: () => {
+          delete S.mediaRunDates[rKey][mId];
+          store();
+          renderRoleIdentityFields(boxEl, rKey);
+          renderResults();
+        }
+      }, '↺ Otomatis');
+
+      const rangeBadge = (!isManual && isoDates.length > 1)
+        ? h('span',{class:'badge info',style:'font-size:10px;padding:1px 5px'}, `${isoDates.length} hari`)
+        : null;
+
+      const dInp = h('input',{
+        type:'text',
+        'data-media-date': `${rKey}:${mId}`,
+        value: curVal,
+        oninput: e => {
+          S.mediaRunDates[rKey][mId] = e.target.value;
+          resetLink.style.display = 'inline';
+          if (rangeBadge) rangeBadge.style.display = 'none';
+          store();
+          renderResults();
+        }
+      });
+
+      dGrid.append(h('label',{class:'f',style:'margin:0'},
+        h('span',{style:'display:flex;align-items:center;justify-content:space-between;gap:6px'},
+          h('span',null, medLbl),
+          h('span',{style:'display:inline-flex;align-items:center;gap:4px'}, rangeBadge, resetLink)
+        ),
+        dInp
+      ));
+    });
+    dateWrap.append(dGrid);
+  }
+  boxEl.append(dateWrap);
+}
+
 function renderParams(){
   renderCondSection();
 
   // --- A. Identitas Produk Uji ---
   const gTest = $('#pgenTest');
-  if(gTest){
-    gTest.innerHTML = '';
-    gTest.append(
-      paramField(S.testParams, 'Nama Produk', 'product'),
-      paramField(S.testParams, 'Nomor Batch', 'batch'),
-      paramField(S.testParams, 'Manufaktur', 'manufacturer'),
-      paramField(S.testParams, 'MD / ED', 'mdEd'),
-      paramField(S.testParams, 'Nama Analis', 'analyst'),
-      h('label',{class:'f'},'Tanggal Pengujian',
-        h('input',{type:'date', value:S.testParams.runDate||'', oninput:e=>{S.testParams.runDate=e.target.value; store(); renderResults();}}))
-    );
-  }
+  if(gTest) renderRoleIdentityFields(gTest, 'test');
 
   // --- B. Identitas Produk Pembanding ---
   const gRef = $('#pgenRef');
-  if(gRef){
-    gRef.innerHTML = '';
-    gRef.append(
-      paramField(S.refParams, 'Nama Produk', 'product'),
-      paramField(S.refParams, 'Nomor Batch', 'batch'),
-      paramField(S.refParams, 'Manufaktur', 'manufacturer'),
-      paramField(S.refParams, 'MD / ED', 'mdEd'),
-      paramField(S.refParams, 'Nama Analis', 'analyst'),
-      h('label',{class:'f'},'Tanggal Pengujian',
-        h('input',{type:'date', value:S.refParams.runDate||'', oninput:e=>{S.refParams.runDate=e.target.value; store(); renderResults();}}))
-    );
-  }
+  if(gRef) renderRoleIdentityFields(gRef, 'ref');
 
-  // --- C. Parameter Perhitungan Terpadu ---
+  // --- C. Parameter Perhitungan Sampel ---
   const cCommon = $('#pcalcCommon');
   if(cCommon){
     cCommon.innerHTML = '';
@@ -6447,12 +6731,11 @@ function renderParams(){
       syncParamField('Label Claim (mg)', 'lc', {num:1}),
       syncParamField('Volume Media (mL)', 'volMedia', {num:1}),
       syncParamField('Volume Media Replace (mL)', 'volRep', {num:1}),
-      syncParamField('Faktor Pengenceran Standar', 'dilStd', {num:1}),
       syncParamField('Faktor Pengenceran Sampel', 'dilSample', {num:1})
     );
   }
 
-  // --- D. Bobot WS Terpadu ---
+  // --- D. Parameter Baku Kerja / Standar Terdeteksi ---
   const wsBox = $('#pwsBox');
   if(wsBox){
     renderWeightsForRole(wsBox, 'all');
@@ -6494,138 +6777,17 @@ function renderWeightsForRole(containerEl, role='all'){
 
   if(!relevantSets.length) return;
 
+  S.stdParams = S.stdParams || {};
+
   const box = h('div',{style:'border-top:1px dashed var(--line);padding-top:16px;margin-top:16px'});
+  box.append(h('div',{class:'row',style:'justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px'},
+    h('h3',{style:'margin:0;font-size:15px'},'Parameter Standar / Baku Kerja (WS) Terdeteksi')
+  ));
 
-  // Section 1: Parameter WS & Koreksi Mr Terpadu
-  const wsParamCard = h('div',{style:'background:var(--card-subtle);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:14px'});
-  const wsTopRow = h('div',{class:'row',style:'align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px'});
-
-  // % Potensi WS
-  const curPctWS = S.testParams.pctWS !== undefined ? S.testParams.pctWS : (S.refParams.pctWS !== undefined ? S.refParams.pctWS : null);
-  const pctInp = h('input',{
-    type:'text',
-    inputmode:'decimal',
-    value: (curPctWS !== null && curPctWS !== undefined && isFinite(curPctWS)) ? String(curPctWS).replace('.', ',') : '',
-    style:'width:110px;font-weight:600',
-    oninput: e => {
-      const raw = e.target.value.trim();
-      const v = toNum(raw);
-      pctInp.classList.toggle('bad', raw !== '' && (!isFinite(v) || v <= 0));
-      const val = (raw !== '' && isFinite(v)) ? v : null;
-      S.testParams.pctWS = val;
-      S.refParams.pctWS = val;
-      store();
-      renderResults();
-    }
-  });
-  const pctLabel = h('label',{class:'f',style:'margin:0;flex-direction:row;align-items:center;gap:8px'},
-    h('b',{style:'font-size:13px;white-space:nowrap'},'% Potensi WS:'),
-    pctInp
-  );
-
-  // Checkbox Koreksi Mr (Default: Sembunyi & otomatis bernilai 1 jika tidak dicentang)
-  const isMrActive = Boolean(S.useMr || (S.testParams.mrCa && S.testParams.mrCa !== 1) || (S.testParams.mr && S.testParams.mr !== 1));
-  const mrToggleWrap = h('div',{id:'mrInputsWrap',style:`display:${isMrActive?'grid':'none'};grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)`});
-
-  const mrCaVal = (S.testParams.mrCa !== undefined && S.testParams.mrCa !== null) ? S.testParams.mrCa : 1;
-  const mrVal = (S.testParams.mr !== undefined && S.testParams.mr !== null) ? S.testParams.mr : 1;
-
-  const makeMrInput = (key, curVal) => {
-    const inp = h('input',{
-      type:'text',
-      inputmode:'decimal',
-      value: (isMrActive && curVal !== 1 && isFinite(curVal)) ? String(curVal).replace('.', ',') : '',
-      oninput: e => {
-        const raw = e.target.value.trim();
-        const v = toNum(raw);
-        inp.classList.toggle('bad', raw !== '' && (!isFinite(v) || v <= 0));
-        const val = (isFinite(v) && v > 0) ? v : 1;
-        S.testParams[key] = val;
-        S.refParams[key] = val;
-        store();
-        renderResults();
-      }
-    });
-    return inp;
-  };
-  const mrCaInp = makeMrInput('mrCa', mrCaVal);
-  const mrInp = makeMrInput('mr', mrVal);
-
-  mrToggleWrap.append(
-    h('label',{class:'f'},'Mr Bentuk Garam / Standar', mrCaInp),
-    h('label',{class:'f'},'Mr Zat Aktif Bebas', mrInp)
-  );
-
-  const mrCheck = h('input',{
-    type:'checkbox',
-    style:'width:auto;margin:0',
-    checked: isMrActive,
-    onchange: e => {
-      const active = e.target.checked;
-      S.useMr = active;
-      if(!active){
-        S.testParams.mrCa = 1;
-        S.refParams.mrCa = 1;
-        S.testParams.mr = 1;
-        S.refParams.mr = 1;
-        mrCaInp.value = '';
-        mrInp.value = '';
-        mrToggleWrap.style.display = 'none';
-      } else {
-        mrToggleWrap.style.display = 'grid';
-      }
-      store();
-      renderResults();
-    }
-  });
-
-  const mrCheckLabel = h('label',{style:'display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;margin:0;user-select:none'},
-    mrCheck,
-    h('span',null,'Gunakan Koreksi Bobot Molekul (Mr)')
-  );
-
-  wsTopRow.append(pctLabel, mrCheckLabel);
-  wsParamCard.append(wsTopRow, mrToggleWrap);
-  box.append(wsParamCard);
-
-  // Section 2: Header Bobot Penimbangan WS dengan Quick Setter
-  const headerRow = h('div',{class:'row',style:'justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px'},
-    h('h3',{style:'margin:0;font-size:15px'},
-      'Bobot Penimbangan Baku Kerja / WS (mg)'
-    ),
-    h('div',{class:'row',style:'align-items:center;gap:6px'},
-      h('span',{class:'small muted'},'Set semua:'),
-      h('input',{
-        id:'inpBulkWS',
-        type:'text',
-        inputmode:'decimal',
-        style:'width:80px;padding:4px 8px;font-size:12px;font-weight:600'
-      }),
-      h('button',{
-        class:'btn small',
-        type:'button',
-        style:'font-size:12px;padding:4px 10px',
-        onclick:()=>{
-          const raw = ($('#inpBulkWS')?.value || '').trim();
-          const v = toNum(raw);
-          if(!isFinite(v) || v <= 0) {
-            alert('Masukkan angka bobot WS yang valid.');
-            return;
-          }
-          relevantSets.forEach(s => { S.wsWeights[s.id] = v; });
-          store();
-          renderResults();
-          renderWeightsForRole(containerEl, role);
-        }
-      },'Terapkan')
-    )
-  );
-  box.append(headerRow);
-
-  // Grid Kartu Media Disolusi
+  // Grid Kartu Media Disolusi (mengelompokkan Bobot WS, Faktor Pengenceran Standar, % Potensi WS, dan Koreksi Mr sesuai standar terdeteksi)
   const mediaGrid = h('div',{
     class:'grid',
-    style:'grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;align-items:start'
+    style:'grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;align-items:start'
   });
 
   ids.forEach(mId => {
@@ -6653,44 +6815,153 @@ function renderWeightsForRole(containerEl, role='all'){
       const roleCls = usage.isShared ? 'is-shared' : (isRef ? 'is-ref' : 'is-test');
       const roleBadgeCls = usage.isShared ? 'shared' : (isRef ? 'ref' : 'test');
       const roleLabel = usage.isShared ? 'Standar Bersama' : (isRef ? 'Pembanding' : 'Produk Uji');
+      const fallbackP = isRef ? S.refParams : S.testParams;
 
-      const curW = S.wsWeights[s.id];
-      const displayW = (curW !== null && curW !== undefined && isFinite(curW)) ? String(curW).replace('.', ',') : '';
-      const inp = h('input',{
-        type:'text',
-        inputmode:'decimal',
-        value: displayW,
-        style:'font-weight:600;font-size:13px;width:100%',
-        oninput:e=>{
-          const raw = e.target.value.trim();
-          const val = raw === '' ? null : toNum(raw);
-          inp.classList.toggle('bad', raw !== '' && (val === null || !isFinite(val) || val <= 0));
-          S.wsWeights[s.id] = (val !== null && isFinite(val)) ? val : null;
+      if (!S.stdParams[s.id]){
+        S.stdParams[s.id] = { ws: S.wsWeights[s.id] ?? null, dilStd: null, pctWS: null, useMr: undefined, mrCa: 1, mr: 1 };
+      }
+      const sp = S.stdParams[s.id];
+      const eff = resolveStdCalcParams(s, fallbackP);
+
+      const fmtOptNum = (v) => (v !== null && v !== undefined && isFinite(v) && v > 0) ? String(v).replace('.', ',') : '';
+
+      const makeStdNumInp = (fieldKey, curNumVal) => {
+        const inp = h('input',{
+          type:'text',
+          inputmode:'decimal',
+          'data-std-field': `${s.id}:${fieldKey}`,
+          value: fmtOptNum(curNumVal),
+          style:'font-weight:600;font-size:12.5px;width:100%',
+          oninput: e => {
+            const raw = e.target.value.trim();
+            const val = raw === '' ? null : toNum(raw);
+            inp.classList.toggle('bad', raw !== '' && (val === null || !isFinite(val) || val <= 0));
+            const cleanVal = (val !== null && isFinite(val) && val > 0) ? val : null;
+            sp[fieldKey] = cleanVal;
+            if (fieldKey === 'ws'){
+              S.wsWeights[s.id] = cleanVal;
+            }
+            store();
+            renderResults();
+          }
+        });
+        return inp;
+      };
+
+      const wsInp = makeStdNumInp('ws', sp.ws !== null && sp.ws !== undefined ? sp.ws : (S.wsWeights[s.id] ?? eff.ws));
+      const dilStdInp = makeStdNumInp('dilStd', sp.dilStd !== null && sp.dilStd !== undefined ? sp.dilStd : eff.dilStd);
+      const pctWsInp = makeStdNumInp('pctWS', sp.pctWS !== null && sp.pctWS !== undefined ? sp.pctWS : eff.pctWS);
+
+      const isMrActive = Boolean(eff.useMr);
+      const mrToggleWrap = h('div',{
+        style:`display:${isMrActive ? 'grid' : 'none'};grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)`
+      });
+
+      const makeStdMrInp = (mrKey, curVal) => {
+        const inp = h('input',{
+          type:'text',
+          inputmode:'decimal',
+          'data-std-field': `${s.id}:${mrKey}`,
+          value: (isMrActive && curVal !== 1 && isFinite(curVal) && curVal > 0) ? String(curVal).replace('.', ',') : '',
+          style:'font-size:12.5px;width:100%',
+          oninput: e => {
+            const raw = e.target.value.trim();
+            const v = toNum(raw);
+            inp.classList.toggle('bad', raw !== '' && (!isFinite(v) || v <= 0));
+            sp[mrKey] = (isFinite(v) && v > 0) ? v : 1;
+            store();
+            renderResults();
+          }
+        });
+        return inp;
+      };
+
+      const mrCaInp = makeStdMrInp('mrCa', eff.mrCa);
+      const mrInp = makeStdMrInp('mr', eff.mr);
+      mrToggleWrap.append(
+        h('label',{class:'f',style:'margin:0;font-size:11.5px'},'Mr Bentuk Garam / Standar', mrCaInp),
+        h('label',{class:'f',style:'margin:0;font-size:11.5px'},'Mr Zat Aktif Bebas', mrInp)
+      );
+
+      const mrCheck = h('input',{
+        type:'checkbox',
+        'data-std-field': `${s.id}:useMr`,
+        style:'width:auto;margin:0',
+        checked: isMrActive,
+        onchange: e => {
+          const active = e.target.checked;
+          sp.useMr = active;
+          if (!active){
+            sp.mrCa = 1;
+            sp.mr = 1;
+            mrCaInp.value = '';
+            mrInp.value = '';
+            mrToggleWrap.style.display = 'none';
+          } else {
+            mrToggleWrap.style.display = 'grid';
+          }
           store();
           renderResults();
         }
       });
 
+      const copyAllBtn = relevantSets.length > 1 ? h('button',{
+        type:'button',
+        class:'link small',
+        style:'font-size:11px;white-space:nowrap',
+        title:'Salin Bobot WS, Faktor Pengenceran Standar, % Potensi WS, dan Koreksi Mr dari standar ini ke semua standar terdeteksi',
+        onclick: () => {
+          const curEff = resolveStdCalcParams(s, fallbackP);
+          relevantSets.forEach(other => {
+            S.stdParams[other.id] = {
+              ws: sp.ws !== null && sp.ws !== undefined ? sp.ws : curEff.ws,
+              dilStd: sp.dilStd !== null && sp.dilStd !== undefined ? sp.dilStd : curEff.dilStd,
+              pctWS: sp.pctWS !== null && sp.pctWS !== undefined ? sp.pctWS : curEff.pctWS,
+              useMr: Boolean(sp.useMr !== undefined ? sp.useMr : curEff.useMr),
+              mrCa: curEff.mrCa || 1,
+              mr: curEff.mr || 1
+            };
+            S.wsWeights[other.id] = S.stdParams[other.id].ws;
+          });
+          store();
+          renderWeightsForRole(containerEl, role);
+          renderResults();
+        }
+      }, 'Samakan ke semua') : null;
+
       const wsSrc = (s.sourceFiles && s.sourceFiles.length) ? s.sourceFiles : (s.file ? [s.file] : []);
       const sRow = h('div',{
         class:'role-card ' + roleCls,
-        style:'border-radius:8px;padding:9px 10px;display:flex;flex-direction:column;gap:6px'
+        'data-std-card': s.id,
+        style:'border-radius:8px;padding:10px 11px;display:flex;flex-direction:column;gap:8px'
       },
         h('div',{style:'display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap'},
-          h('span',{class:`badge ${roleBadgeCls}`,style:'font-size:10.5px'}, roleLabel),
-          h('div',{style:'display:inline-flex;align-items:center;gap:5px;min-width:0'},
+          h('div',{style:'display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap'},
+            h('span',{class:`badge ${roleBadgeCls}`,style:'font-size:10.5px'}, roleLabel),
             s.file ? h('span',{
               class:'small muted',
-              style:'font-size:10.5px;max-width:150px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap',
+              style:'font-size:10.5px;max-width:170px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap',
               title:s.file
             }, s.file) : null,
             ...wsSrc.map((fn, fIdx) => makePdfPreviewBtn(fn, s.role, {
               label: wsSrc.length > 1 ? `PDF ${fIdx + 1}` : 'PDF',
               isXs: true
             })).filter(Boolean)
-          )
+          ),
+          copyAllBtn
         ),
-        inp
+        h('div',{style:'display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px'},
+          h('label',{class:'f',style:'margin:0;font-size:11.5px'},'Bobot WS Ditimbang (mg)', wsInp),
+          h('label',{class:'f',style:'margin:0;font-size:11.5px'},'Faktor Pengenceran Std', dilStdInp),
+          h('label',{class:'f',style:'margin:0;font-size:11.5px'},'% Potensi WS', pctWsInp)
+        ),
+        h('div',null,
+          h('label',{style:'display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:12px;margin:0;user-select:none'},
+            mrCheck,
+            h('span',null,'Gunakan Koreksi Bobot Molekul (Mr)')
+          ),
+          mrToggleWrap
+        )
       );
       mCard.append(sRow);
     });
@@ -9219,7 +9490,15 @@ async function sendCalculationMedium(mId){
     const pObj = isRef ? S.refParams : S.testParams;
     const stdSpec = buildCalcStdSpec(mId, B, spec.role, stdSets, pObj);
     const sObj = stdSpec.defaultStd || stdSets[0];
-    const p = {...pObj, ws: stdSpec.defaultWs !== undefined ? stdSpec.defaultWs : pObj.wsDefault};
+    const defStdP = stdSpec.defaultStdParams || resolveStdCalcParams(sObj, pObj);
+    const p = {
+      ...pObj,
+      ws: defStdP.ws !== null && defStdP.ws !== undefined ? defStdP.ws : pObj.wsDefault,
+      dilStd: defStdP.dilStd !== null && defStdP.dilStd !== undefined ? defStdP.dilStd : pObj.dilStd,
+      pctWS: defStdP.pctWS !== null && defStdP.pctWS !== undefined ? defStdP.pctWS : pObj.pctWS,
+      mrCa: defStdP.mrCa !== null && defStdP.mrCa !== undefined ? defStdP.mrCa : (pObj.mrCa ?? 1),
+      mr: defStdP.mr !== null && defStdP.mr !== undefined ? defStdP.mr : (pObj.mr ?? 1)
+    };
     const vesselStdOverrides = {};
     Object.keys(stdSpec.byVessel || {}).forEach(vKey => {
       const ve = stdSpec.byVessel[vKey];
@@ -9228,7 +9507,15 @@ async function sendCalculationMedium(mId){
       const stMean = mean(stArr);
       const wsVal = (ve.ws !== null && ve.ws !== undefined && isFinite(toNum(ve.ws))) ? toNum(ve.ws) : p.ws;
       if (stArr.length && stMean > 0 && isFinite(wsVal) && wsVal > 0){
-        vesselStdOverrides[Number(vKey)] = { isCustom: true, stdMean: stMean, ws: wsVal };
+        vesselStdOverrides[Number(vKey)] = {
+          isCustom: true,
+          stdMean: stMean,
+          ws: wsVal,
+          dilStd: (ve.dilStd !== null && ve.dilStd !== undefined && isFinite(toNum(ve.dilStd))) ? toNum(ve.dilStd) : p.dilStd,
+          pctWS: (ve.pctWS !== null && ve.pctWS !== undefined && isFinite(toNum(ve.pctWS))) ? toNum(ve.pctWS) : p.pctWS,
+          mrCa: (ve.mrCa !== null && ve.mrCa !== undefined && isFinite(toNum(ve.mrCa))) ? toNum(ve.mrCa) : p.mrCa,
+          mr: (ve.mr !== null && ve.mr !== undefined && isFinite(toNum(ve.mr))) ? toNum(ve.mr) : p.mr
+        };
       }
     });
     const times = M.times;
@@ -9244,7 +9531,7 @@ async function sendCalculationMedium(mId){
 
     const prodName = (isRef ? S.refParams.product : S.testParams.product) || (isRef ? 'Produk Pembanding' : 'Produk Uji');
     const analystName = (isRef ? S.refParams.analyst : S.testParams.analyst) || '';
-    const dateVal = (isRef ? S.refParams.runDate : S.testParams.runDate) || todayISO();
+    const dateStr = getEffectiveMediaDateStr(mId, spec.role) || fmtDateEN(todayISO());
     const apiName = S.condParams.api || (prodName.split(/\s+/)[0] || '');
 
     const plan = buildTabWrites({
@@ -9264,7 +9551,7 @@ async function sendCalculationMedium(mId){
         apparatus: S.condParams.apparatus || '2 (Paddle)',
         purpose: isRef ? 'Reference Product' : 'Test Product',
         analyst: analystName,
-        dateStr: fmtDateEN(dateVal),
+        dateStr: dateStr,
         instrument: S.condParams.instrument || 'HPLC'
       }
     });
@@ -9756,7 +10043,7 @@ async function sendSummaryMedium(mId, sumSheet){
   if(refBatches.length){
     const rB = M.refBatches[refBatch];
     rCalc = calcBatchWithStdMapping(mId, M, refBatch, 'ref', S.refParams);
-    const refDateStr = fmtDateEN(S.refParams.runDate || todayISO());
+    const refDateStr = getEffectiveMediaDateStr(mId, 'ref') || fmtDateEN(todayISO());
 
     const b0 = getBlockAB(0);
     const sameRefBatch = b0.b && b0.b.toLowerCase().includes(refBatch.toLowerCase());
@@ -9784,7 +10071,7 @@ async function sendSummaryMedium(mId, sumSheet){
     const tB = M.testBatches[tBatch];
     const tCalc = calcBatchWithStdMapping(mId, M, tBatch, 'test', S.testParams);
     const f2Res = rCalc ? evalSimilarityF2(M.times, rCalc.stats.map(x=>x.avg), tCalc.stats.map(x=>x.avg), rCalc.stats, tCalc.stats) : null;
-    const testDateStr = fmtDateEN(S.testParams.runDate || todayISO());
+    const testDateStr = getEffectiveMediaDateStr(mId, 'test') || fmtDateEN(todayISO());
 
     // Cek apakah batch ini sudah pernah ditulis pada salah satu kelompok data k >= 1
     let targetK = -1;
@@ -11476,7 +11763,7 @@ function init(){
   go(1);
   initConn();
 }
-window.__udt = {S, rebuild, go, toggleTheme, isDarkThemeActive, exportCSV, showTSV, addFilesForRole, textEntry, fileRows, readPdf, verifyAreaTokenInText, tryAiTableFallback, itemsToLines, parsePdfText, parseCaryPdfPages, parseHeaderMeta, extractTimeFromFilename, extractBatchFromFilename, extractBatchAndProductFromPrefix, PDF_PREVIEW, openPdfPreview, closePdfPreview, makePdfPreviewBtn, renderCheck, renderParams, renderResults, renderSend, executeExportCommand, formatTabTitle, lineChart, drawChartCanvas, exportPDF, printReportWindow, parseCSV, classifyName, extractMediumFromString, analyzePendingResolutions, openPreStep2Modal, openAliasManagerModal, checkMediumValidation, statusOf, DEFAULT_BACKEND_URL, DEFAULT_GAS_URL, callGoogleScriptTool, openComposioConnect, handleAutoResolveWithAI, applyAiSuggestionsToModal, detectIntraFileBatchMerges, computeCombineAllPlan, getBatchSourceGroups, getBatchUsedStdGroups, buildCalcStdSpec, calcBatchWithStdMapping, buildTabWrites, formatMultiStdNote, toNum, escHtml, classifyF2Outcome, formatMedLabel, formatMedDesc, tableExportText};
+window.__udt = {S, rebuild, go, toggleTheme, isDarkThemeActive, exportCSV, showTSV, addFilesForRole, textEntry, fileRows, readPdf, verifyAreaTokenInText, tryAiTableFallback, itemsToLines, parsePdfText, parseCaryPdfPages, parseHeaderMeta, extractRunDatesFromText, fmtDateEN, fmtDateRangeEN, getAutoMediaDatesISO, getAutoMediaDateDisplay, getEffectiveMediaDateStr, resolveStdCalcParams, computeStdDisplayStats, extractTimeFromFilename, extractBatchFromFilename, extractBatchAndProductFromPrefix, PDF_PREVIEW, openPdfPreview, closePdfPreview, makePdfPreviewBtn, renderCheck, renderParams, renderResults, renderSend, executeExportCommand, formatTabTitle, lineChart, drawChartCanvas, exportPDF, printReportWindow, parseCSV, classifyName, extractMediumFromString, analyzePendingResolutions, openPreStep2Modal, openAliasManagerModal, checkMediumValidation, statusOf, DEFAULT_BACKEND_URL, DEFAULT_GAS_URL, callGoogleScriptTool, openComposioConnect, handleAutoResolveWithAI, applyAiSuggestionsToModal, detectIntraFileBatchMerges, computeCombineAllPlan, getBatchSourceGroups, getBatchUsedStdGroups, buildCalcStdSpec, calcBatchWithStdMapping, buildTabWrites, formatMultiStdNote, toNum, escHtml, classifyF2Outcome, formatMedLabel, formatMedDesc, tableExportText};
 init();
 </script>
 <div id="resModalRoot"></div>
