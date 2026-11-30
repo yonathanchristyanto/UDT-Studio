@@ -11697,8 +11697,20 @@ function toggleTheme(){
   return nextTheme;
 }
 
+// ===================== Konfirmasi Tutup Jendela (Cegah Klik Close Tidak Sengaja) =====================
+function handleBeforeUnload(e){
+  if (typeof window !== 'undefined' && window.__UDT_SKIP_BEFOREUNLOAD) return;
+  if (e && typeof e.preventDefault === 'function') e.preventDefault();
+  if (e) e.returnValue = '';
+  return '';
+}
+
 // ===================== Inisialisasi =====================
 function init(){
+  if (typeof window !== 'undefined' && typeof window.addEventListener === 'function' && !window.__udtBeforeUnloadBound){
+    window.__udtBeforeUnloadBound = true;
+    window.addEventListener('beforeunload', handleBeforeUnload);
+  }
   try{
     const savedTheme = localStorage.getItem('udt_theme');
     if(savedTheme === 'dark' || savedTheme === 'light'){
@@ -11763,7 +11775,7 @@ function init(){
   go(1);
   initConn();
 }
-window.__udt = {S, rebuild, go, toggleTheme, isDarkThemeActive, exportCSV, showTSV, addFilesForRole, textEntry, fileRows, readPdf, verifyAreaTokenInText, tryAiTableFallback, itemsToLines, parsePdfText, parseCaryPdfPages, parseHeaderMeta, extractRunDatesFromText, fmtDateEN, fmtDateRangeEN, getAutoMediaDatesISO, getAutoMediaDateDisplay, getEffectiveMediaDateStr, resolveStdCalcParams, computeStdDisplayStats, extractTimeFromFilename, extractBatchFromFilename, extractBatchAndProductFromPrefix, PDF_PREVIEW, openPdfPreview, closePdfPreview, makePdfPreviewBtn, renderCheck, renderParams, renderResults, renderSend, executeExportCommand, formatTabTitle, lineChart, drawChartCanvas, exportPDF, printReportWindow, parseCSV, classifyName, extractMediumFromString, analyzePendingResolutions, openPreStep2Modal, openAliasManagerModal, checkMediumValidation, statusOf, DEFAULT_BACKEND_URL, DEFAULT_GAS_URL, callGoogleScriptTool, openComposioConnect, handleAutoResolveWithAI, applyAiSuggestionsToModal, detectIntraFileBatchMerges, computeCombineAllPlan, getBatchSourceGroups, getBatchUsedStdGroups, buildCalcStdSpec, calcBatchWithStdMapping, buildTabWrites, formatMultiStdNote, toNum, escHtml, classifyF2Outcome, formatMedLabel, formatMedDesc, tableExportText};
+window.__udt = {S, rebuild, go, handleBeforeUnload, toggleTheme, isDarkThemeActive, exportCSV, showTSV, addFilesForRole, textEntry, fileRows, readPdf, verifyAreaTokenInText, tryAiTableFallback, itemsToLines, parsePdfText, parseCaryPdfPages, parseHeaderMeta, extractRunDatesFromText, fmtDateEN, fmtDateRangeEN, getAutoMediaDatesISO, getAutoMediaDateDisplay, getEffectiveMediaDateStr, resolveStdCalcParams, computeStdDisplayStats, extractTimeFromFilename, extractBatchFromFilename, extractBatchAndProductFromPrefix, PDF_PREVIEW, openPdfPreview, closePdfPreview, makePdfPreviewBtn, renderCheck, renderParams, renderResults, renderSend, executeExportCommand, formatTabTitle, lineChart, drawChartCanvas, exportPDF, printReportWindow, parseCSV, classifyName, extractMediumFromString, analyzePendingResolutions, openPreStep2Modal, openAliasManagerModal, checkMediumValidation, statusOf, DEFAULT_BACKEND_URL, DEFAULT_GAS_URL, callGoogleScriptTool, openComposioConnect, handleAutoResolveWithAI, applyAiSuggestionsToModal, detectIntraFileBatchMerges, computeCombineAllPlan, getBatchSourceGroups, getBatchUsedStdGroups, buildCalcStdSpec, calcBatchWithStdMapping, buildTabWrites, formatMultiStdNote, toNum, escHtml, classifyF2Outcome, formatMedLabel, formatMedDesc, tableExportText};
 init();
 </script>
 <div id="resModalRoot"></div>
