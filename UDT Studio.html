@@ -1809,6 +1809,277 @@ body.has-pdf-preview:has(.udt-modal-backdrop) .pdf-pane { top: 0; z-index: 10010
   body.has-pdf-preview .udt-modal-backdrop { right: 0; }
   .pdf-pane { width: min(94vw, 640px); top: 0; z-index: 10010; }
 }
+
+/* ===== Step 5: Clean User-Friendly Export UI ===== */
+.p5-head-block { margin-bottom: 14px; }
+.p5-subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.p5-subhead-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--fg);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.p5-media-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.p5-media-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.p5-media-row:hover:not(.is-disabled) {
+  border-color: var(--accent-line);
+}
+.p5-media-row.is-checked {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+.p5-media-row.is-disabled {
+  opacity: 0.68;
+  cursor: not-allowed;
+  background: var(--card-subtle);
+}
+.p5-media-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+.p5-media-left input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+  cursor: inherit;
+}
+.p5-media-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.p5-media-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--fg);
+}
+.p5-media-desc {
+  font-size: 12px;
+  color: var(--muted);
+}
+.p5-media-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.p5-step-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+}
+.p5-step-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card-subtle);
+}
+.p5-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.p5-step-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.p5-step-card h3 {
+  margin: 6px 0 4px;
+  font-size: 14.5px;
+  color: var(--fg);
+}
+.p5-step-card p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.p5-act-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+#sendHint:empty,
+#testOut:empty,
+#folderVerifyOut:empty,
+#sendOut:empty {
+  display: none;
+}
+.p5-hint-box {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  background: var(--warn-bg, #fffbeb);
+  border: 1px solid var(--warn-line, #fde68a);
+  color: var(--warn, #b45309);
+}
+.p5-results-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+.p5-result-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--ok-line, #a7f3d0);
+  background: var(--ok-bg, #ecfdf5);
+}
+[data-theme="dark"] .p5-result-card {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+.p5-result-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 220px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+}
+.p5-config-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+  align-items: start;
+}
+.p5-config-grid > .card {
+  margin-bottom: 0;
+}
+.p5-svc-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.p5-svc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--card-subtle);
+  font-size: 11.5px;
+}
+.p5-folder-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 10px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card-subtle);
+}
+.p5-details {
+  margin-top: 10px;
+  font-size: 12px;
+}
+.p5-details > summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+  user-select: none;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.p5-details > summary::-webkit-details-marker { display: none; }
+.p5-details > summary::before {
+  content: '▸';
+  font-size: 11px;
+  transition: transform 0.15s ease;
+}
+.p5-details[open] > summary::before {
+  transform: rotate(90deg);
+}
+.p5-log-card {
+  padding: 12px 16px;
+}
+.p5-log-card > summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--fg);
+  user-select: none;
+  list-style: none;
+}
+.p5-log-card > summary::-webkit-details-marker { display: none; }
+.p5-log-card[open] .log {
+  margin-top: 10px;
+}
 </style>
 </head>
 <body>
@@ -2129,47 +2400,45 @@ body.has-pdf-preview:has(.udt-modal-backdrop) .pdf-pane { top: 0; z-index: 10010
 
   <!-- STEP 5: KIRIM -->
   <section class="panel" id="p5">
-    <div class="section-header">
-      <h2>Export ke Sheets</h2>
-      <p>Ekspor hasil ke Google Sheets menggunakan Master Template Calculation dan Report.</p>
+    <div class="section-header p5-head-block">
+      <h2>Ekspor ke Google Sheets</h2>
+      <p>Pilih media yang sudah siap lalu jalankan pembuatan lembar perhitungan dan laporan kemiripan f2.</p>
     </div>
 
+    <!-- KARTU UTAMA: PILIH MEDIA & JALANKAN EKSPOR -->
     <div class="card">
-      <h2>Koneksi Google</h2>
-      <div id="conn" class="muted small" style="margin:6px 0">Memeriksa…</div>
-      <div id="testOut" style="margin-top:8px"></div>
-    </div>
-
-    <div class="card">
-      <h2>Lokasi Penyimpanan Google Drive</h2>
-      <div id="folderStatus" style="margin-bottom:8px"></div>
-      <div style="display:flex;gap:8px;align-items:flex-end">
-        <label class="f" style="flex:1;margin:0">
-          Folder Output di Drive
-          <input type="text" id="folderIdInput" placeholder="ID atau tautan folder Drive (kosongkan untuk default)" style="font-family:monospace;font-size:12px">
-        </label>
-        <button class="btn" id="folderVerifyBtn" style="flex-shrink:0;margin-bottom:1px">Verifikasi</button>
-      </div>
-      <div id="folderVerifyOut" style="margin-top:8px"></div>
-    </div>
-
-    <div class="card">
-      <h2>Perintah Ekspor</h2>
       <div id="sendList"></div>
-      <div class="row" style="margin-top:14px;gap:10px;flex-wrap:wrap">
-        <button class="btn primary" id="calcBtn" title="Buat file Google Sheet Calculation berisi tab Reference dan Uji">1. Calculation</button>
-        <button class="btn primary" id="reportBtn" title="Generate tab Report pada file Google Sheet Calculation yang sama">2. Report</button>
-      </div>
-      <div class="small muted" style="margin-top:8px">
-        Urutan ekspor: <b>1. Calculation</b> (buat sheet Reference &amp; Uji) → <b>2. Report</b> (tambahkan tab laporan).
-      </div>
-      <div class="muted small" id="sendHint" style="margin-top:6px"></div>
-    </div>
 
-    <div class="card">
-      <h2>Log Aktivitas</h2>
+      <div class="p5-step-grid">
+        <div class="p5-step-card">
+          <div>
+            <div class="p5-step-top">
+              <span class="p5-step-num">Langkah 1</span>
+              <span id="calcStepBadge"></span>
+            </div>
+            <h3>Buat Sheet Calculation</h3>
+            <p>Menyalin template Master Calculation per media dan mengisi otomatis area standar, sampel, parameter WS, serta rumus % terlarut.</p>
+          </div>
+          <button class="btn primary p5-act-btn" id="calcBtn" title="Buat file Google Sheet Calculation berisi tab Reference dan Uji">1. Buat Sheet Calculation</button>
+        </div>
+
+        <div class="p5-step-card">
+          <div>
+            <div class="p5-step-top">
+              <span class="p5-step-num">Langkah 2</span>
+              <span class="small muted">Setelah Langkah 1</span>
+            </div>
+            <h3>Tambahkan Tab Report</h3>
+            <p>Menambahkan tab Report berisi ringkasan profil disolusi, simpangan % RSD, dan evaluasi kemiripan f2 ke dalam file Calculation.</p>
+          </div>
+          <button class="btn primary p5-act-btn" id="reportBtn" title="Generate tab Report pada file Google Sheet Calculation yang sama">2. Tambahkan Tab Report</button>
+        </div>
+      </div>
+
+      <div class="p5-hint-box" id="sendHint"></div>
+
       <!-- Progress Bar saat ekspor berlangsung -->
-      <div id="exportProgressWrap" style="display:none;margin-bottom:12px;background:var(--card-subtle);padding:10px 14px;border-radius:var(--radius-sm);border:1px solid var(--line)">
+      <div id="exportProgressWrap" style="display:none;margin-top:14px;background:var(--card-subtle);padding:11px 14px;border-radius:8px;border:1px solid var(--line)">
         <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;margin-bottom:6px">
           <span id="exportProgressLabel" style="font-weight:600;color:var(--accent)">Sedang memproses...</span>
           <span id="exportProgressPct" style="font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums">0%</span>
@@ -2178,9 +2447,48 @@ body.has-pdf-preview:has(.udt-modal-backdrop) .pdf-pane { top: 0; z-index: 10010
           <div id="exportProgressBar" style="width:0%;height:100%;background-color:var(--accent);background-image:linear-gradient(90deg,var(--accent),#38bdf8);transition:width 0.3s ease, background-color 0.3s ease;border-radius:4px"></div>
         </div>
       </div>
-      <div class="log" id="log">Belum ada aktivitas.</div>
-      <div id="sendOut" style="margin-top:10px"></div>
+
+      <!-- Hasil file Google Sheets yang berhasil dibuat -->
+      <div id="sendOut" class="p5-results-stack"></div>
     </div>
+
+    <!-- BARIS KONFIGURASI RINGKAS: FOLDER DRIVE & KONEKSI GOOGLE -->
+    <div class="p5-config-grid">
+      <div class="card">
+        <div class="mhead" style="margin-bottom:8px">
+          <h2 style="font-size:15px;margin:0">Folder Penyimpanan Drive</h2>
+        </div>
+        <div id="folderStatus"></div>
+        <details class="p5-details" id="folderCustomDetails">
+          <summary>Ubah folder tujuan penyimpanan</summary>
+          <div style="display:flex;gap:8px;align-items:flex-end;margin-top:8px">
+            <label class="f" style="flex:1;margin:0;font-size:12px">
+              ID atau Tautan Folder Google Drive
+              <input type="text" id="folderIdInput" placeholder="Tempel URL atau ID folder Google Drive" style="font-family:monospace;font-size:12px">
+            </label>
+            <button class="btn small" id="folderVerifyBtn" type="button" style="flex-shrink:0;padding:7px 12px">Verifikasi</button>
+          </div>
+        </details>
+        <div id="folderVerifyOut" style="margin-top:8px"></div>
+      </div>
+
+      <div class="card">
+        <div class="mhead" style="margin-bottom:8px">
+          <h2 style="font-size:15px;margin:0">Koneksi Layanan Google</h2>
+        </div>
+        <div id="conn" class="muted small">Memeriksa…</div>
+        <div id="testOut" style="margin-top:10px"></div>
+      </div>
+    </div>
+
+    <!-- LOG AKTIVITAS (RINGKAS & DAPAT DIBUKA BILA PERLU) -->
+    <details class="card p5-log-card" id="p5LogDetails">
+      <summary>
+        <span>Log Aktivitas Teknis</span>
+        <span class="small muted" style="font-weight:400">Klik untuk lihat rincian proses</span>
+      </summary>
+      <div class="log" id="log">Belum ada aktivitas.</div>
+    </details>
 
     <div class="nav">
       <button class="btn" data-go="4">Kembali</button>
@@ -9075,14 +9383,17 @@ function renderConnStatus(){
     const sheetsOk = Boolean(st && st.sheets && st.sheets.connected);
     const geminiOk = Boolean(st && st.geminiConfigured);
 
-    const card = h('div',{style:'padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:8px'},
+    const card = h('div',{style:'padding:10px 12px;background:var(--card-subtle);border:1px solid var(--line);border-radius:8px'},
       h('div',{class:'row',style:'align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px'},
-        h('div',{style:'flex:1;min-width:240px'},
-          h('span',{class:badgeCls}, badgeText),
-          h('span',{class:'small muted',style:'margin-left:8px'}, subText)),
+        h('div',{style:'flex:1;min-width:200px'},
+          h('div',{style:'display:flex;align-items:center;gap:6px;flex-wrap:wrap'},
+            h('span',{class:badgeCls}, badgeText)
+          ),
+          h('div',{class:'small muted',style:'margin-top:3px;font-size:11.5px;word-break:break-word'}, subText)
+        ),
         h('div',{class:'row',style:'gap:6px'},
-          h('button',{id:'testBtn',class:'btn primary small',onclick:()=>testConn()},'Uji Koneksi & Template'),
-          h('button',{class:'btn small',onclick:()=>{
+          h('button',{id:'testBtn',type:'button',class:'btn small',onclick:()=>testConn()},'Cek Template'),
+          h('button',{type:'button',class:'btn small',onclick:()=>{
             if(confirm('Putuskan koneksi Backend Bridge?')){
               disconnectBackendWorker();
               renderConnStatus();
@@ -9102,7 +9413,7 @@ function renderConnStatus(){
           ),
           h('div',{class:'row',style:'gap:8px;flex-wrap:wrap;align-items:center'},
             h('a',{href:checkHref,target:'_blank',rel:'noopener',class:'btn small',style:'text-decoration:none'},'Buka Cek Backend di Tab Baru ↗'),
-            hasDiffDefault ? h('button',{class:'btn primary small',onclick:()=>{
+            hasDiffDefault ? h('button',{type:'button',class:'btn primary small',onclick:()=>{
               S.backendUrl = DEFAULT_BACKEND_URL.replace(/\/+$/,'');
               S.backendToken = '';
               S.backendStatus = null;
@@ -9123,25 +9434,34 @@ function renderConnStatus(){
       const makeToolkitPill = (label, toolkit, ok) => {
         const statusLabel = !st ? 'Belum Dicek' : (ok ? 'Aktif' : 'Belum Terhubung');
         const pillCls = !st ? 'badge info' : (ok ? 'badge ok' : 'badge warn');
-        return h('div',{style:'display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg)'},
-          h('span',{class:'small',style:'font-weight:600'},label),
-          h('span',{class:pillCls},statusLabel),
-          h('button',{
-            class: (!st || ok) ? 'btn small' : 'btn primary small',
-            style:'padding:2px 8px;font-size:11px',
-            onclick:()=>openComposioConnect(toolkit)
-          }, ok ? 'Ganti Akun ↗' : 'Hubungkan ↗')
+        return h('div',{class:'p5-svc-chip'},
+          h('span',{style:'font-weight:600;color:var(--fg)'},label),
+          h('span',{class:pillCls,style:'font-size:10.5px;padding:1px 6px'},statusLabel),
+          (!st || ok)
+            ? h('button',{
+                type:'button',
+                class:'link small',
+                style:'font-size:11px',
+                title:`Ganti atau otorisasi ulang akun ${label}`,
+                onclick:()=>openComposioConnect(toolkit)
+              }, 'Ganti ↗')
+            : h('button',{
+                type:'button',
+                class:'btn primary small',
+                style:'padding:2px 8px;font-size:11px',
+                onclick:()=>openComposioConnect(toolkit)
+              }, 'Hubungkan ↗')
         );
       };
 
       card.append(
-        h('div',{class:'row',style:'gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center'},
+        h('div',{class:'p5-svc-row'},
           makeToolkitPill('Google Drive', 'googledrive', driveOk),
           makeToolkitPill('Google Sheets', 'googlesheets', sheetsOk),
-          h('div',{style:'display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg)'},
-            h('span',{class:'small',style:'font-weight:600'},'Gemini AI'),
-            h('span',{class:!st ? 'badge info' : (geminiOk ? 'badge ok' : 'badge warn')},
-              !st ? 'Belum Dicek' : (geminiOk ? 'Aktif' : 'GEMINI_API_KEY Belum Diset'))
+          h('div',{class:'p5-svc-chip'},
+            h('span',{style:'font-weight:600;color:var(--fg)'},'Gemini AI'),
+            h('span',{class:(!st ? 'badge info' : (geminiOk ? 'badge ok' : 'badge warn')),style:'font-size:10.5px;padding:1px 6px'},
+              !st ? 'Belum Dicek' : (geminiOk ? 'Aktif' : 'Belum Diset'))
           )
         )
       );
@@ -9190,27 +9510,44 @@ function renderFolderStatus(){
   const el = $('#folderStatus');
   const inp = $('#folderIdInput');
   const out = $('#folderVerifyOut');
+  const det = $('#folderCustomDetails');
   if(!el) return;
   el.innerHTML = '';
   if(S.outputFolderId){
     const name = S.outputFolderName || S.outputFolderId;
     el.append(
-      h('div',{class:'row',style:'align-items:center;gap:8px'},
-        h('span',{class:'badge ok'},'Folder Custom'),
-        h('span',{class:'small'},name),
-        h('a',{href:'https://drive.google.com/drive/folders/'+S.outputFolderId,target:'_blank',rel:'noopener',class:'link small'},'Buka'),
-        h('button',{class:'btn small',onclick:()=>{
-          S.outputFolderId = '';
-          S.outputFolderName = '';
-          localStorage.removeItem('udt_output_folder_id');
-          localStorage.removeItem('udt_output_folder_name');
-          if(inp) inp.value = '';
-          if(out) out.innerHTML = '';
-          renderFolderStatus();
-        }},'Reset ke Default'))
+      h('div',{class:'p5-folder-box'},
+        h('div',{style:'display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0'},
+          h('span',{class:'badge ok'},'Folder Custom'),
+          h('b',{class:'small',style:'word-break:break-word'},name)
+        ),
+        h('div',{class:'row',style:'gap:8px;align-items:center'},
+          h('a',{href:'https://drive.google.com/drive/folders/'+S.outputFolderId,target:'_blank',rel:'noopener',class:'link small'},'Buka Folder ↗'),
+          h('button',{type:'button',class:'btn small',onclick:()=>{
+            S.outputFolderId = '';
+            S.outputFolderName = '';
+            localStorage.removeItem('udt_output_folder_id');
+            localStorage.removeItem('udt_output_folder_name');
+            if(inp) inp.value = '';
+            if(out) out.innerHTML = '';
+            if(det) det.open = false;
+            renderFolderStatus();
+          }},'Reset Default')
+        )
+      )
     );
   } else {
-    el.append(h('div',{class:'small muted'},'Menggunakan folder output default bawaan.'));
+    el.append(
+      h('div',{class:'p5-folder-box'},
+        h('div',{style:'display:flex;align-items:center;gap:8px;flex-wrap:wrap'},
+          h('span',{class:'badge info'},'Folder Default'),
+          h('span',{class:'small muted'},'Folder Output UDT (Bawaan)')
+        ),
+        CONFIG.outputFolder
+          ? h('a',{href:'https://drive.google.com/drive/folders/'+CONFIG.outputFolder,target:'_blank',rel:'noopener',class:'link small'},'Buka Folder ↗')
+          : null
+      )
+    );
   }
   if(inp && !inp.value && S.outputFolderId) inp.value = S.outputFolderId;
 }
@@ -9218,7 +9555,9 @@ function renderFolderStatus(){
 async function verifyFolder(){
   const inp = $('#folderIdInput');
   const out = $('#folderVerifyOut');
+  const det = $('#folderCustomDetails');
   if(!inp || !out) return;
+  if(det) det.open = true;
   const rawId = inp.value.trim();
 
   const idMatch = rawId.match(/folders\/([a-zA-Z0-9_-]{20,})/);
@@ -9249,7 +9588,8 @@ async function verifyFolder(){
     localStorage.setItem('udt_output_folder_name', data.name);
 
     out.innerHTML='';
-    out.append(h('div',{class:'small'},h('span',{class:'badge ok'},'OK'),` Folder ditemukan: "${data.name}". Output akan disimpan di sini.`));
+    out.append(h('div',{class:'small'},h('span',{class:'badge ok'},'OK'),` Folder aktif: "${data.name}". Output akan disimpan di sini.`));
+    if(det) det.open = false;
     renderFolderStatus();
   } catch(e){
     out.innerHTML='';
@@ -9265,48 +9605,132 @@ function setExportBtnsDisabled(disabled){
 }
 
 function renderSend(){
-  const box = $('#sendList'); box.innerHTML = '';
+  const box = $('#sendList');
+  if(!box) return;
+  box.innerHTML = '';
   renderFolderStatus();
+  const calcBadgeEl = $('#calcStepBadge');
+  if(calcBadgeEl) calcBadgeEl.innerHTML = '';
+
   const ids = S.model ? sortedMediaIds(S.model) : [];
   if(!ids.length){
-    box.append(h('p',{class:'muted'},'Belum ada data.'));
+    box.append(h('div',{style:'padding:16px;text-align:center;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:13px'},
+      'Belum ada data disolusi untuk diekspor. Silakan unggah file pada Langkah 1 terlebih dahulu.'
+    ));
     setExportBtnsDisabled(true);
     if($('#sendHint')) $('#sendHint').textContent = '';
     return;
   }
 
+  const readyIds = [];
   ids.forEach(id => {
     const rd = readiness(id);
     if(S.include[id] === undefined) S.include[id] = rd.length === 0;
+    if(rd.length === 0) readyIds.push(id);
+  });
+
+  const selectedReadyIds = readyIds.filter(id => Boolean(S.include[id]));
+  const activeCalcCount = selectedReadyIds.filter(id => S.calcSheets[id] && S.calcSheets[id].id).length;
+
+  if(calcBadgeEl && selectedReadyIds.length > 0 && activeCalcCount > 0){
+    calcBadgeEl.append(h('span',{class:'badge ok',style:'font-size:10.5px'},
+      activeCalcCount === selectedReadyIds.length ? '✓ Sudah dibuat' : `${activeCalcCount}/${selectedReadyIds.length} dibuat`
+    ));
+  }
+
+  const subHead = h('div',{class:'p5-subhead'},
+    h('div',{class:'p5-subhead-title'},
+      h('span',null,'Pilih Media Disolusi'),
+      h('span',{class:'badge ' + (selectedReadyIds.length ? 'info' : 'warn'), style:'font-size:11px'},
+        `${selectedReadyIds.length} dari ${ids.length} dipilih`)
+    ),
+    readyIds.length > 1 ? h('div',{class:'row',style:'gap:10px'},
+      h('button',{
+        type:'button',
+        class:'link small',
+        style:'font-size:12px',
+        onclick:()=>{
+          const selectAll = selectedReadyIds.length < readyIds.length;
+          readyIds.forEach(id => { S.include[id] = selectAll; });
+          renderSend();
+        }
+      }, selectedReadyIds.length < readyIds.length ? 'Pilih Semua' : 'Kosongkan Pilihan')
+    ) : null
+  );
+  box.append(subHead);
+
+  const listWrap = h('div',{class:'p5-media-list'});
+  ids.forEach(id => {
+    const rd = readiness(id);
+    const isDisabled = rd.length > 0;
+    const isChecked = Boolean(S.include[id] && !isDisabled);
     const tCount = Object.keys(S.model.media[id].testBatches).length;
     const rCount = Object.keys(S.model.media[id].refBatches).length;
     const cfg = getMedConfig(id);
     const calcInfo = S.calcSheets[id];
 
-    const rowDiv = h('div',{style:'padding:8px 0;border-bottom:1px solid var(--line)'});
-    rowDiv.append(h('label',{style:'display:flex;gap:10px;align-items:flex-start'},
-      h('input',{type:'checkbox',style:'width:auto;margin-top:4px',checked:S.include[id]&&rd.length===0,disabled:rd.length>0,onchange:e=>{S.include[id]=e.target.checked;}}),
-      h('span',{style:'flex:1'},
-        h('b',null, formatMedLabel(id, cfg)),
-        h('span',{class:'small muted'},` (${formatMedDesc(id, cfg)})`),
-        ` · ${tCount} Batch Uji, ${rCount} Batch Pembanding`,
-        h('br'),
-        rd.length
-          ? h('span',{class:'small',style:'color:var(--err)'},'Belum siap: '+rd.join('; '))
-          : (calcInfo && calcInfo.id
-              ? h('span',{class:'small'},h('span',{class:'badge ok'},'Sheet Calculation Aktif'), ' ', h('a',{href:calcInfo.url,target:'_blank',rel:'noopener',class:'link'},calcInfo.title||calcInfo.id))
-              : h('span',{class:'small muted'},'Siap diekspor (Calculation → Report)'))
-      )));
-    box.append(rowDiv);
+    const chk = h('input',{
+      type:'checkbox',
+      checked: isChecked,
+      disabled: isDisabled,
+      onchange: e => {
+        S.include[id] = e.target.checked;
+        renderSend();
+      }
+    });
+
+    const rightStatus = h('div',{class:'p5-media-right'});
+    if (isDisabled){
+      rightStatus.append(h('span',{class:'badge err',style:'font-size:11px'}, 'Belum siap: ' + rd.join('; ')));
+    } else if (calcInfo && calcInfo.id){
+      rightStatus.append(
+        h('span',{class:'badge ok',style:'font-size:11px'}, '✓ Sheet Calculation Aktif'),
+        h('a',{
+          href: calcInfo.url,
+          target: '_blank',
+          rel: 'noopener',
+          class: 'btn small',
+          style: 'text-decoration:none;padding:4px 9px;font-size:11.5px',
+          title: calcInfo.title || 'Buka Google Sheet',
+          onclick: e => e.stopPropagation()
+        }, 'Buka Sheet ↗')
+      );
+    } else {
+      rightStatus.append(h('span',{class:'badge info',style:'font-size:11px'}, 'Siap diekspor'));
+    }
+
+    const batchSummary = rCount > 0
+      ? `${tCount} Batch Uji · ${rCount} Batch Pembanding`
+      : `${tCount} Batch Uji · Tanpa Pembanding`;
+
+    const rowLabel = h('label',{
+      class: 'p5-media-row' + (isChecked ? ' is-checked' : '') + (isDisabled ? ' is-disabled' : '')
+    },
+      h('div',{class:'p5-media-left'},
+        chk,
+        h('div',{class:'p5-media-info'},
+          h('div',{class:'p5-media-title'},
+            h('span',null, formatMedLabel(id, cfg)),
+            h('span',{class:'small muted',style:'font-weight:400'}, `— ${formatMedDesc(id, cfg)}`)
+          ),
+          h('div',{class:'p5-media-desc'}, batchSummary)
+        )
+      ),
+      rightStatus
+    );
+    listWrap.append(rowLabel);
   });
+  box.append(listWrap);
 
   const hasConn = connAvailable();
-  setExportBtnsDisabled(!hasConn || S.busy);
+  setExportBtnsDisabled(!hasConn || S.busy || selectedReadyIds.length === 0);
   if($('#sendHint')){
     if(!hasConn){
-      $('#sendHint').textContent = 'Hubungkan Backend Bridge (Vercel / Worker) atau konektor Google di atas untuk mengaktifkan tombol Calculation dan Report.';
+      $('#sendHint').textContent = 'Hubungkan layanan Google pada kartu "Koneksi Layanan Google" di bawah untuk mengaktifkan tombol ekspor.';
     } else if(S.backendUrl && S.backendStatus && !S.backendStatus.error && !S.backendStatus.connected){
-      $('#sendHint').textContent = 'Akun Google Drive & Sheets di Composio belum lengkap diotorisasi — klik tombol "Hubungkan ↗" di panel Koneksi Google.';
+      $('#sendHint').textContent = 'Otorisasi Google Drive & Google Sheets belum lengkap — klik tombol "Hubungkan ↗" pada kartu Koneksi Layanan Google di bawah.';
+    } else if(readyIds.length > 0 && selectedReadyIds.length === 0){
+      $('#sendHint').textContent = 'Centang minimal 1 media disolusi di atas untuk menjalankan ekspor.';
     } else {
       $('#sendHint').textContent = '';
     }
@@ -10177,6 +10601,7 @@ async function executeExportCommand(mode){
   log(`Mulai proses [${modeLabel}] untuk medium: ` + ids.map(i=>formatMedLabel(i)).join(', '));
 
   const done = [];
+  let exportErrMsg = '';
   try{
     if(mode === 'summary'){
       updateExportProgress(15, 'Menyiapkan spreadsheet Master Summary...');
@@ -10211,16 +10636,31 @@ async function executeExportCommand(mode){
     }
     updateExportProgress(100, `Proses [${modeLabel}] selesai!`, 'ok');
   } catch(e){
-    log(`GAGAL [${modeLabel}] - ${errMsg(e)}`, 'e');
+    exportErrMsg = errMsg(e);
+    log(`GAGAL [${modeLabel}] - ${exportErrMsg}`, 'e');
     updateExportProgress(100, `Proses [${modeLabel}] gagal.`, 'err');
+    if($('#p5LogDetails')) $('#p5LogDetails').open = true;
   }
 
   const out = $('#sendOut');
+  if (exportErrMsg){
+    out.append(h('div',{class:'banner err',style:'margin:0'}, `Ekspor ${modeLabel} gagal: ${exportErrMsg}`));
+  }
   done.forEach(d => out.append(
-    h('div',{class:'file'},
-      h('span',{class:'nm'},d.title),
-      h('span',{class:'badge ok'},'Selesai'),
-      h('a',{href:d.url,target:'_blank',rel:'noopener'},'Buka Sheet'))));
+    h('div',{class:'p5-result-card'},
+      h('div',{class:'p5-result-title'},
+        h('span',{class:'badge ok'},'Selesai'),
+        h('span',{style:'word-break:break-word'},d.title)
+      ),
+      h('a',{
+        href: d.url,
+        target: '_blank',
+        rel: 'noopener',
+        class: 'btn primary small',
+        style: 'text-decoration:none;flex-shrink:0'
+      },'Buka Google Sheet ↗')
+    )
+  ));
 
   log(`Proses [${modeLabel}] selesai.`);
   S.busy = false;
