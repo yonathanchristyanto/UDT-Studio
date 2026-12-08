@@ -560,12 +560,13 @@ async function parseRawTableWithGemini(env, input = {}) {
 
   const prompt =
     'Anda adalah parser laporan instrumen laboratorium farmasi (HPLC / UHPLC / UV-Vis Spectrophotometer) untuk uji disolusi. ' +
-    'Ekstrak seluruh baris injeksi standar dan sampel dari teks laporan mentah berikut. ' +
+    'Ekstrak seluruh baris injeksi standar dan sampel dari teks laporan mentah berikut (termasuk dokumen multi-senyawa/FDC, Internal Standard/ISTD, multi-puncak isomer/hidrolisis, maupun UV multi-panjang gelombang). ' +
     'ATURAN KETAT ANTI-HALUSINASI:\n' +
-    '1. Salin `areaStr` (nilai Peak Area / Absorbance / Height utama analit) PERSIS karakter-per-karakter sesuai angka yang tertulis di dokumen. DILARANG membulatkan, menghitung, atau mengarang angka.\n' +
-    '2. Abaikan baris statistik/ringkasan seperti Sum, Mean, Average, StdDev, SD, RSD, %RSD, Min, Max, atau Total.\n' +
-    '3. Isi `rtStr` dengan waktu retensi (RT menit) persis dari teks bila ada, atau "" jika instrumen UV/tanpa RT.\n' +
-    '4. Ekstrak metadata header bila tertulis: `compound` (nama zat aktif), `operator` (nama analis), `runDate` (format YYYY-MM-DD bila ada, selain itu "").\n\n' +
+    '1. Salin `areaStr` (nilai Peak Area / Absorbance / Reading) PERSIS karakter-per-karakter sesuai angka yang tertulis di dokumen. DILARANG membulatkan, menghitung, atau mengarang angka.\n' +
+    '2. Jika dokumen memuat LEBIH DARI SATU senyawa, puncak, ISTD, atau panjang gelombang (misal beberapa blok `Compound Name:`, atau beberapa kolom Area/Absorbansi pada λ1 dan λ2), keluarkan setiap pembacaan sebagai baris terpisah dan isi `channel` dengan nama senyawa/puncak/ISTD atau panjang gelombangnya (contoh: "Amlodipine", "Valsartan", "ISTD", "245 nm", "320 nm"). Jika hanya 1 analit tunggal, isi `channel` dengan "" atau nama compound-nya.\n' +
+    '3. Abaikan baris statistik/ringkasan seperti Sum, Mean, Average, StdDev, SD, RSD, %RSD, Min, Max, atau Total.\n' +
+    '4. Isi `rtStr` dengan waktu retensi (RT menit) persis dari teks bila ada, atau "" jika instrumen UV/tanpa RT.\n' +
+    '5. Ekstrak metadata header bila tertulis: `compound` (nama zat aktif), `operator` (nama analis), `runDate` (format YYYY-MM-DD bila ada, selain itu "").\n\n' +
     `Nama File: ${fileName}\n--- MULAI TEKS DOKUMEN ---\n${rawText}\n--- AKHIR TEKS DOKUMEN ---`;
 
   const schema = {
@@ -586,7 +587,8 @@ async function parseRawTableWithGemini(env, input = {}) {
           properties: {
             name: { type: 'STRING' },
             rtStr: { type: 'STRING' },
-            areaStr: { type: 'STRING' }
+            areaStr: { type: 'STRING' },
+            channel: { type: 'STRING' }
           },
           required: ['name', 'areaStr']
         }
@@ -606,13 +608,16 @@ async function parseRawTableWithGemini(env, input = {}) {
     const name = String((r && r.name) || '').replace(/\s+/g, ' ').trim();
     const areaStr = String((r && r.areaStr) || '').trim();
     const rtStr = String((r && r.rtStr) || '').trim();
+    const channel = String((r && r.channel) || '').replace(/\s+/g, ' ').trim();
     if (!name || summaryRe.test(name)) continue;
     if (!isVerifiedAreaInText(areaStr, lookup)) {
       rejectedCount++;
       continue;
     }
     const validRt = rtStr && isVerifiedAreaInText(rtStr, lookup) ? rtStr : '';
-    verifiedRows.push({ name, rtStr: validRt, areaStr });
+    const rowOut = { name, rtStr: validRt, areaStr };
+    if (channel) rowOut.channel = channel;
+    verifiedRows.push(rowOut);
   }
 
   const m = (parsed && parsed.meta) || {};

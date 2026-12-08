@@ -2080,6 +2080,219 @@ body.has-pdf-preview:has(.udt-modal-backdrop) .pdf-pane { top: 0; z-index: 10010
 .p5-log-card[open] .log {
   margin-top: 10px;
 }
+
+/* ===== Multi-API Switcher, Special Calculation Card, f1 & Bootstrap f2 ===== */
+.api-switch-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 13px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--accent-border, rgba(37,99,235,0.28));
+  background: var(--accent-soft, rgba(37,99,235,0.06));
+}
+.api-switch-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.api-switch-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: 0.01em;
+}
+.api-switch-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.api-pill-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--card, #fff);
+  color: var(--fg);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.api-pill-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.api-pill-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(37,99,235,0.25);
+}
+.sp-calc-card {
+  margin-bottom: 16px;
+}
+.sp-calc-card > summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  list-style: none;
+  user-select: none;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--fg);
+}
+.sp-calc-card > summary::-webkit-details-marker { display: none; }
+.sp-calc-card > summary .sp-sum-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sp-calc-card > summary .sp-chevron {
+  font-size: 12px;
+  color: var(--muted);
+  transition: transform 0.15s ease;
+}
+.sp-calc-card[open] > summary .sp-chevron {
+  transform: rotate(180deg);
+}
+.sp-calc-body {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sp-mode-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sp-mode-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.sp-mode-btn:hover {
+  border-color: var(--accent);
+}
+.sp-mode-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.sp-subpanel {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sp-peak-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.5fr) repeat(3, minmax(95px, 1fr)) auto;
+  gap: 8px;
+  align-items: end;
+}
+@media (max-width: 720px) {
+  .sp-peak-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.sp-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sp-time-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card, #fff);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+.sp-time-chip.is-acid {
+  border-color: #d97706;
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--warn);
+}
+.f1-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+.boot-f2-box {
+  margin-top: 8px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 11.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.boot-f2-box.ok {
+  border-color: rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.06);
+}
+.boot-f2-box.warn {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.07);
+}
+.boot-f2-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 6px 10px;
+}
+.boot-f2-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.boot-f2-metric .k {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.boot-f2-metric .v {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
 </style>
 </head>
 <body>
@@ -2375,9 +2588,13 @@ body.has-pdf-preview:has(.udt-modal-backdrop) .pdf-pane { top: 0; z-index: 10010
       <div class="mhead" style="margin-bottom:12px">
         <h2>Parameter Perhitungan &amp; Baku Kerja (WS)</h2>
       </div>
+      <div id="pcalcApiBar"></div>
       <div class="grid" id="pcalcCommon"></div>
       <div id="pwsBox"></div>
     </div>
+
+    <!-- Mode Perhitungan Khusus & Disolusi Dua Tahap (Opsional) -->
+    <div id="pSpecialBox"></div>
 
     <div class="nav">
       <button class="btn" data-go="2">Kembali</button>
@@ -3193,6 +3410,16 @@ function stripDetectorSignalSuffix(s){
     .trim();
 }
 
+function normChannelLabel(raw){
+  let s = String(raw || '').replace(/\s+/g, ' ').trim();
+  if (!s) return '';
+  s = s.replace(/\s+(?:Sample\s*Name|Signal(?:\s*Name)?|RT\b|Area\b|Peak\b|Injection\b).*$/i, '').trim();
+  const mNm = s.match(/^(\d{3}(?:[.,]\d+)?)\s*nm$/i) || s.match(/^(?:abs(?:orbance)?|reading|wavelength|lambda|λ)[\s:_()-]*(\d{3}(?:[.,]\d+)?)\s*nm\)?$/i);
+  if (mNm) return mNm[1].replace(',', '.') + ' nm';
+  if (/^(?:istd|i\.s\.|internal\s*std|internal\s*standard)$/i.test(s)) return 'ISTD';
+  return s.replace(/^["']|["']$/g, '').trim();
+}
+
 function parseRowsFromLines(lines){
   const datePatterns = ROW_PATTERNS.slice(0, 5);
   const fullNonDatePatterns = ROW_PATTERNS.slice(5, 7);
@@ -3218,13 +3445,27 @@ function parseRowsFromLines(lines){
 
   const extractWithPatterns = (targetPatterns, tabRe) => {
     const matched = [];
+    let curCompound = '';
+    let curSignalLambda = '';
     for (const ln of lines){
       const s = String(ln||'').trim();
       if (!s) continue;
+      const cmpHdr = s.match(/^Compound\s*Name\s*[:\-]\s*(.+)$/i)
+                  || (!/\t/.test(s) && s.match(/^Name\s*:\s*([A-Za-z0-9][A-Za-z0-9 _+().,/-]{1,48})$/i));
+      if (cmpHdr){
+        const cLbl = normChannelLabel(cmpHdr[1]);
+        if (cLbl && !/^(?:sample|column|file|method|batch|signal)$/i.test(cLbl)) curCompound = cLbl;
+        continue;
+      }
+      const sigLambda = s.match(/(?:Signal\b.*?\bWavelength\s*=\s*|Wavelength\s*[:=]\s*)(\d{3}(?:[.,]\d+)?)\s*(?:nm)?\b/i);
+      if (sigLambda){
+        curSignalLambda = sigLambda[1].replace(',', '.') + ' nm';
+      }
       if (/^(sum|mean|average|stddev|std\.?\s*dev|standard\s+deviation|deviation|rsd)\b/i.test(s)) continue;
       if (/time\s*\[min\]|(?:^|\bSignal\s*:?\s*)(?:vwd|dad|mwd)\d|\bwavelength\s*=|\bmAU\b|Theoretical Plates|Peak Tail|Acquired Date/i.test(s)) continue;
       if (/^(?:Data file|Instrument|Sample Name|Injection\s+date|Acq\.|Analysis|Injection|Column|Serial)\b/i.test(s)) continue;
 
+      const rawCh = curCompound || curSignalLambda || '';
       const tabIdx = s.indexOf('\t');
       if (tabIdx > 0){
         const tName = stripDetectorSignalSuffix(s.slice(0, tabIdx).trim());
@@ -3243,7 +3484,8 @@ function parseRowsFromLines(lines){
             area: parseFloat(nums[1].replace(',','.')),
             areaStr: pad4(nums[1]),
             tail,
-            plates
+            plates,
+            rawCompound: rawCh
           });
         }
         continue;
@@ -3252,21 +3494,39 @@ function parseRowsFromLines(lines){
       for (const p of targetPatterns){
         const m = s.match(p);
         if (m){
-          const name = stripDetectorSignalSuffix(m[1].trim());
+          let name = stripDetectorSignalSuffix(m[1].trim());
+          if (/(?:^|\s)(?:MD|pH|ph)\s*$/i.test(name)) continue;
+          let rtRaw = m[2], areaRaw = m[3], m4Raw = m[4], m5Raw = m[5];
+          if (!m5Raw && m4Raw && /^\d{1,2}$/.test(rtRaw)){
+            const vCand = parseInt(rtRaw, 10);
+            const isSampleTail = /(?:^|\s)\d+\s*['\u2019\u2032`\u00B4]\s*$/.test(name) && vCand >= 1 && vCand <= 24;
+            const isStdRepTail = /^(?:standar|standard|std|bs\s*[-_]?\s*mid|bs\s*[-_]?\s*end)\b/i.test(name) && vCand >= 1 && vCand <= 12;
+            if (isSampleTail || isStdRepTail){
+              name = `${name} ${rtRaw}`.trim();
+              rtRaw = areaRaw;
+              areaRaw = m4Raw;
+              m4Raw = undefined;
+            }
+          }
           if (!name || /^[\d\s.,]+$/.test(name) || /^(sum|mean|average|stddev|std\.?\s*dev|standard\s+deviation|deviation|rsd)\b/i.test(name)) continue;
           if (/\b(Name|RT|Area|Plates|Tail)\b/i.test(name) && name.split(/\s+/).length <= 2) continue;
-          const { tail, plates } = resolveMetrics(m[4], m[5]);
+          const { tail, plates } = resolveMetrics(m4Raw, m5Raw);
           matched.push({
             name,
-            rt: parseFloat(m[2].replace(',','.')),
-            area: parseFloat(m[3].replace(',','.')),
-            areaStr: pad4(m[3]),
+            rt: parseFloat(rtRaw.replace(',','.')),
+            area: parseFloat(areaRaw.replace(',','.')),
+            areaStr: pad4(areaRaw),
             tail,
-            plates
+            plates,
+            rawCompound: rawCh
           });
           break;
         }
       }
+    }
+    const distinctCh = new Set(matched.map(r => r.rawCompound).filter(Boolean));
+    if (distinctCh.size >= 2){
+      matched.forEach(r => { if (r.rawCompound) r.channel = r.rawCompound; });
     }
     return matched;
   };
@@ -3361,6 +3621,7 @@ function parseCaryPdfPages(pagesLines){
   const rows = [];
   let i = 0;
   let curPrefix = '';
+  let curLambda = '';
   let pendingVal = null;
   let pendingTimeSample = null; // "<prefix> <waktu>' <Reading>" menunggu nomor vessel ter-wrap (bisa lintas halaman)
   let pendingNeedVal = null;    // "<prefix> <waktu>' <vessel>" menunggu angka Reading di baris berikutnya
@@ -3369,11 +3630,18 @@ function parseCaryPdfPages(pagesLines){
     const norm = String(valRaw).replace(',', '.');
     const val = parseFloat(norm);
     if (!isFinite(val)) return;
-    rows.push({ name: name.replace(/\s+/g, ' ').trim(), area: val, areaStr: pad4(norm), rt: NaN });
+    rows.push({ name: name.replace(/\s+/g, ' ').trim(), area: val, areaStr: pad4(norm), rt: NaN, rawCompound: curLambda });
   };
 
   while (i < cleaned.length){
     const line = cleaned[i];
+    const wlHdr = line.match(/^(?:Wavelength|Lambda|λ|Read\s+Abs)\s*[:=(]?\s*(\d{3}(?:[.,]\d+)?)\s*nm\)?$/i)
+               || line.match(/^(\d{3}(?:[.,]\d+)?)\s*nm$/i);
+    if (wlHdr){
+      curLambda = wlHdr[1].replace(',', '.') + ' nm';
+      i++;
+      continue;
+    }
     let valMatch = line.match(/(?:^|\s)(-?[0-9]+[.,][0-9]+)\s*$/);
     if (valMatch){
       const beforeStart = valMatch.index + (/^\s/.test(valMatch[0]) ? 1 : 0);
@@ -3494,6 +3762,10 @@ function parseCaryPdfPages(pagesLines){
     i++;
   }
 
+  const distinctCaryCh = new Set(rows.map(r => r.rawCompound).filter(Boolean));
+  if (distinctCaryCh.size >= 2){
+    rows.forEach(r => { if (r.rawCompound) r.channel = r.rawCompound; });
+  }
   return rows;
 }
 
@@ -3664,22 +3936,79 @@ function parseCSV(text, forceStartRow){
   });
   return {delimiter:d, header, rows, healed, startRow: startIdx+1};
 }
+function extractCsvColChannelLabel(hdr, fallbackIdx){
+  const hStr = String(hdr || '').trim();
+  const mWl = hStr.match(/(\d{3}(?:[.,]\d+)?)\s*nm\b/i);
+  if (mWl) return mWl[1].replace(',', '.') + ' nm';
+  if (/\b(?:istd|internal\s*std|internal\s*standard)\b/i.test(hStr)) return 'ISTD';
+  let cleaned = hStr
+    .replace(/^(?:peak\s*)?(?:area|readings?|abs(?:orbance)?)\s*(?:of|:|-|\()?\s*/i, '')
+    .replace(/\s*\)?\s*(?:area|readings?|abs(?:orbance)?|\[mAU\*s\]|\(mAU\*s\))$/i, '')
+    .replace(/^\(|\)$/g, '')
+    .trim();
+  return normChannelLabel(cleaned) || `Channel ${fallbackIdx + 1}`;
+}
+
 function guessCSVColumns(header){
   const idx = (re, notRe) => header.findIndex(h => re.test(h) && !(notRe && notRe.test(h)));
-  let name = idx(/sample|nama|name/i, /compound/i);
-  let area = idx(/^area$|\barea\b|^readings?$|^abs(?:orbance)?$/i, /%|percent|ratio/i);
+  let name = idx(/sample|nama|name/i, /compound|signal/i);
+  let channelCol = idx(/^(?:compound(?:\s*name)?|analyte|zat\s*aktif|api|wavelength|panjang\s*gelombang|channel|peak\s*name)$/i);
+  const notAreaRe = /%|percent|ratio|rel|width|height|plates?|tail|symm|res|sn|s\/n|^rt\b|retention|\btime\b|\bdate\b|\bvial\b|\binj/i;
+  const isRespCol = (h) => /(?:\barea\b|\breadings?\b|\babs(?:orbance)?\b|^\d{3}(?:[.,]\d+)?\s*nm$|\(\s*\d{3}(?:[.,]\d+)?\s*nm\s*\)|\bistd\b)/i.test(String(h || '').trim()) && !notAreaRe.test(String(h || '').trim());
+  let area = idx(/^area$|\barea\b|^readings?$|^abs(?:orbance)?$|\b\d{3}(?:[.,]\d+)?\s*nm\b/i, notAreaRe);
   let rt = idx(/^rt\b|retention|\brt\b/i);
-  return {name: name<0?0:name, area: area<0?-1:area, rt};
+  const nameIdx = name < 0 ? 0 : name;
+  const multiAreas = [];
+  header.forEach((h, i) => {
+    if (i === nameIdx || i === rt || i === channelCol) return;
+    if (isRespCol(h)){
+      multiAreas.push({ colIdx: i, label: extractCsvColChannelLabel(h, multiAreas.length) });
+    }
+  });
+  if (area < 0 && multiAreas.length > 0) area = multiAreas[0].colIdx;
+  return { name: nameIdx, area: area < 0 ? -1 : area, rt, channelCol, multiAreas: multiAreas.length >= 2 ? multiAreas : null };
 }
 function csvToRows(parsed, map){
   const rows = [];
+  const multiCols = Array.isArray(map.multiAreas) && map.multiAreas.length >= 2 ? map.multiAreas : null;
   for (const f of parsed.rows){
-    const name = (f[map.name]||'').trim(); const aStr = (f[map.area]||'').trim();
-    if (!name || !aStr) continue;
+    const name = (f[map.name]||'').trim();
+    if (!name) continue;
     if (/^(sum|mean|stddev|rsd)\b/i.test(name)) continue;
     if (f[1] && /^(sum|mean|stddev|rsd)$/i.test(String(f[1]).trim())) continue;
+    if (multiCols){
+      for (const mc of multiCols){
+        const aStr = (f[mc.colIdx] || '').trim();
+        if (!aStr) continue;
+        const area = toNum(aStr);
+        if (!isFinite(area)) continue;
+        rows.push({
+          name,
+          area,
+          areaStr: pad4(aStr),
+          rt: map.rt >= 0 ? toNum(f[map.rt]) : NaN,
+          channel: mc.label
+        });
+      }
+      continue;
+    }
+    const aStr = (f[map.area]||'').trim();
+    if (!aStr) continue;
     const area = toNum(aStr); if (!isFinite(area)) continue;
-    rows.push({name, area, areaStr:pad4(aStr), rt: map.rt>=0 ? toNum(f[map.rt]) : NaN});
+    const rowCh = (map.channelCol !== undefined && map.channelCol >= 0) ? normChannelLabel(f[map.channelCol] || '') : '';
+    rows.push({
+      name,
+      area,
+      areaStr: pad4(aStr),
+      rt: map.rt>=0 ? toNum(f[map.rt]) : NaN,
+      rawCompound: rowCh
+    });
+  }
+  if (!multiCols){
+    const distinctRowCh = new Set(rows.map(r => r.rawCompound).filter(Boolean));
+    if (distinctRowCh.size >= 2){
+      rows.forEach(r => { if (r.rawCompound) r.channel = r.rawCompound; });
+    }
   }
   return rows;
 }
@@ -4522,6 +4851,31 @@ function buildCalcStdSpec(mId, B, role, stdSets, paramsObj){
   };
 }
 
+function getTwoStageSpec(mId, times){
+  if (typeof S === 'undefined' || !S || !S.twoStageConfig || !mId) return null;
+  const raw = S.twoStageConfig[mId];
+  if (!raw || !raw.enabled) return null;
+  const method = raw.method === 'B' ? 'B' : 'A';
+  const acidEndTime = (isFinite(toNum(raw.acidEndTime)) && toNum(raw.acidEndTime) > 0) ? toNum(raw.acidEndTime) : 120;
+  const volAcid = (isFinite(toNum(raw.volAcid)) && toNum(raw.volAcid) > 0) ? toNum(raw.volAcid) : 750;
+  const volSampleAcid = (raw.volSampleAcid !== null && raw.volSampleAcid !== undefined && raw.volSampleAcid !== '' && isFinite(toNum(raw.volSampleAcid)) && toNum(raw.volSampleAcid) >= 0)
+    ? toNum(raw.volSampleAcid) : 10;
+  const volBuffer = (isFinite(toNum(raw.volBuffer)) && toNum(raw.volBuffer) > 0) ? toNum(raw.volBuffer) : null;
+  const dilSampleAcid = (isFinite(toNum(raw.dilSampleAcid)) && toNum(raw.dilSampleAcid) > 0) ? toNum(raw.dilSampleAcid) : null;
+  const cumulativeMethodB = raw.cumulativeMethodB !== false;
+  const tArr = Array.isArray(times) ? times : [];
+  const explicitAcid = Array.isArray(raw.acidTimes) ? raw.acidTimes.map(Number).filter(isFinite) : null;
+  const hasLe = tArr.some(t => t <= acidEndTime);
+  const hasGt = tArr.some(t => t > acidEndTime);
+  const isAcidTime = (t) => {
+    if (explicitAcid && explicitAcid.length) return explicitAcid.includes(Number(t));
+    if (hasLe && hasGt) return Number(t) <= acidEndTime;
+    if (tArr.includes(120) && tArr.some(x => x !== 120)) return Number(t) === 120;
+    return false;
+  };
+  return { enabled: true, method, acidEndTime, volAcid, volSampleAcid, volBuffer, dilSampleAcid, cumulativeMethodB, isAcidTime };
+}
+
 function calcBatchWithStdMapping(mId, M, batchName, role, paramsObj){
   if (!M || !batchName) return null;
   const dict = role === 'ref' ? M.refBatches : M.testBatches;
@@ -4537,22 +4891,24 @@ function calcBatchWithStdMapping(mId, M, batchName, role, paramsObj){
     pctWS: dp.pctWS !== null && dp.pctWS !== undefined ? dp.pctWS : paramsObj?.pctWS,
     mrCa: dp.mrCa !== null && dp.mrCa !== undefined ? dp.mrCa : (paramsObj?.mrCa ?? 1),
     mr: dp.mr !== null && dp.mr !== undefined ? dp.mr : (paramsObj?.mr ?? 1)
-  }, spec);
+  }, spec, mId);
 }
 
-// --- Kalkulasi Profil Disolusi Aman ---
-function calcBatchProfile(M, B, p, stdSetOrSpec){
+// --- Kalkulasi Profil Disolusi Aman (Mendukung Single-Stage & Two-Stage Acid-Buffer Metode A/B) ---
+function calcBatchProfile(M, B, p, stdSetOrSpec, mIdOpt){
+  const mId = mIdOpt || (M && M.id) || '';
   const times = (M && M.times) ? M.times : [];
   const vesselsList = (B && B.vessels && B.vessels.length) ? B.vessels : [];
   const V = vesselsList.length ? Math.max(...vesselsList) : 0;
   const isSpec = Boolean(stdSetOrSpec && stdSetOrSpec.isSpec);
+  const tsSpec = getTwoStageSpec(mId, times);
 
   const T = times.length;
   const fallbackWs = (p && isFinite(toNum(p.ws)) && toNum(p.ws) > 0) ? toNum(p.ws) : NaN;
   const lc = (p && isFinite(toNum(p.lc)) && toNum(p.lc) > 0) ? toNum(p.lc) : NaN;
   const dilStd = (p && isFinite(toNum(p.dilStd)) && toNum(p.dilStd) > 0) ? toNum(p.dilStd) : NaN;
   const dilSample = (p && isFinite(toNum(p.dilSample)) && toNum(p.dilSample) > 0) ? toNum(p.dilSample) : NaN;
-  const volMedia = (p && isFinite(toNum(p.volMedia)) && toNum(p.volMedia) > 0) ? toNum(p.volMedia) : NaN;
+  const volMedia = (p && isFinite(toNum(p.volMedia)) && toNum(p.volMedia) > 0) ? toNum(p.volMedia) : (tsSpec && tsSpec.volBuffer ? tsSpec.volBuffer : NaN);
   const volRep = (p && isFinite(toNum(p.volRep)) && toNum(p.volRep) >= 0) ? toNum(p.volRep) : 0;
   const pctWS = (p && isFinite(toNum(p.pctWS))) ? toNum(p.pctWS) : NaN;
   const mrCa = (p && isFinite(toNum(p.mrCa)) && toNum(p.mrCa) > 0) ? toNum(p.mrCa) : 1;
@@ -4627,19 +4983,72 @@ function calcBatchProfile(M, B, p, stdSetOrSpec){
       ? NaN
       : (wsNumV / lc) * (dilSample / dilStdV) * (mrV / mrCaV) * pctWSV / stdMeanV;
 
-    const raw = times.map(t => (B.cells[v+'|'+t] ? B.cells[v+'|'+t].area * kV : NaN));
-    const corr = []; let cum = 0;
-    for (let i = 0; i < T; i++){
-      if (!isFinite(raw[i])){
-        corr.push(NaN);
-        continue;
+    if (!tsSpec){
+      const raw = times.map(t => (B.cells[v+'|'+t] ? B.cells[v+'|'+t].area * kV : NaN));
+      const corr = []; let cum = 0;
+      for (let i = 0; i < T; i++){
+        if (!isFinite(raw[i])){
+          corr.push(NaN);
+          continue;
+        }
+        const corrTerm = (volRep > 0 && volMedia > 0) ? (volRep / volMedia) * cum : 0;
+        const c = raw[i] + corrTerm;
+        corr.push(c);
+        cum += c;
       }
-      const corrTerm = (volRep > 0 && volMedia > 0) ? (volRep / volMedia) * cum : 0;
-      const c = raw[i] + corrTerm;
-      corr.push(c);
-      cum += c;
+      res.push(corr);
+    } else {
+      const volBuf = tsSpec.volBuffer || volMedia;
+      const effDilAcid = tsSpec.dilSampleAcid !== null
+        ? tsSpec.dilSampleAcid
+        : (isFinite(dilSample) && volBuf > 0 ? dilSample * (tsSpec.volAcid / volBuf) : dilSample);
+      const kAcid = (!isFinite(kV) || !isFinite(dilSample) || dilSample <= 0 || !isFinite(effDilAcid))
+        ? NaN
+        : kV * (effDilAcid / dilSample);
+
+      // Hitung tahap asam terlebih dahulu (agar tetap akurat meskipun label waktu buffer lebih kecil, mis. Asam 120' lalu Buffer 15')
+      let cumAcid = 0;
+      let lastAcidTotal = 0;
+      const acidValByIdx = {};
+      for (let i = 0; i < T; i++){
+        if (!tsSpec.isAcidTime(times[i])) continue;
+        const cell = B.cells[v + '|' + times[i]];
+        const rAcid = cell ? cell.area * kAcid : NaN;
+        if (!isFinite(rAcid)){
+          acidValByIdx[i] = NaN;
+          continue;
+        }
+        const acidRepTerm = (tsSpec.volSampleAcid > 0 && tsSpec.volAcid > 0) ? (tsSpec.volSampleAcid / tsSpec.volAcid) * cumAcid : 0;
+        const cAcid = rAcid + acidRepTerm;
+        acidValByIdx[i] = cAcid;
+        cumAcid += cAcid;
+        lastAcidTotal = cAcid;
+      }
+      const acidRemovedPct = (tsSpec.volSampleAcid > 0 && tsSpec.volAcid > 0) ? (tsSpec.volSampleAcid / tsSpec.volAcid) * cumAcid : 0;
+      const acidCarryToBuffer = tsSpec.method === 'A'
+        ? acidRemovedPct
+        : (tsSpec.cumulativeMethodB ? lastAcidTotal : 0);
+
+      let cumBuf = 0;
+      const corr = [];
+      for (let i = 0; i < T; i++){
+        if (tsSpec.isAcidTime(times[i])){
+          corr.push(acidValByIdx[i]);
+          continue;
+        }
+        const cell = B.cells[v + '|' + times[i]];
+        const rBuf = cell ? cell.area * kV : NaN;
+        if (!isFinite(rBuf)){
+          corr.push(NaN);
+          continue;
+        }
+        const bufRepTerm = (volRep > 0 && volBuf > 0) ? (volRep / volBuf) * cumBuf : 0;
+        const cBufOnly = rBuf + bufRepTerm;
+        cumBuf += cBufOnly;
+        corr.push(cBufOnly + acidCarryToBuffer);
+      }
+      res.push(corr);
     }
-    res.push(corr);
   }
 
   const usedStdSets = stdGroupOrder.map(id => ({
@@ -4671,16 +5080,17 @@ function calcBatchProfile(M, B, p, stdSetOrSpec){
     stdRSD: firstUsed ? firstUsed.stdRSD : NaN,
     isMultiStd: usedStdSets.length > 1,
     usedStdSets,
-    vesselStdInfo
+    vesselStdInfo,
+    twoStage: tsSpec || null
   };
 }
 
-// --- Evaluasi f2 Otomatis (FDA / EMA / BPOM) ---
+// --- Evaluasi f2 & f1 Otomatis (FDA / EMA / BPOM) + Bootstrap f2 (BCa 90% CI) ---
 function evalSimilarityF2(times, refMeans, testMeans, refStats, testStats){
   const T = Math.min((times||[]).length, (refMeans||[]).length, (testMeans||[]).length);
   if (T < 1){
     return {
-      f2: NaN, n: 0, usedTimes: [], usedRef: [], usedTest: [],
+      f2: NaN, f1: NaN, n: 0, usedTimes: [], usedRef: [], usedTest: [],
       cutoffIdx: -1, reason: 'Data titik waktu tidak cukup untuk perhitungan f2',
       both85at15: false, rsdExceeded: false, rsdDetails: [],
       isSimilar: false, minPointsValid: false
@@ -4733,11 +5143,17 @@ function evalSimilarityF2(times, refMeans, testMeans, refStats, testStats){
   const usedTest = testMeans.slice(0, n);
 
   let sumSq = 0;
+  let sumAbsDiff = 0;
+  let sumRef = 0;
   for (let i = 0; i < n; i++){
-    sumSq += Math.pow(usedRef[i] - usedTest[i], 2);
+    const diff = usedRef[i] - usedTest[i];
+    sumSq += diff * diff;
+    sumAbsDiff += Math.abs(diff);
+    sumRef += usedRef[i];
   }
   const factor = Math.pow(1 + sumSq / n, -0.5);
   const f2Val = 50 * Math.log10(factor * 100);
+  const f1Val = sumRef > 0 ? (sumAbsDiff / sumRef) * 100 : NaN;
 
   let rsdExceeded = false;
   const rsdDetails = [];
@@ -4754,6 +5170,7 @@ function evalSimilarityF2(times, refMeans, testMeans, refStats, testStats){
 
   return {
     f2: f2Val,
+    f1: f1Val,
     n,
     usedTimes,
     usedRef,
@@ -4766,6 +5183,269 @@ function evalSimilarityF2(times, refMeans, testMeans, refStats, testStats){
     isSimilar: f2Val >= 50 && f2Val <= 100,
     minPointsValid: n >= 3
   };
+}
+
+function evalMediumSimilarity(mId, times, refCalc, testCalc){
+  const tArr = Array.isArray(times) ? times : [];
+  const rStats = (refCalc && refCalc.stats) ? refCalc.stats : [];
+  const tStats = (testCalc && testCalc.stats) ? testCalc.stats : [];
+  const ts = getTwoStageSpec(mId, tArr);
+  if (ts){
+    const bufIdx = [];
+    const acidTimes = [];
+    tArr.forEach((t, idx) => {
+      if (ts.isAcidTime(t)) acidTimes.push(t);
+      else bufIdx.push(idx);
+    });
+    if (bufIdx.length > 0 && acidTimes.length > 0){
+      const bTimes = bufIdx.map(i => tArr[i]);
+      const bRefMeans = bufIdx.map(i => rStats[i] ? rStats[i].avg : NaN);
+      const bTestMeans = bufIdx.map(i => tStats[i] ? tStats[i].avg : NaN);
+      const bRefStats = bufIdx.map(i => rStats[i]);
+      const bTestStats = bufIdx.map(i => tStats[i]);
+      // Pada uji enterik 2 tahap, Very Rapid 15' tidak menggugurkan evaluasi tahap buffer jika penomoran waktu kumulatif (>15'), namun jika waktu buffer relatif (15') tetap mengikuti pedoman dapar
+      const res = evalSimilarityF2(bTimes, bRefMeans, bTestMeans, bRefStats, bTestStats);
+      res.twoStageFiltered = true;
+      res.acidTimes = acidTimes;
+      res.bufferIndices = bufIdx;
+      return res;
+    }
+  }
+  return evalSimilarityF2(
+    tArr,
+    rStats.map(x => x.avg),
+    tStats.map(x => x.avg),
+    rStats,
+    tStats
+  );
+}
+
+// --- Bootstrap f2 (BCa 90% Confidence Interval, B = 5000, Deterministic PRNG) ---
+function stdNormCdf(z){
+  if (!isFinite(z)) return z > 0 ? 1 : 0;
+  if (z < -8) return 0;
+  if (z > 8) return 1;
+  const neg = z < 0;
+  const x = Math.abs(z) / Math.SQRT2;
+  const t = 1 / (1 + 0.3275911 * x);
+  const erf = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+  return 0.5 * (1 + (neg ? -erf : erf));
+}
+
+function stdNormInv(p){
+  if (!(p > 0 && p < 1)) return p <= 0 ? -8 : 8;
+  // Acklam rational approximation
+  const a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02, 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00];
+  const b = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02, 6.680131188771972e+01, -1.328068155288572e+01];
+  const c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00, -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00];
+  const d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00];
+  const plow = 0.02425, phigh = 1 - plow;
+  let q, r;
+  if (p < plow){
+    q = Math.sqrt(-2 * Math.log(p));
+    return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);
+  }
+  if (p <= phigh){
+    q = p - 0.5;
+    r = q * q;
+    return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q / (((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+  }
+  q = Math.sqrt(-2 * Math.log(1 - p));
+  return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);
+}
+
+function computeF2CoreFromMeans(times, rMeans, tMeans){
+  const T = Math.min(times.length, rMeans.length, tMeans.length);
+  if (T < 1) return NaN;
+  let cutoffIdx = T - 1;
+  for (let i = 0; i < T; i++){
+    if (rMeans[i] >= 85 || tMeans[i] >= 85){ cutoffIdx = i; break; }
+  }
+  if (T >= 3 && cutoffIdx < 2) cutoffIdx = 2;
+  const n = cutoffIdx + 1;
+  let sumSq = 0;
+  for (let i = 0; i < n; i++){
+    const d = rMeans[i] - tMeans[i];
+    if (!isFinite(d)) return NaN;
+    sumSq += d * d;
+  }
+  return 50 * Math.log10(100 / Math.sqrt(1 + sumSq / n));
+}
+
+function evalBootstrapF2(times, refCalc, testCalc, opts = {}){
+  const B = Math.max(500, Number(opts.B) || 5000);
+  const mId = opts.mId || '';
+  const rawTimes = Array.isArray(times) ? times : [];
+  const ts = getTwoStageSpec(mId, rawTimes);
+  let colIdx = rawTimes.map((_, i) => i);
+  if (ts){
+    const bOnly = colIdx.filter(i => !ts.isAcidTime(rawTimes[i]));
+    if (bOnly.length > 0 && bOnly.length < colIdx.length) colIdx = bOnly;
+  }
+  const evalTimes = colIdx.map(i => rawTimes[i]);
+  const T = evalTimes.length;
+  const extractMatrix = (calc) => {
+    if (!calc || !Array.isArray(calc.res)) return [];
+    return calc.res
+      .filter(row => Array.isArray(row))
+      .map(row => colIdx.map(ci => row[ci]))
+      .filter(row => row.length === T && row.every(v => typeof v === 'number' && isFinite(v)));
+  };
+  const refMat = extractMatrix(refCalc);
+  const testMat = extractMatrix(testCalc);
+  const n1 = refMat.length;
+  const n2 = testMat.length;
+  if (T < 1 || n1 < 2 || n2 < 2){
+    return { valid: false, reason: 'Minimal 2 vessel lengkap pada Produk Uji & Pembanding diperlukan untuk Bootstrap f2.' };
+  }
+
+  // Deterministic hash & cache
+  const sigStr = `${B}|${evalTimes.join(',')}|R:${refMat.map(r=>r.map(x=>x.toFixed(4)).join(',')).join(';')}|T:${testMat.map(r=>r.map(x=>x.toFixed(4)).join(',')).join(';')}`;
+  if (typeof S !== 'undefined' && S){
+    S._bootCache = S._bootCache || {};
+    if (S._bootCache[sigStr]) return S._bootCache[sigStr];
+  }
+  let hSeed = 2166136261 >>> 0;
+  for (let i = 0; i < sigStr.length; i++){
+    hSeed ^= sigStr.charCodeAt(i);
+    hSeed = Math.imul(hSeed, 16777619) >>> 0;
+  }
+  let rngState = (hSeed || 0x9e3779b9) >>> 0;
+  const rand = () => {
+    rngState = (rngState + 0x6D2B79F5) >>> 0;
+    let t = Math.imul(rngState ^ (rngState >>> 15), 1 | rngState);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+
+  const colMeans = (mat) => {
+    const m = new Array(T).fill(0);
+    const len = mat.length;
+    for (let r = 0; r < len; r++){
+      const row = mat[r];
+      for (let c = 0; c < T; c++) m[c] += row[c];
+    }
+    for (let c = 0; c < T; c++) m[c] /= len;
+    return m;
+  };
+
+  const refOrigMean = colMeans(refMat);
+  const testOrigMean = colMeans(testMat);
+  const obsF2 = computeF2CoreFromMeans(evalTimes, refOrigMean, testOrigMean);
+  if (!isFinite(obsF2)){
+    return { valid: false, reason: 'f2 observasi tidak dapat dihitung.' };
+  }
+
+  // Resampling profil vessel utuh sebanyak B kali
+  const bootVals = [];
+  const rSum = new Array(T);
+  const tSum = new Array(T);
+  for (let b = 0; b < B; b++){
+    for (let c = 0; c < T; c++){ rSum[c] = 0; tSum[c] = 0; }
+    for (let i = 0; i < n1; i++){
+      const pick = refMat[Math.floor(rand() * n1)];
+      for (let c = 0; c < T; c++) rSum[c] += pick[c];
+    }
+    for (let j = 0; j < n2; j++){
+      const pick = testMat[Math.floor(rand() * n2)];
+      for (let c = 0; c < T; c++) tSum[c] += pick[c];
+    }
+    for (let c = 0; c < T; c++){ rSum[c] /= n1; tSum[c] /= n2; }
+    const val = computeF2CoreFromMeans(evalTimes, rSum, tSum);
+    if (isFinite(val)) bootVals.push(val);
+  }
+  const Bvalid = bootVals.length;
+  if (Bvalid < 100){
+    return { valid: false, reason: 'Sampel bootstrap valid tidak mencukupi.' };
+  }
+  bootVals.sort((a, b) => a - b);
+
+  // Bias-correction factor z0
+  let lessCount = 0;
+  for (let i = 0; i < Bvalid; i++){
+    if (bootVals[i] < obsF2) lessCount++;
+    else if (bootVals[i] === obsF2) lessCount += 0.5;
+  }
+  const p0 = Math.min(1 - 0.5 / Bvalid, Math.max(0.5 / Bvalid, lessCount / Bvalid));
+  const z0 = stdNormInv(p0);
+
+  // Two-sample delete-1 Jackknife untuk acceleration factor (a)
+  const jack1 = [];
+  for (let i = 0; i < n1; i++){
+    const subM = new Array(T);
+    for (let c = 0; c < T; c++) subM[c] = (refOrigMean[c] * n1 - refMat[i][c]) / (n1 - 1);
+    const jf = computeF2CoreFromMeans(evalTimes, subM, testOrigMean);
+    if (isFinite(jf)) jack1.push(jf);
+  }
+  const jack2 = [];
+  for (let j = 0; j < n2; j++){
+    const subM = new Array(T);
+    for (let c = 0; c < T; c++) subM[c] = (testOrigMean[c] * n2 - testMat[j][c]) / (n2 - 1);
+    const jf = computeF2CoreFromMeans(evalTimes, refOrigMean, subM);
+    if (isFinite(jf)) jack2.push(jf);
+  }
+  const mJ1 = mean(jack1);
+  const mJ2 = mean(jack2);
+  let numA = 0, den1 = 0, den2 = 0;
+  for (const v of jack1){
+    const l = (jack1.length - 1) * (mJ1 - v);
+    numA += (l * l * l) / Math.pow(jack1.length, 3);
+    den1 += (l * l) / Math.pow(jack1.length, 2);
+  }
+  for (const v of jack2){
+    const l = (jack2.length - 1) * (mJ2 - v);
+    numA += (l * l * l) / Math.pow(jack2.length, 3);
+    den2 += (l * l) / Math.pow(jack2.length, 2);
+  }
+  const denSum = den1 + den2;
+  const accel = denSum > 1e-15 ? (numA / (6 * Math.pow(denSum, 1.5))) : 0;
+
+  // BCa 90% Confidence Interval (alpha = 0.05 -> zLow = -1.644853627, zHigh = +1.644853627)
+  const zAlphaLow = stdNormInv(0.05);
+  const zAlphaHigh = stdNormInv(0.95);
+  const bcaProb = (zA) => {
+    const num = z0 + zA;
+    const den = 1 - accel * num;
+    if (Math.abs(den) < 1e-9) return zA < 0 ? 0 : 1;
+    return stdNormCdf(z0 + num / den);
+  };
+  const alpha1 = Math.min(1, Math.max(0, bcaProb(zAlphaLow)));
+  const alpha2 = Math.min(1, Math.max(0, bcaProb(zAlphaHigh)));
+
+  const quantileSorted = (arr, q) => {
+    const pos = q * (arr.length - 1);
+    const lo = Math.floor(pos);
+    const hi = Math.min(arr.length - 1, lo + 1);
+    const frac = pos - lo;
+    return arr[lo] * (1 - frac) + arr[hi] * frac;
+  };
+
+  const bcaLow = quantileSorted(bootVals, alpha1);
+  const bcaHigh = quantileSorted(bootVals, alpha2);
+  const bootMean = mean(bootVals);
+  const bootMedian = quantileSorted(bootVals, 0.5);
+
+  const out = {
+    valid: true,
+    B: Bvalid,
+    n1,
+    n2,
+    obsF2,
+    bootMean,
+    bootMedian,
+    bcaLow,
+    bcaHigh,
+    z0,
+    accel,
+    alpha1,
+    alpha2,
+    isSimilar: isFinite(bcaLow) && bcaLow >= 50
+  };
+  if (typeof S !== 'undefined' && S && S._bootCache){
+    if (Object.keys(S._bootCache).length > 40) S._bootCache = {};
+    S._bootCache[sigStr] = out;
+  }
+  return out;
 }
 
 function classifyF2Outcome(f2Res){
@@ -4813,18 +5493,62 @@ function buildTabWrites(a){
   w('M22:M26', Array.from({length: 5}, (_, i) => [a.std && a.std[i] != null ? a.std[i] : '']));
   w('N25:O26', [[a.bsMid[0]??'', a.bsEnd[0]??''],[a.bsMid[1]??'', a.bsEnd[1]??'']]);
   
-  const calcF = (col,i) => {
+  const ts = (a.twoStage && a.twoStage.enabled) ? a.twoStage : null;
+  const timesArr = Array.isArray(a.times) && a.times.length
+    ? a.times.slice(0, T)
+    : (a.labels || []).slice(0, T).map(s => Number(String(s).replace(/[^0-9.]/g, '')));
+  const acidIdxs = [];
+  const bufIdxs = [];
+  if (ts){
+    for (let k = 0; k < T; k++){
+      if (typeof ts.isAcidTime === 'function' && ts.isAcidTime(timesArr[k])) acidIdxs.push(k);
+      else bufIdxs.push(k);
+    }
+  }
+
+  const calcF = (col, i, k) => {
     const ov = a.vesselStdOverrides && a.vesselStdOverrides[i];
+    const isAcidCol = Boolean(ts && acidIdxs.includes(k));
+    const dilSampleExpr = (isAcidCol && ts.dilSampleAcid !== null && isFinite(ts.dilSampleAcid) && ts.dilSampleAcid > 0)
+      ? Number(ts.dilSampleAcid)
+      : '$E$16';
+    const acidVolScale = (isAcidCol && !(ts.dilSampleAcid !== null && isFinite(ts.dilSampleAcid) && ts.dilSampleAcid > 0))
+      ? `*(${Number(ts.volAcid)}/${(ts.volBuffer && ts.volBuffer > 0) ? Number(ts.volBuffer) : '$M$15'})`
+      : '';
     if (ov && ov.isCustom && isFinite(ov.stdMean) && ov.stdMean > 0 && isFinite(ov.ws) && ov.ws > 0){
       const dStdExpr = (isFinite(ov.dilStd) && ov.dilStd > 0 && ov.dilStd !== P.dilStd) ? Number(ov.dilStd) : '$E$15';
       const pctExpr = (isFinite(ov.pctWS) && ov.pctWS > 0 && ov.pctWS !== P.pctWS) ? Number(ov.pctWS) : '$M$16';
       const mrCaExpr = (isFinite(ov.mrCa) && ov.mrCa > 0 && ov.mrCa !== P.mrCa) ? Number(ov.mrCa) : '$M$17';
       const mrExpr = (isFinite(ov.mr) && ov.mr > 0 && ov.mr !== P.mr) ? Number(ov.mr) : '$M$18';
-      return `=(${col}${21+i}/${Number(ov.stdMean.toFixed(6))})*(${Number(ov.ws)}/$E$14)*($E$16/${dStdExpr})*(${mrExpr}/${mrCaExpr})*(${pctExpr})`;
+      return `=(${col}${21+i}/${Number(ov.stdMean.toFixed(6))})*(${Number(ov.ws)}/$E$14)*(${dilSampleExpr}/${dStdExpr})*(${mrExpr}/${mrCaExpr})*(${pctExpr})${acidVolScale}`;
     }
-    return `=(${col}${21+i}/$M$27)*($N$22/$E$14)*($E$16/$E$15)*($M$18/$M$17)*($M$16)`;
+    return `=(${col}${21+i}/$M$27)*($N$22/$E$14)*(${dilSampleExpr}/$E$15)*($M$18/$M$17)*($M$16)${acidVolScale}`;
   };
-  const resF = (col,k,i) => k===0 ? `=${col}${38+i}` : (k===1 ? `=${col}${38+i}+($M$14/$M$15)*D${54+i}` : `=${col}${38+i}+($M$14/$M$15)*SUM(D${54+i}:${colL(k-1)}${54+i})`);
+  const resF = (col, k, i) => {
+    if (!ts){
+      return k===0 ? `=${col}${38+i}` : (k===1 ? `=${col}${38+i}+($M$14/$M$15)*D${54+i}` : `=${col}${38+i}+($M$14/$M$15)*SUM(D${54+i}:${colL(k-1)}${54+i})`);
+    }
+    if (acidIdxs.includes(k)){
+      const prevAcids = acidIdxs.filter(idx => idx < k);
+      if (!prevAcids.length || !(ts.volSampleAcid > 0 && ts.volAcid > 0)) return `=${col}${38+i}`;
+      return `=${col}${38+i}+(${Number(ts.volSampleAcid)}/${Number(ts.volAcid)})*(${prevAcids.map(idx => `${colL(idx)}${54+i}`).join('+')})`;
+    }
+    const prevBufs = bufIdxs.filter(idx => idx < k);
+    let expr = `=${col}${38+i}`;
+    if (acidIdxs.length){
+      if (ts.method === 'A'){
+        if (ts.volSampleAcid > 0 && ts.volAcid > 0){
+          expr += `+(${Number(ts.volSampleAcid)}/${Number(ts.volAcid)})*(${acidIdxs.map(idx => `${colL(idx)}${54+i}`).join('+')})`;
+        }
+      } else if (ts.cumulativeMethodB !== false){
+        expr += `+${colL(acidIdxs[acidIdxs.length - 1])}${54+i}`;
+      }
+    }
+    if (prevBufs.length){
+      expr += `+($M$14/$M$15)*(${prevBufs.map(idx => `${colL(idx)}${54+i}`).join('+')})`;
+    }
+    return expr;
+  };
 
   // Gabungkan seluruh baris vessel (1..12) dan statistik (67..71) menjadi blok matriks 2D agar penulisan 20x lebih cepat
   const calcGrid = Array.from({length: 12}, () => []);
@@ -4845,7 +5569,7 @@ function buildTabWrites(a){
     statGrid[4].push(`=${col}70/${col}69*100`);
 
     for (let i=1;i<=12;i++){
-      calcGrid[i-1].push(i <= V ? calcF(col,i) : '');
+      calcGrid[i-1].push(i <= V ? calcF(col,i,k) : '');
       resGrid[i-1].push(i <= V ? resF(col,k,i) : '');
     }
   }
@@ -4939,9 +5663,34 @@ const DEF_CALC = {
 };
 const COLORS = ['#0d9488', '#c2410c', '#6d28d9', '#0369a1', '#be123c', '#4d7c0f'];
 
+function createDefaultSpecialCalc(){
+  return {
+    mode: 'none', // 'none' | 'istd' | 'dualLambda' | 'sumPeaks' | 'vierordt'
+    istd: { istdChannel: '' },
+    dualLambda: { primaryChannel: '', refChannel: '' },
+    sumPeaks: { primaryChannel: '', applyToSample: true, applyToStd: true, extraPeaks: [] },
+    vierordt: {
+      lambda1Channel: '', lambda2Channel: '',
+      api1Name: 'Zat Aktif 1', api2Name: 'Zat Aktif 2',
+      aStdX1: null, aStdX2: null, aStdY1: null, aStdY2: null
+    }
+  };
+}
+
 const S = {
   testFiles:[], refFiles:[],
   model:null,
+  detectedChannels:[],
+  apiList:['__default__'],
+  activeApi:'__default__',
+  p4ViewAllApis:false,
+  modelsByApi:{},
+  apiData:{},
+  specialCalc: createDefaultSpecialCalc(),
+  twoStageConfig:{}, // mId -> { enabled, method, acidEndTime, volAcid, volSampleAcid, volBuffer, dilSampleAcid, cumulativeMethodB, acidTimes }
+  manualBootstrapOpen:{},
+  _bootCache:{},
+  _vierordtResolved:null,
   stdMapping:{}, stdMappingByFile:{}, manualStdMapping:{}, splitSharedMap:{},
   omittedBracketing:{}, manualBracketingOpen:{},
   wsWeights:{},
@@ -5044,9 +5793,15 @@ function resetAllParams(){
   Object.assign(S.condParams, { api:'', apparatusPreset:'', apparatus:'', instrumentPreset:'', instrument:'', rpm:'', methodRef:'' });
   S.wsWeights = {};
   S.stdParams = {};
+  S.apiData = {};
+  S.specialCalc = createDefaultSpecialCalc();
+  S.twoStageConfig = {};
+  S.manualBootstrapOpen = {};
+  S._bootCache = {};
   S.mediaRunDates = { test:{}, ref:{} };
   S.useMr = false;
   store();
+  rebuild();
   renderParams();
   renderResults();
 }
@@ -5191,9 +5946,7 @@ async function readPdf(file, role){
 
 function textEntry(name, text, role, isPaste=false){
   const lines=text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
-  const pr=parseRowsFromLines(lines);
   const meta=parseHeaderMeta(text, isPaste ? '' : name);
-  if(pr.length>=3 && pr.length>=lines.length*0.5) return {role, kind:'text', name, rawText:text, rows:pr, meta};
   let parsed=parseCSV(text, isPaste ? 1 : 11);
   let map=guessCSVColumns(parsed.header);
   if(!isPaste && map.area < 0){
@@ -5210,7 +5963,13 @@ function textEntry(name, text, role, isPaste=false){
       }
     }
   }
+  const hasMultiCsv = Boolean((map.multiAreas && map.multiAreas.length >= 2) || (map.channelCol !== undefined && map.channelCol >= 0));
   const csvRows = map.area >= 0 ? csvToRows(parsed, map) : [];
+  if (hasMultiCsv && csvRows.length > 0){
+    return {role, kind:'csv', name, rawText:text, parsed, map, meta};
+  }
+  const pr=parseRowsFromLines(lines);
+  if(pr.length>=3 && pr.length>=lines.length*0.5) return {role, kind:'text', name, rawText:text, rows:pr, meta};
   if (pr.length > 0 && csvRows.length === 0){
     return {role, kind:'text', name, rawText:text, rows:pr, meta};
   }
@@ -5284,6 +6043,7 @@ async function tryAiTableFallback(entry, onProgress){
       const nm = String((r && r.name) || '').replace(/\s+/g, ' ').trim();
       const aStr = String((r && (r.areaStr ?? r.area)) || '').trim();
       const rStr = String((r && (r.rtStr ?? r.rt)) || '').trim();
+      const chStr = normChannelLabel((r && r.channel) || '');
       if (!nm || summaryRe.test(nm)) continue;
       if (!verifyAreaTokenInText(aStr, lookup)){
         rejected++;
@@ -5299,8 +6059,13 @@ async function tryAiTableFallback(entry, onProgress){
         name: nm,
         area: areaVal,
         areaStr: pad4(areaVal),
-        rt: isFinite(rtVal) ? rtVal : NaN
+        rt: isFinite(rtVal) ? rtVal : NaN,
+        rawCompound: chStr
       });
+    }
+    const aiDistinctCh = new Set(verified.map(v => v.rawCompound).filter(Boolean));
+    if (aiDistinctCh.size >= 2){
+      verified.forEach(v => { if (v.rawCompound) v.channel = v.rawCompound; });
     }
     if (!verified.length) return false;
     if (entry.kind === 'csv'){
@@ -5625,6 +6390,12 @@ function removeFile(id, role){
     S.omittedBracketing = {};
     S.manualBracketingOpen = {};
     S.stdParams = {};
+    S.apiData = {};
+    S.detectedChannels = [];
+    S.apiList = ['__default__'];
+    S.activeApi = '__default__';
+    S.modelsByApi = {};
+    S._bootCache = {};
     S.mediaRunDates = { test:{}, ref:{} };
   }
   S.lastSkippedSig = '';
@@ -5668,6 +6439,12 @@ function clearRoleFiles(role){
     S.omittedBracketing = {};
     S.manualBracketingOpen = {};
     S.stdParams = {};
+    S.apiData = {};
+    S.detectedChannels = [];
+    S.apiList = ['__default__'];
+    S.activeApi = '__default__';
+    S.modelsByApi = {};
+    S._bootCache = {};
     S.mediaRunDates = { test:{}, ref:{} };
   }
   S.lastSkippedSig = '';
@@ -5736,6 +6513,12 @@ function renderFileList(boxEl, files, role){
       rightControls.append(h('span', { class: 'badge err' }, 'Gagal'));
     } else {
       rightControls.append(h('span', { class: 'badge ' + (rows.length ? 'ok' : 'err') }, rows.length + ' baris'));
+      const fileChs = [...new Set(rows.map(rw => normChannelLabel(rw && rw.channel)).filter(Boolean))];
+      if (fileChs.length > 1){
+        rightControls.append(h('span', { class: 'badge info', title: 'Kanal terdeteksi: ' + fileChs.join(', ') }, fileChs.length + ' kanal'));
+      } else if (fileChs.length === 1){
+        rightControls.append(h('span', { class: 'badge info', title: 'Kanal: ' + fileChs[0] }, fileChs[0]));
+      }
       if (!rows.length && f.rawText && (S.backendUrl || S.gasUrl)){
         rightControls.append(h('button', {
           type: 'button',
@@ -5798,60 +6581,195 @@ function renderFileList(boxEl, files, role){
   }
 }
 
-function rebuild(){
-  const allInjections = [];
-  const fileMetaMap = {};
-  S.badDec = 0;
+function isMultiApiActive(){
+  return Array.isArray(S.apiList) && S.apiList.length > 1;
+}
+function formatApiLabel(apiKey){
+  if (!apiKey || apiKey === '__default__') return S.condParams.api || '';
+  return String(apiKey);
+}
+function ensureApiDataRecord(apiKey){
+  S.apiData = S.apiData || {};
+  if (!S.apiData[apiKey]){
+    S.apiData[apiKey] = {
+      lc: S.testParams.lc ?? null,
+      dilSample: S.testParams.dilSample ?? null,
+      wsWeights: {},
+      stdParams: {},
+      stdMapping: {},
+      stdMappingByFile: {},
+      manualStdMapping: {}
+    };
+  }
+  return S.apiData[apiKey];
+}
+function saveCurrentApiSnapshot(){
+  if (!isMultiApiActive()) return;
+  const k = S.activeApi || S.apiList[0] || '__default__';
+  const rec = ensureApiDataRecord(k);
+  rec.lc = S.testParams.lc;
+  rec.dilSample = S.testParams.dilSample;
+  rec.wsWeights = S.wsWeights;
+  rec.stdParams = S.stdParams;
+  rec.stdMapping = S.stdMapping;
+  rec.stdMappingByFile = S.stdMappingByFile;
+  rec.manualStdMapping = S.manualStdMapping;
+}
+function activateApiContext(apiKey){
+  if (!isMultiApiActive()){
+    S.activeApi = '__default__';
+    if (S.modelsByApi && S.modelsByApi['__default__']) S.model = S.modelsByApi['__default__'];
+    return;
+  }
+  const target = S.apiList.includes(apiKey) ? apiKey : S.apiList[0];
+  S.activeApi = target;
+  const rec = ensureApiDataRecord(target);
+  S.model = (S.modelsByApi && S.modelsByApi[target]) || S.model;
+  S.testParams.lc = rec.lc;
+  S.refParams.lc = rec.lc;
+  S.testParams.dilSample = rec.dilSample;
+  S.refParams.dilSample = rec.dilSample;
+  S.wsWeights = rec.wsWeights;
+  S.stdParams = rec.stdParams;
+  S.stdMapping = rec.stdMapping;
+  S.stdMappingByFile = rec.stdMappingByFile;
+  S.manualStdMapping = rec.manualStdMapping;
+}
+function setActiveApi(apiKey){
+  if (!isMultiApiActive()) return;
+  saveCurrentApiSnapshot();
+  activateApiContext(apiKey);
+  if (S.step === 2) renderCheck();
+  if (S.step === 3) renderParams();
+  if (S.step === 4) renderResults();
+  if (S.step === 5) renderSend();
+}
+function withApiContext(apiKey, fn){
+  if (!isMultiApiActive() || apiKey === '__default__') return fn('__default__');
+  saveCurrentApiSnapshot();
+  const prev = S.activeApi;
+  activateApiContext(apiKey);
+  try {
+    return fn(apiKey);
+  } finally {
+    activateApiContext(prev);
+  }
+}
+async function withApiContextAsync(apiKey, fn){
+  if (!isMultiApiActive() || apiKey === '__default__') return await fn('__default__');
+  saveCurrentApiSnapshot();
+  const prev = S.activeApi;
+  activateApiContext(apiKey);
+  try {
+    return await fn(apiKey);
+  } finally {
+    activateApiContext(prev);
+  }
+}
 
-  const activeTestFiles = S.testFiles.filter(f => !isFileIgnored('test', f.name));
-  const activeRefFiles = S.refFiles.filter(f => !isFileIgnored('ref', f.name));
-  const collect = (files, role) => {
-    for(const f of files){
-      fileMetaMap[f.name] = f.meta || {};
-      fileMetaMap[role + '::' + f.name] = f.meta || {};
-      for(const r of fileRows(f)){
-        allInjections.push({...r, file:f.name, role});
-        const cls = classifyName(r.name, f.name, role);
-        if(cls.type!=='other' && cls.type!=='ignored' && decimalsOf(r.areaStr)!==4) S.badDec++;
+function cloneBuiltModel(src){
+  if (!src) return null;
+  const media = {};
+  for (const mId of Object.keys(src.media || {})){
+    const M = src.media[mId];
+    const cloneBatchDict = (dict) => {
+      const out = {};
+      for (const bKey of Object.keys(dict || {})){
+        const B = dict[bKey];
+        const cells = {};
+        for (const ck of Object.keys(B.cells || {})){
+          cells[ck] = { ...B.cells[ck] };
+        }
+        out[bKey] = {
+          ...B,
+          vessels: [...(B.vessels || [])],
+          files: B.files ? [...B.files] : undefined,
+          cells
+        };
       }
-    }
-  };
-  collect(activeTestFiles, 'test');
-  collect(activeRefFiles, 'ref');
+      return out;
+    };
+    media[mId] = {
+      ...M,
+      times: [...(M.times || [])],
+      files: new Set(M.files || []),
+      conflicts: [...(M.conflicts || [])],
+      resolvedConflicts: [...(M.resolvedConflicts || [])],
+      testBatches: cloneBatchDict(M.testBatches),
+      refBatches: cloneBatchDict(M.refBatches)
+    };
+  }
+  const standardSets = {};
+  for (const mId of Object.keys(src.standardSets || {})){
+    standardSets[mId] = (src.standardSets[mId] || []).map(s => ({
+      ...s,
+      sourceFiles: s.sourceFiles ? [...s.sourceFiles] : [],
+      runDates: s.runDates ? [...s.runDates] : [],
+      std: [...(s.std || [])],
+      bsMid: [...(s.bsMid || [])],
+      bsEnd: [...(s.bsEnd || [])]
+    }));
+  }
+  return { media, standardSets, unassigned: [...(src.unassigned || [])] };
+}
 
-  const model = buildUnifiedModel(allInjections, fileMetaMap);
+function findMatchingStdSetAcrossChannel(targetSets, srcSet){
+  if (!Array.isArray(targetSets) || !targetSets.length) return null;
+  if (!srcSet) return targetSets[0];
+  const exactRoleFile = targetSets.find(x => x.role === srcSet.role && x.file === srcSet.file);
+  if (exactRoleFile) return exactRoleFile;
+  const sameRoleDate = srcSet.runDate && targetSets.find(x => x.role === srcSet.role && x.runDate === srcSet.runDate);
+  if (sameRoleDate) return sameRoleDate;
+  const sameRole = targetSets.find(x => x.role === srcSet.role);
+  return sameRole || targetSets[0];
+}
 
-  for(const m of Object.keys(model.media)){
-    // Inisialisasi konfigurasi label/deskripsi media dari media yang terdeteksi
+function findMatchingBatchAcrossChannel(targetModel, mId, role, batchName){
+  if (!targetModel || !targetModel.media || !targetModel.media[mId]) return null;
+  const dict = role === 'ref' ? targetModel.media[mId].refBatches : targetModel.media[mId].testBatches;
+  if (!dict) return null;
+  if (dict[batchName]) return dict[batchName];
+  const keys = Object.keys(dict);
+  if (keys.length === 1) return dict[keys[0]];
+  const low = String(batchName || '').toLowerCase();
+  const fuzzy = keys.find(k => k.toLowerCase().includes(low) || low.includes(k.toLowerCase()));
+  return fuzzy ? dict[fuzzy] : null;
+}
+
+function autoMapStandardsForModel(model, mappingTarget){
+  for (const m of Object.keys(model.media || {})){
     getMedConfig(m);
   }
+  mappingTarget.stdMapping = mappingTarget.stdMapping || {};
+  mappingTarget.stdMappingByFile = mappingTarget.stdMappingByFile || {};
+  mappingTarget.manualStdMapping = mappingTarget.manualStdMapping || {};
+  mappingTarget.wsWeights = mappingTarget.wsWeights || {};
+  mappingTarget.stdParams = mappingTarget.stdParams || {};
 
-  // Auto-map larutan standar ke batch & per file/run sumber (multi-hari) secara sinkron dan akurat berdasarkan role (test vs ref)
-  S.stdMappingByFile = S.stdMappingByFile || {};
-  for(const m of Object.keys(model.media)){
+  for (const m of Object.keys(model.media || {})){
     const sets = model.standardSets[m] || [];
-    if(!sets.length) continue;
+    if (!sets.length) continue;
     const assign = (batchDict, role) => {
-      for(const b of Object.keys(batchDict)){
+      for (const b of Object.keys(batchDict)){
         const B = batchDict[b];
         const k = m + '|' + b;
-        const curId = S.stdMapping[k];
-        const isManualBatch = Boolean(S.manualStdMapping && S.manualStdMapping[k] && sets.some(s => s.id === curId));
-        if(!isManualBatch){
+        const curId = mappingTarget.stdMapping[k];
+        const isManualBatch = Boolean(mappingTarget.manualStdMapping[k] && sets.some(s => s.id === curId));
+        if (!isManualBatch){
           const autoBatch = findAutoStdSetForFile(sets, role, B.file || '', '');
-          S.stdMapping[k] = autoBatch ? autoBatch.id : sets[0].id;
+          mappingTarget.stdMapping[k] = autoBatch ? autoBatch.id : sets[0].id;
         }
         const groups = getBatchSourceGroups(B);
         groups.forEach(g => {
           const kf = k + '|' + g.file;
-          const curFid = S.stdMappingByFile[kf];
-          const isManualFile = Boolean(S.manualStdMapping && S.manualStdMapping[kf] && sets.some(s => s.id === curFid));
-          if(!isManualFile){
-            if(isManualBatch){
-              S.stdMappingByFile[kf] = S.stdMapping[k];
+          const curFid = mappingTarget.stdMappingByFile[kf];
+          const isManualFile = Boolean(mappingTarget.manualStdMapping[kf] && sets.some(s => s.id === curFid));
+          if (!isManualFile){
+            if (isManualBatch){
+              mappingTarget.stdMappingByFile[kf] = mappingTarget.stdMapping[k];
             } else {
               const autoF = findAutoStdSetForFile(sets, role, g.file, g.runDate);
-              S.stdMappingByFile[kf] = autoF ? autoF.id : S.stdMapping[k];
+              mappingTarget.stdMappingByFile[kf] = autoF ? autoF.id : mappingTarget.stdMapping[k];
             }
           }
         });
@@ -5861,17 +6779,397 @@ function rebuild(){
     assign(model.media[m].refBatches, 'ref');
 
     sets.forEach(s => {
-      if(S.wsWeights[s.id] === undefined) {
-        S.wsWeights[s.id] = null;
-      }
-      S.stdParams = S.stdParams || {};
-      if(!S.stdParams[s.id]) {
-        S.stdParams[s.id] = { ws: S.wsWeights[s.id], dilStd: null, pctWS: null, useMr: undefined, mrCa: 1, mr: 1 };
+      if (mappingTarget.wsWeights[s.id] === undefined) mappingTarget.wsWeights[s.id] = null;
+      if (!mappingTarget.stdParams[s.id]){
+        mappingTarget.stdParams[s.id] = { ws: mappingTarget.wsWeights[s.id], dilStd: null, pctWS: null, useMr: undefined, mrCa: 1, mr: 1 };
       }
     });
   }
+}
 
-  S.model = model;
+function extractInlineRowChannel(rawName){
+  const s = String(rawName || '').trim();
+  // Deteksi tag inline seperti "... [ISTD]", "... (ISTD)", "ISTD ...", "... [245 nm]", "... [Peak 2]"
+  const mBracket = s.match(/^(.*?)\s*[\[(]\s*(ISTD|Internal\s*Std|Internal\s*Standard|\d{3}(?:[.,]\d+)?\s*nm|Peak\s*\d+|Isomer\s*[A-Za-z0-9]+)\s*[\])]$/i);
+  if (mBracket && mBracket[1].trim()){
+    return { baseName: mBracket[1].trim(), channel: normChannelLabel(mBracket[2]) };
+  }
+  const mTrailIstd = s.match(/^(.*?)\s+(?:-\s*)?\b(ISTD)\b$/i);
+  if (mTrailIstd && mTrailIstd[1].trim()){
+    return { baseName: mTrailIstd[1].trim(), channel: 'ISTD' };
+  }
+  const mLeadIstd = s.match(/^\b(ISTD)\b[\s:-]+(.+)$/i);
+  if (mLeadIstd && mLeadIstd[2].trim()){
+    return { baseName: mLeadIstd[2].trim(), channel: 'ISTD' };
+  }
+  return null;
+}
+
+function inferFileWavelength(fileName, rawText){
+  const mFn = String(fileName || '').match(/(?:^|[\s_(-])(\d{3}(?:[.,]\d+)?)\s*nm\b/i);
+  if (mFn) return mFn[1].replace(',', '.') + ' nm';
+  const head = String(rawText || '').slice(0, 1200);
+  const mTx = head.match(/\b(?:Wavelength|Lambda|λ)\s*[=:]\s*(\d{3}(?:[.,]\d+)?)\s*(?:nm)?\b/i);
+  if (mTx) return mTx[1].replace(',', '.') + ' nm';
+  return '';
+}
+
+function rebuild(){
+  saveCurrentApiSnapshot();
+  S._bootCache = {};
+  const allInjections = [];
+  const fileMetaMap = {};
+  S.badDec = 0;
+
+  const activeTestFiles = S.testFiles.filter(f => !isFileIgnored('test', f.name));
+  const activeRefFiles = S.refFiles.filter(f => !isFileIgnored('ref', f.name));
+
+  // Deteksi multi-file berdasarkan panjang gelombang atau compound berbeda pada role yang sama
+  const fileWavelengths = new Map();
+  const testCompounds = new Set();
+  const refCompounds = new Set();
+  for (const f of activeTestFiles){
+    const wl = inferFileWavelength(f.name, f.rawText);
+    if (wl) fileWavelengths.set('test::' + f.name, wl);
+    const cmp = normChannelLabel(f.meta && f.meta.compound);
+    if (cmp) testCompounds.add(cmp);
+  }
+  for (const f of activeRefFiles){
+    const wl = inferFileWavelength(f.name, f.rawText);
+    if (wl) fileWavelengths.set('ref::' + f.name, wl);
+    const cmp = normChannelLabel(f.meta && f.meta.compound);
+    if (cmp) refCompounds.add(cmp);
+  }
+  const distinctFileWls = new Set([...fileWavelengths.values()]);
+  const useFileWlChannel = distinctFileWls.size >= 2;
+  const useFileCompoundChannel = !useFileWlChannel && (testCompounds.size >= 2 || refCompounds.size >= 2);
+
+  const collect = (files, role) => {
+    for(const f of files){
+      fileMetaMap[f.name] = f.meta || {};
+      fileMetaMap[role + '::' + f.name] = f.meta || {};
+      const fWl = useFileWlChannel ? (fileWavelengths.get(role + '::' + f.name) || '') : '';
+      const fCmp = useFileCompoundChannel ? normChannelLabel(f.meta && f.meta.compound) : '';
+      for(const r of fileRows(f)){
+        let rowName = r.name;
+        let ch = r.channel || fWl || (useFileCompoundChannel ? (normChannelLabel(r.rawCompound) || fCmp) : '');
+        if (!ch){
+          const inl = extractInlineRowChannel(rowName);
+          if (inl){
+            rowName = inl.baseName;
+            ch = inl.channel;
+          }
+        }
+        allInjections.push({...r, name: rowName, channel: ch || '', file:f.name, role});
+        const cls = classifyName(rowName, f.name, role);
+        if(cls.type!=='other' && cls.type!=='ignored' && decimalsOf(r.areaStr)!==4) S.badDec++;
+      }
+    }
+  };
+  collect(activeTestFiles, 'test');
+  collect(activeRefFiles, 'ref');
+
+  // Jika ada sebagian baris bertag inline (mis. ISTD / Peak 2) dan baris utama tanpa tag, beri label default pada baris utama
+  const explicitChSet = new Set(allInjections.map(x => x.channel).filter(Boolean));
+  if (explicitChSet.size >= 1 && allInjections.some(x => !x.channel)){
+    const fallbackMain = normChannelLabel(S.condParams.api) || 'Analit Utama';
+    allInjections.forEach(x => { if (!x.channel) x.channel = fallbackMain; });
+  }
+
+  const detectedChannels = [];
+  allInjections.forEach(x => {
+    if (x.channel && !detectedChannels.includes(x.channel)) detectedChannels.push(x.channel);
+  });
+  S.detectedChannels = detectedChannels;
+
+  const sc = S.specialCalc || (S.specialCalc = createDefaultSpecialCalc());
+  S._vierordtResolved = null;
+
+  // Bangun model per channel jika >= 2 channel terdeteksi
+  if (detectedChannels.length < 2 && sc.mode !== 'vierordt'){
+    const singleModel = buildUnifiedModel(allInjections, fileMetaMap);
+    S.apiList = ['__default__'];
+    S.activeApi = '__default__';
+    S.modelsByApi = { '__default__': singleModel };
+    autoMapStandardsForModel(singleModel, S);
+    S.model = singleModel;
+  } else {
+    const byCh = {};
+    detectedChannels.forEach(ch => { byCh[ch] = []; });
+    allInjections.forEach(inj => {
+      const k = inj.channel || detectedChannels[0] || '__default__';
+      if (!byCh[k]) byCh[k] = [];
+      byCh[k].push(inj);
+    });
+    const rawModels = {};
+    Object.keys(byCh).forEach(ch => {
+      rawModels[ch] = buildUnifiedModel(byCh[ch], fileMetaMap);
+    });
+
+    let apiModels = {};
+    const chKeys = Object.keys(rawModels);
+
+    if (sc.mode === 'vierordt'){
+      const vc = sc.vierordt;
+      if (!vc.lambda1Channel || !rawModels[vc.lambda1Channel]) vc.lambda1Channel = chKeys[0] || '';
+      if (!vc.lambda2Channel || !rawModels[vc.lambda2Channel]) vc.lambda2Channel = chKeys[1] || chKeys[0] || '';
+      const l1 = vc.lambda1Channel;
+      const l2 = vc.lambda2Channel;
+      const api1 = (vc.api1Name || 'Zat Aktif 1').trim() || 'Zat Aktif 1';
+      const api2 = (vc.api2Name || 'Zat Aktif 2').trim() || 'Zat Aktif 2';
+
+      // Ekstraksi otomatis standar murni X dan Y pada λ1 dan λ2 dari baris standar
+      const pickPureStd = (injs, targetApi, isSecond) => {
+        const tok = targetApi.toLowerCase().split(/\s+/)[0];
+        const stdRows = (injs || []).filter(inj => {
+          const c = classifyName(inj.name, inj.file, inj.role);
+          return c.type === 'std';
+        });
+        const matched = stdRows.filter(r => {
+          const low = r.name.toLowerCase();
+          if (tok && tok.length >= 2 && low.includes(tok)) return true;
+          if (!isSecond && /\b(?:api\s*1|std\s*x|standar\s*x|zat\s*1)\b/i.test(low)) return true;
+          if (isSecond && /\b(?:api\s*2|std\s*y|standar\s*y|zat\s*2)\b/i.test(low)) return true;
+          return false;
+        });
+        if (matched.length) return matched.slice(0, 5).map(r => r.area);
+        // Fallback jika 10 baris standar berurutan (5 Std X diikuti 5 Std Y)
+        if (stdRows.length >= 10){
+          return (isSecond ? stdRows.slice(5, 10) : stdRows.slice(0, 5)).map(r => r.area);
+        }
+        return stdRows.slice(0, 5).map(r => r.area);
+      };
+
+      const arrX1 = pickPureStd(byCh[l1], api1, false);
+      const arrX2 = pickPureStd(byCh[l2], api1, false);
+      const arrY1 = pickPureStd(byCh[l1], api2, true);
+      const arrY2 = pickPureStd(byCh[l2], api2, true);
+
+      const effNum = (manualVal, autoArr) => {
+        if (manualVal !== null && manualVal !== undefined && manualVal !== '' && isFinite(toNum(manualVal)) && toNum(manualVal) > 0){
+          return toNum(manualVal);
+        }
+        return autoArr.length ? mean(autoArr) : NaN;
+      };
+      const aX1 = effNum(vc.aStdX1, arrX1);
+      const aX2 = effNum(vc.aStdX2, arrX2);
+      const aY1 = effNum(vc.aStdY1, arrY1);
+      const aY2 = effNum(vc.aStdY2, arrY2);
+
+      const denomX = (isFinite(aX1) && aX1 > 0 && isFinite(aX2) && isFinite(aY1) && isFinite(aY2))
+        ? (aY2 - aY1 * (aX2 / aX1)) : NaN;
+      const denomY = (isFinite(aY2) && aY2 > 0 && isFinite(aX1) && isFinite(aX2) && isFinite(aY1))
+        ? (aX1 - aX2 * (aY1 / aY2)) : NaN;
+      const detOk = isFinite(denomX) && Math.abs(denomX) > 1e-12 && isFinite(denomY) && Math.abs(denomY) > 1e-12;
+      S._vierordtResolved = { aX1, aX2, aY1, aY2, detOk, l1, l2, api1, api2 };
+
+      const baseM1 = rawModels[l1] ? cloneBuiltModel(rawModels[l1]) : buildUnifiedModel([], fileMetaMap);
+      const baseM2 = rawModels[l2] ? cloneBuiltModel(rawModels[l2]) : buildUnifiedModel([], fileMetaMap);
+      const modX = cloneBuiltModel(baseM1);
+      const modY = cloneBuiltModel(baseM1);
+
+      const stdVecX = (vc.aStdX1 && isFinite(toNum(vc.aStdX1))) ? [aX1, aX1, aX1, aX1, aX1] : (arrX1.length ? arrX1 : (isFinite(aX1) ? [aX1, aX1, aX1, aX1, aX1] : []));
+      const stdVecY = (vc.aStdY2 && isFinite(toNum(vc.aStdY2))) ? [aY2, aY2, aY2, aY2, aY2] : (arrY2.length ? arrY2 : (isFinite(aY2) ? [aY2, aY2, aY2, aY2, aY2] : []));
+
+      for (const mId of Object.keys(modX.media)){
+        modX.standardSets[mId] = [{
+          id: `std_${mId.replace(',','_')}_vierordt_x`,
+          medium: mId, role: 'test', file: `Vierordt ${api1} (${l1} & ${l2})`, sourceFiles: [],
+          runDate: null, runDates: [], name: `Standar ${api1} @ ${l1}`,
+          std: [...stdVecX], bsMid: [], bsEnd: []
+        }];
+        modY.standardSets[mId] = [{
+          id: `std_${mId.replace(',','_')}_vierordt_y`,
+          medium: mId, role: 'test', file: `Vierordt ${api2} (${l1} & ${l2})`, sourceFiles: [],
+          runDate: null, runDates: [], name: `Standar ${api2} @ ${l2}`,
+          std: [...stdVecY], bsMid: [], bsEnd: []
+        }];
+
+        for (const role of ['test', 'ref']){
+          const dX = role === 'ref' ? modX.media[mId].refBatches : modX.media[mId].testBatches;
+          const dY = role === 'ref' ? modY.media[mId].refBatches : modY.media[mId].testBatches;
+          for (const bName of Object.keys(dX)){
+            const b1 = dX[bName];
+            const b2 = findMatchingBatchAcrossChannel(baseM2, mId, role, bName);
+            for (const ck of Object.keys(b1.cells)){
+              const A1 = b1.cells[ck].area;
+              const A2 = (b2 && b2.cells[ck]) ? b2.cells[ck].area : NaN;
+              const effX = (detOk && isFinite(A1) && isFinite(A2)) ? ((A1 * aY2 - A2 * aY1) / denomX) : NaN;
+              const effY = (detOk && isFinite(A1) && isFinite(A2)) ? ((A2 * aX1 - A1 * aX2) / denomY) : NaN;
+              b1.cells[ck].area = effX;
+              b1.cells[ck].areaStr = isFinite(effX) ? pad4(effX) : '';
+              if (dY[bName] && dY[bName].cells[ck]){
+                dY[bName].cells[ck].area = effY;
+                dY[bName].cells[ck].areaStr = isFinite(effY) ? pad4(effY) : '';
+              }
+            }
+          }
+        }
+      }
+      apiModels[api1] = modX;
+      apiModels[api2] = modY;
+    } else if (sc.mode === 'dualLambda'){
+      const dl = sc.dualLambda;
+      if (!dl.primaryChannel || !rawModels[dl.primaryChannel]) dl.primaryChannel = chKeys[0] || '';
+      if (!dl.refChannel || !rawModels[dl.refChannel]) dl.refChannel = chKeys.find(c => c !== dl.primaryChannel) || chKeys[0] || '';
+      const mod = cloneBuiltModel(rawModels[dl.primaryChannel]);
+      const refMod = rawModels[dl.refChannel];
+      if (mod && refMod && dl.primaryChannel !== dl.refChannel){
+        for (const mId of Object.keys(mod.standardSets)){
+          const rSets = refMod.standardSets[mId] || [];
+          mod.standardSets[mId].forEach(s => {
+            const rs = findMatchingStdSetAcrossChannel(rSets, s);
+            if (!rs) return;
+            s.std = s.std.map((v, i) => isFinite(rs.std[i]) ? (v - rs.std[i]) : v);
+            s.bsMid = s.bsMid.map((v, i) => isFinite(rs.bsMid[i]) ? (v - rs.bsMid[i]) : v);
+            s.bsEnd = s.bsEnd.map((v, i) => isFinite(rs.bsEnd[i]) ? (v - rs.bsEnd[i]) : v);
+          });
+        }
+        for (const mId of Object.keys(mod.media)){
+          for (const role of ['test', 'ref']){
+            const dict = role === 'ref' ? mod.media[mId].refBatches : mod.media[mId].testBatches;
+            for (const bName of Object.keys(dict)){
+              const B = dict[bName];
+              const rB = findMatchingBatchAcrossChannel(refMod, mId, role, bName);
+              if (!rB) continue;
+              for (const ck of Object.keys(B.cells)){
+                if (rB.cells[ck] && isFinite(rB.cells[ck].area)){
+                  B.cells[ck].area = B.cells[ck].area - rB.cells[ck].area;
+                  B.cells[ck].areaStr = pad4(B.cells[ck].area);
+                }
+              }
+            }
+          }
+        }
+      }
+      apiModels['__default__'] = mod;
+    } else if (sc.mode === 'sumPeaks'){
+      const sp = sc.sumPeaks;
+      if (!sp.primaryChannel || !rawModels[sp.primaryChannel]) sp.primaryChannel = chKeys[0] || '';
+      if (!Array.isArray(sp.extraPeaks) || !sp.extraPeaks.length){
+        const second = chKeys.find(c => c !== sp.primaryChannel) || '';
+        sp.extraPeaks = second ? [{ channel: second, rrf: null, mwMain: null, mwPeak: null }] : [];
+      }
+      const mod = cloneBuiltModel(rawModels[sp.primaryChannel]);
+      const extraChUsed = new Set([sp.primaryChannel]);
+      for (const ep of (sp.extraPeaks || [])){
+        if (!ep || !ep.channel || !rawModels[ep.channel] || ep.channel === sp.primaryChannel) continue;
+        extraChUsed.add(ep.channel);
+        const epMod = rawModels[ep.channel];
+        const rrf = (isFinite(toNum(ep.rrf)) && toNum(ep.rrf) > 0) ? toNum(ep.rrf) : 1;
+        const mwFactor = (isFinite(toNum(ep.mwMain)) && toNum(ep.mwMain) > 0 && isFinite(toNum(ep.mwPeak)) && toNum(ep.mwPeak) > 0)
+          ? (toNum(ep.mwMain) / toNum(ep.mwPeak)) : 1;
+        const mult = mwFactor / rrf;
+        if (sp.applyToStd !== false){
+          for (const mId of Object.keys(mod.standardSets)){
+            const eSets = epMod.standardSets[mId] || [];
+            mod.standardSets[mId].forEach(s => {
+              const es = findMatchingStdSetAcrossChannel(eSets, s);
+              if (!es) return;
+              s.std = s.std.map((v, i) => v + (isFinite(es.std[i]) ? es.std[i] * mult : 0));
+              s.bsMid = s.bsMid.map((v, i) => v + (isFinite(es.bsMid[i]) ? es.bsMid[i] * mult : 0));
+              s.bsEnd = s.bsEnd.map((v, i) => v + (isFinite(es.bsEnd[i]) ? es.bsEnd[i] * mult : 0));
+            });
+          }
+        }
+        if (sp.applyToSample !== false){
+          for (const mId of Object.keys(mod.media)){
+            for (const role of ['test', 'ref']){
+              const dict = role === 'ref' ? mod.media[mId].refBatches : mod.media[mId].testBatches;
+              for (const bName of Object.keys(dict)){
+                const B = dict[bName];
+                const eB = findMatchingBatchAcrossChannel(epMod, mId, role, bName);
+                if (!eB) continue;
+                for (const ck of Object.keys(B.cells)){
+                  if (eB.cells[ck] && isFinite(eB.cells[ck].area)){
+                    B.cells[ck].area = B.cells[ck].area + eB.cells[ck].area * mult;
+                    B.cells[ck].areaStr = pad4(B.cells[ck].area);
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      const remainingApis = chKeys.filter(c => !extraChUsed.has(c) && !/^ISTD$/i.test(c));
+      if (remainingApis.length > 0){
+        apiModels[sp.primaryChannel] = mod;
+        remainingApis.forEach(c => { apiModels[c] = cloneBuiltModel(rawModels[c]); });
+      } else {
+        apiModels['__default__'] = mod;
+      }
+    } else {
+      // Mode 'none' atau 'istd' (mendukung single-API + ISTD maupun Multi-API FDC + ISTD!)
+      const autoIstdCh = chKeys.find(c => /^ISTD$/i.test(c)) || '';
+      const isIstdMode = sc.mode === 'istd' || Boolean(autoIstdCh && chKeys.length === 2 && sc.mode === 'none');
+      if (isIstdMode){
+        if (sc.mode === 'none' && autoIstdCh) sc.mode = 'istd';
+        if (!sc.istd.istdChannel || !rawModels[sc.istd.istdChannel]){
+          sc.istd.istdChannel = autoIstdCh || chKeys[chKeys.length - 1] || '';
+        }
+      }
+      const istdCh = sc.mode === 'istd' ? sc.istd.istdChannel : '';
+      const istdMod = istdCh ? rawModels[istdCh] : null;
+      const analyteChs = chKeys.filter(c => c !== istdCh);
+
+      analyteChs.forEach(ch => {
+        const mod = cloneBuiltModel(rawModels[ch]);
+        if (istdMod){
+          for (const mId of Object.keys(mod.standardSets)){
+            const iSets = istdMod.standardSets[mId] || [];
+            mod.standardSets[mId].forEach(s => {
+              const is = findMatchingStdSetAcrossChannel(iSets, s);
+              if (!is) return;
+              s.std = s.std.map((v, i) => (isFinite(is.std[i]) && is.std[i] > 0) ? (v / is.std[i]) : NaN);
+              s.bsMid = s.bsMid.map((v, i) => (isFinite(is.bsMid[i]) && is.bsMid[i] > 0) ? (v / is.bsMid[i]) : NaN);
+              s.bsEnd = s.bsEnd.map((v, i) => (isFinite(is.bsEnd[i]) && is.bsEnd[i] > 0) ? (v / is.bsEnd[i]) : NaN);
+            });
+          }
+          for (const mId of Object.keys(mod.media)){
+            for (const role of ['test', 'ref']){
+              const dict = role === 'ref' ? mod.media[mId].refBatches : mod.media[mId].testBatches;
+              for (const bName of Object.keys(dict)){
+                const B = dict[bName];
+                const iB = findMatchingBatchAcrossChannel(istdMod, mId, role, bName);
+                if (!iB) continue;
+                for (const ck of Object.keys(B.cells)){
+                  const iArea = iB.cells[ck] ? iB.cells[ck].area : NaN;
+                  B.cells[ck].area = (isFinite(iArea) && iArea > 0) ? (B.cells[ck].area / iArea) : NaN;
+                  B.cells[ck].areaStr = isFinite(B.cells[ck].area) ? pad4(B.cells[ck].area) : '';
+                }
+              }
+            }
+          }
+        }
+        const outKey = analyteChs.length === 1 ? '__default__' : ch;
+        apiModels[outKey] = mod;
+      });
+    }
+
+    const apiKeys = Object.keys(apiModels);
+    if (!apiKeys.length){
+      const emptyMod = buildUnifiedModel([], fileMetaMap);
+      apiModels = { '__default__': emptyMod };
+      S.apiList = ['__default__'];
+    } else {
+      S.apiList = apiKeys;
+    }
+    S.modelsByApi = apiModels;
+
+    if (S.apiList.length === 1 && S.apiList[0] === '__default__'){
+      S.activeApi = '__default__';
+      autoMapStandardsForModel(apiModels['__default__'], S);
+      S.model = apiModels['__default__'];
+    } else {
+      S.apiList.forEach(ak => {
+        const rec = ensureApiDataRecord(ak);
+        autoMapStandardsForModel(apiModels[ak], rec);
+      });
+      if (!S.apiList.includes(S.activeApi)) S.activeApi = S.apiList[0];
+      activateApiContext(S.activeApi);
+    }
+  }
+
   renderFileList($('#fileListTest'), S.testFiles, 'test');
   renderFileList($('#fileListRef'), S.refFiles, 'ref');
 
@@ -5905,8 +7203,73 @@ function numInput(targetArr, i, label, onChangeCallback){
   });
 }
 
+function renderApiSwitchBar(opts = {}){
+  if (!isMultiApiActive()) return null;
+  const allowAll = Boolean(opts.allowAll);
+  const isAll = allowAll && Boolean(S.p4ViewAllApis);
+  const pills = h('div', { class: 'api-switch-pills' });
+  S.apiList.forEach(ak => {
+    const rec = ensureApiDataRecord(ak);
+    const lcBadge = (rec && rec.lc !== null && rec.lc !== undefined && isFinite(rec.lc) && rec.lc > 0)
+      ? ` (${String(rec.lc).replace('.', ',')} mg)`
+      : '';
+    const isAct = !isAll && S.activeApi === ak;
+    pills.append(h('button', {
+      type: 'button',
+      class: 'api-pill-btn' + (isAct ? ' active' : ''),
+      'data-api-pill': ak,
+      onclick: () => {
+        if (allowAll) S.p4ViewAllApis = false;
+        setActiveApi(ak);
+      }
+    }, formatApiLabel(ak) + lcBadge));
+  });
+  if (allowAll && S.apiList.length > 1){
+    pills.append(h('button', {
+      type: 'button',
+      class: 'api-pill-btn' + (isAll ? ' active' : ''),
+      'data-api-pill': '__all__',
+      onclick: () => {
+        S.p4ViewAllApis = true;
+        renderResults();
+      }
+    }, `Semua Zat Aktif (${S.apiList.length})`));
+  }
+  return h('div', { class: 'api-switch-bar' },
+    h('div', { class: 'api-switch-left' },
+      h('span', { class: 'api-switch-label' }, 'Zat Aktif (FDC / Multi-API):'),
+      pills
+    ),
+    opts.hint ? h('span', { class: 'small muted', style: 'font-size:11.5px' }, opts.hint) : null
+  );
+}
+
+function getActiveSpecialSummaryBadges(){
+  const sc = S.specialCalc || createDefaultSpecialCalc();
+  const badges = [];
+  const modeLabels = {
+    istd: 'ISTD (Rasio Area/ISTD)',
+    dualLambda: 'Koreksi λ₁ − λ₂',
+    sumPeaks: 'Jumlah Multi-Puncak',
+    vierordt: 'UV Multi-λ (Vierordt)'
+  };
+  if (sc.mode && sc.mode !== 'none' && modeLabels[sc.mode]){
+    badges.push({ text: modeLabels[sc.mode], cls: 'ok' });
+  }
+  if (isMultiApiActive()){
+    badges.push({ text: `${S.apiList.length} Zat Aktif`, cls: 'info' });
+  }
+  const tsActiveMeds = Object.keys(S.twoStageConfig || {}).filter(k => S.twoStageConfig[k] && S.twoStageConfig[k].enabled);
+  if (tsActiveMeds.length){
+    badges.push({ text: `2 Tahap Asam→Buffer (${tsActiveMeds.length} media)`, cls: 'ok' });
+  }
+  return badges;
+}
+
 function renderCheck(){
   const root = $('#p2body'); root.innerHTML = '';
+  const apiBar = renderApiSwitchBar({ hint: 'Verifikasi area standar & sampel untuk masing-masing zat aktif.' });
+  if (apiBar) root.append(apiBar);
   const mIds = S.model ? sortedMediaIds(S.model) : [];
   if(!S.model || !mIds.length){
     if(S.model && S.model.unassigned && S.model.unassigned.length){
@@ -7006,16 +8369,26 @@ function renderParams(){
   const gRef = $('#pgenRef');
   if(gRef) renderRoleIdentityFields(gRef, 'ref');
 
+  // --- Pemilih Zat Aktif (Multi-API / FDC) ---
+  const apiBarBox = $('#pcalcApiBar');
+  if (apiBarBox){
+    apiBarBox.innerHTML = '';
+    const bar = renderApiSwitchBar({ hint: 'Label Claim, Faktor Pengenceran Sampel, dan parameter Baku Kerja (WS) disimpan terpisah per zat aktif.' });
+    if (bar) apiBarBox.append(bar);
+  }
+
   // --- C. Parameter Perhitungan Sampel ---
   const cCommon = $('#pcalcCommon');
   if(cCommon){
     cCommon.innerHTML = '';
+    const activeSuffix = isMultiApiActive() ? ` — ${formatApiLabel(S.activeApi)}` : '';
     const syncParamField = (label, key, opts={}) => {
       const val = S.testParams[key] !== undefined ? S.testParams[key] : (S.refParams[key] !== undefined ? S.refParams[key] : '');
       const displayVal = (val === null || val === undefined || (opts.num && !isFinite(val))) ? '' : (opts.num ? String(val).replace('.', ',') : String(val));
       const inp = h('input',{
         type: 'text',
         inputmode: opts.num ? 'decimal' : 'text',
+        'data-calc-param': key,
         value: displayVal,
         oninput: e => {
           const raw = e.target.value.trim();
@@ -7028,6 +8401,7 @@ function renderParams(){
           }
           S.testParams[key] = v;
           S.refParams[key] = v;
+          saveCurrentApiSnapshot();
           store();
           renderResults();
         }
@@ -7036,10 +8410,10 @@ function renderParams(){
     };
 
     cCommon.append(
-      syncParamField('Label Claim (mg)', 'lc', {num:1}),
+      syncParamField('Label Claim (mg)' + activeSuffix, 'lc', {num:1}),
       syncParamField('Volume Media (mL)', 'volMedia', {num:1}),
       syncParamField('Volume Media Replace (mL)', 'volRep', {num:1}),
-      syncParamField('Faktor Pengenceran Sampel', 'dilSample', {num:1})
+      syncParamField('Faktor Pengenceran Sampel' + activeSuffix, 'dilSample', {num:1})
     );
   }
 
@@ -7048,6 +8422,422 @@ function renderParams(){
   if(wsBox){
     renderWeightsForRole(wsBox, 'all');
   }
+
+  // --- E. Mode Perhitungan Khusus & Disolusi Dua Tahap (Opsional) ---
+  renderSpecialCalcSection();
+}
+
+function renderSpecialCalcSection(){
+  const host = $('#pSpecialBox');
+  if (!host) return;
+  host.innerHTML = '';
+
+  S.specialCalc = S.specialCalc || createDefaultSpecialCalc();
+  S.twoStageConfig = S.twoStageConfig || {};
+  const sc = S.specialCalc;
+  sc.istd = sc.istd || { istdChannel: '' };
+  sc.dualLambda = sc.dualLambda || { primaryChannel: '', refChannel: '' };
+  sc.sumPeaks = sc.sumPeaks || { primaryChannel: '', applyToSample: true, applyToStd: true, extraPeaks: [] };
+  sc.vierordt = sc.vierordt || { lambda1Channel: '', lambda2Channel: '', api1Name: 'Zat Aktif 1', api2Name: 'Zat Aktif 2', aStdX1: null, aStdX2: null, aStdY1: null, aStdY2: null };
+  const chs = Array.isArray(S.detectedChannels) ? S.detectedChannels : [];
+  const summaryBadges = getActiveSpecialSummaryBadges();
+  const hasAnyActive = (sc.mode && sc.mode !== 'none') || Object.values(S.twoStageConfig).some(x => x && x.enabled);
+  const isOpen = S._specialBoxOpen !== undefined ? Boolean(S._specialBoxOpen) : hasAnyActive;
+
+  const det = h('details', {
+    class: 'card sp-calc-card',
+    open: isOpen ? true : null
+  });
+  det.addEventListener('toggle', () => {
+    S._specialBoxOpen = det.open;
+  });
+
+  const sumLeft = h('span', { class: 'sp-sum-left' },
+    h('span', null, 'Mode Perhitungan Khusus & Disolusi 2 Tahap'),
+    h('span', { class: 'small muted', style: 'font-weight:500;font-size:12px' }, '(Opsional)')
+  );
+  summaryBadges.forEach(b => sumLeft.append(h('span', { class: `badge ${b.cls} small` }, b.text)));
+  if (!summaryBadges.length && chs.length > 1){
+    sumLeft.append(h('span', { class: 'badge info small' }, `${chs.length} kanal terdeteksi`));
+  }
+
+  det.append(h('summary', null,
+    sumLeft,
+    h('span', { class: 'sp-chevron', 'aria-hidden': 'true' }, '▼')
+  ));
+
+  const body = h('div', { class: 'sp-calc-body' });
+
+  const makeChannelField = (labelTxt, curVal, onCommit, placeholder = 'Nama kanal / λ (mis. 245 nm)') => {
+    const cleanCur = normChannelLabel(curVal || '');
+    const inKnown = !cleanCur || chs.some(c => c.toLowerCase() === cleanCur.toLowerCase());
+    let customMode = Boolean(cleanCur && !inKnown);
+    const manualInp = h('input', {
+      type: 'text',
+      value: customMode ? cleanCur : '',
+      placeholder,
+      style: `display:${customMode ? 'block' : 'none'};margin-top:6px`,
+      onchange: e => {
+        onCommit(normChannelLabel(e.target.value));
+      }
+    });
+    const sel = h('select', {
+      onchange: e => {
+        const v = e.target.value;
+        if (v === '__custom__'){
+          customMode = true;
+          manualInp.style.display = 'block';
+          manualInp.focus();
+        } else {
+          customMode = false;
+          manualInp.style.display = 'none';
+          onCommit(v);
+        }
+      }
+    },
+      h('option', { value: '', selected: !cleanCur && !customMode }, '— Otomatis —'),
+      chs.map(c => h('option', { value: c, selected: !customMode && cleanCur.toLowerCase() === c.toLowerCase() }, c)),
+      h('option', { value: '__custom__', selected: customMode }, 'Ketik manual...')
+    );
+    return h('label', { class: 'f', style: 'margin:0' }, labelTxt, sel, manualInp);
+  };
+
+  // --- 1. Mode Kuantifikasi Respon ---
+  const modeWrap = h('div', null,
+    h('div', { style: 'display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px' },
+      h('b', { style: 'font-size:13.5px' }, '1. Mode Kuantifikasi Respon Instrumen'),
+      chs.length ? h('span', { class: 'small muted' }, 'Kanal terdeteksi: ' + chs.join(' · ')) : null
+    )
+  );
+  const MODES = [
+    { id: 'none', label: 'Standar / FDC Otomatis' },
+    { id: 'istd', label: 'Standar Internal (ISTD)' },
+    { id: 'dualLambda', label: 'Koreksi λ Lain (λ₁ − λ₂)' },
+    { id: 'sumPeaks', label: 'Jumlah Multi-Puncak & RRF' },
+    { id: 'vierordt', label: 'UV Multi-λ (Vierordt 2 API)' }
+  ];
+  const modePills = h('div', { class: 'sp-mode-pills' });
+  MODES.forEach(m => {
+    modePills.append(h('button', {
+      type: 'button',
+      class: 'sp-mode-btn' + ((sc.mode || 'none') === m.id ? ' active' : ''),
+      'data-sp-mode': m.id,
+      onclick: () => {
+        sc.mode = m.id;
+        S._specialBoxOpen = true;
+        rebuild();
+      }
+    }, m.label));
+  });
+  modeWrap.append(modePills);
+
+  if (sc.mode === 'istd'){
+    modeWrap.append(h('div', { class: 'sp-subpanel', style: 'margin-top:10px' },
+      h('div', { class: 'small muted' }, 'Kuantifikasi memakai rasio respon R = Area Analit / Area ISTD baik pada larutan Standar (termasuk BS Mid/End) maupun Sampel. Mendukung 1 zat aktif maupun kombinasi Multi-API + ISTD.'),
+      h('div', { class: 'grid', style: 'grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px' },
+        makeChannelField('Kanal Standar Internal (ISTD)', sc.istd.istdChannel, val => {
+          sc.istd.istdChannel = val;
+          rebuild();
+        }, 'Misal: ISTD / Internal Standard')
+      )
+    ));
+  } else if (sc.mode === 'dualLambda'){
+    modeWrap.append(h('div', { class: 'sp-subpanel', style: 'margin-top:10px' },
+      h('div', { class: 'small muted' }, 'Pengurangan langsung 1:1 terhadap panjang gelombang acuan: A_terkoreksi = A(λ Utama) − A(λ Acuan) tanpa faktor pengali, diterapkan pada Standar dan Sampel.'),
+      h('div', { class: 'grid', style: 'grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px' },
+        makeChannelField('Panjang Gelombang Utama (λ₁)', sc.dualLambda.primaryChannel, val => {
+          sc.dualLambda.primaryChannel = val;
+          rebuild();
+        }, 'Misal: 276 nm'),
+        makeChannelField('Panjang Gelombang Koreksi / Acuan (λ₂)', sc.dualLambda.refChannel, val => {
+          sc.dualLambda.refChannel = val;
+          rebuild();
+        }, 'Misal: 320 nm')
+      )
+    ));
+  } else if (sc.mode === 'sumPeaks'){
+    const spCfg = sc.sumPeaks;
+    if (!Array.isArray(spCfg.extraPeaks) || !spCfg.extraPeaks.length){
+      const defaultExtra = chs[1] || '';
+      spCfg.extraPeaks = [{ channel: defaultExtra, rrf: null, mwMain: null, mwPeak: null }];
+    }
+    const spPanel = h('div', { class: 'sp-subpanel', style: 'margin-top:10px' },
+      h('div', { class: 'small muted' }, 'Menjumlahkan puncak utama dengan puncak tambahan (isomer / konformer / degradan aktif): R_total = A_utama + Σ [ (A_k / RRF_k) × (BM_utama / BM_k) ]. Kolom RRF dan BM bersifat opsional (kosongkan = 1).'),
+      h('div', { style: 'display:flex;gap:16px;flex-wrap:wrap;align-items:center' },
+        h('label', { style: 'display:inline-flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer' },
+          h('input', {
+            type: 'checkbox',
+            style: 'width:auto;margin:0',
+            checked: spCfg.applyToSample !== false,
+            onchange: e => { spCfg.applyToSample = e.target.checked; rebuild(); }
+          }),
+          'Terapkan pada Sampel'
+        ),
+        h('label', { style: 'display:inline-flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer' },
+          h('input', {
+            type: 'checkbox',
+            style: 'width:auto;margin:0',
+            checked: spCfg.applyToStd !== false,
+            onchange: e => { spCfg.applyToStd = e.target.checked; rebuild(); }
+          }),
+          'Terapkan pada Standar'
+        )
+      ),
+      h('div', { class: 'grid', style: 'grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px' },
+        makeChannelField('Kanal Puncak Utama', spCfg.primaryChannel, val => {
+          spCfg.primaryChannel = val;
+          rebuild();
+        }, 'Misal: Peak 1 / Isomer Utama')
+      )
+    );
+
+    const peaksList = h('div', { style: 'display:flex;flex-direction:column;gap:8px' });
+    spCfg.extraPeaks.forEach((pk, idx) => {
+      const numOptInp = (field, lbl, ph) => {
+        const cur = pk[field];
+        const disp = (cur !== null && cur !== undefined && isFinite(cur) && cur > 0) ? String(cur).replace('.', ',') : '';
+        return h('label', { class: 'f', style: 'margin:0;font-size:11.5px' }, lbl,
+          h('input', {
+            type: 'text',
+            inputmode: 'decimal',
+            value: disp,
+            placeholder: ph,
+            onchange: e => {
+              const raw = e.target.value.trim();
+              const n = raw === '' ? null : toNum(raw);
+              pk[field] = (n !== null && isFinite(n) && n > 0) ? n : null;
+              rebuild();
+            }
+          })
+        );
+      };
+      peaksList.append(h('div', { class: 'sp-peak-row' },
+        makeChannelField(`Puncak Tambahan #${idx + 1}`, pk.channel, val => { pk.channel = val; rebuild(); }, 'Peak 2'),
+        numOptInp('rrf', 'RRF (opsional)', '1'),
+        numOptInp('mwMain', 'BM Utama (ops.)', '1'),
+        numOptInp('mwPeak', 'BM Puncak (ops.)', '1'),
+        spCfg.extraPeaks.length > 1 ? h('button', {
+          type: 'button',
+          class: 'btn small',
+          style: 'padding:6px 9px',
+          title: 'Hapus puncak tambahan ini',
+          onclick: () => {
+            spCfg.extraPeaks.splice(idx, 1);
+            rebuild();
+          }
+        }, '×') : h('span', null)
+      ));
+    });
+    spPanel.append(peaksList,
+      h('div', null,
+        h('button', {
+          type: 'button',
+          class: 'btn small',
+          onclick: () => {
+            spCfg.extraPeaks.push({ channel: '', rrf: null, mwMain: null, mwPeak: null });
+            renderSpecialCalcSection();
+          }
+        }, '+ Tambah Puncak')
+      )
+    );
+    modeWrap.append(spPanel);
+  } else if (sc.mode === 'vierordt'){
+    const vr = sc.vierordt;
+    const resVr = S._vierordtResolved || {};
+    const mkVrText = (lbl, key, ph) => h('label', { class: 'f', style: 'margin:0' }, lbl,
+      h('input', {
+        type: 'text',
+        value: vr[key] || '',
+        placeholder: ph,
+        onchange: e => { vr[key] = e.target.value.trim() || ph; rebuild(); }
+      })
+    );
+    const mkVrAbs = (lbl, key, autoVal) => {
+      const v = vr[key];
+      const disp = (v !== null && v !== undefined && isFinite(v) && v > 0) ? String(v).replace('.', ',') : '';
+      const ph = (isFinite(autoVal) && autoVal > 0) ? `Otomatis: ${pad4(autoVal)}` : 'Otomatis dari Std';
+      return h('label', { class: 'f', style: 'margin:0;font-size:11.5px' }, lbl,
+        h('input', {
+          type: 'text',
+          inputmode: 'decimal',
+          value: disp,
+          placeholder: ph,
+          onchange: e => {
+            const raw = e.target.value.trim();
+            const n = raw === '' ? null : toNum(raw);
+            vr[key] = (n !== null && isFinite(n) && n > 0) ? n : null;
+            rebuild();
+          }
+        })
+      );
+    };
+    modeWrap.append(h('div', { class: 'sp-subpanel', style: 'margin-top:10px' },
+      h('div', { class: 'small muted' }, 'Persamaan simultan UV 2 komponen (Vierordt) pada λ₁ dan λ₂. Serapan standar murni masing-masing zat aktif pada λ₁ & λ₂ dibaca otomatis dari baris standar (mis. "Standar Paracetamol MD 6,8 1..5") atau dapat diisi manual di bawah.'),
+      h('div', { class: 'grid', style: 'grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px' },
+        mkVrText('Nama Zat Aktif 1 (X)', 'api1Name', 'Zat Aktif 1'),
+        mkVrText('Nama Zat Aktif 2 (Y)', 'api2Name', 'Zat Aktif 2'),
+        makeChannelField('Kanal Panjang Gelombang λ₁ (Utama X)', vr.lambda1Channel, val => { vr.lambda1Channel = val; rebuild(); }, 'Misal: 245 nm'),
+        makeChannelField('Kanal Panjang Gelombang λ₂ (Utama Y)', vr.lambda2Channel, val => { vr.lambda2Channel = val; rebuild(); }, 'Misal: 280 nm')
+      ),
+      h('div', { class: 'grid', style: 'grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;padding-top:6px;border-top:1px dashed var(--line)' },
+        mkVrAbs(`Rerata Std ${vr.api1Name || 'X'} @ λ₁ (ops.)`, 'aStdX1', resVr.aX1),
+        mkVrAbs(`Rerata Std ${vr.api1Name || 'X'} @ λ₂ (ops.)`, 'aStdX2', resVr.aX2),
+        mkVrAbs(`Rerata Std ${vr.api2Name || 'Y'} @ λ₁ (ops.)`, 'aStdY1', resVr.aY1),
+        mkVrAbs(`Rerata Std ${vr.api2Name || 'Y'} @ λ₂ (ops.)`, 'aStdY2', resVr.aY2)
+      )
+    ));
+  }
+
+  body.append(modeWrap);
+
+  // --- 2. Disolusi Dua Tahap (Acid-to-Buffer Stage — Enterik) ---
+  const tsWrap = h('div', { style: 'padding-top:12px;border-top:1px dashed var(--line)' },
+    h('div', { style: 'margin-bottom:8px' },
+      h('b', { style: 'font-size:13.5px' }, '2. Disolusi Dua Tahap (Tahap Asam → Tahap Dapar / Enterik)'),
+      h('div', { class: 'small muted', style: 'margin-top:2px' }, 'Mendukung Metode A (Penambahan Dapar, mis. 750 mL asam → 1000 mL total) dan Metode B (Penggantian Media Penuh). Evaluasi f2, f1, dan Bootstrap f2 otomatis dihitung hanya pada titik waktu Tahap Dapar.')
+    )
+  );
+
+  const mIds = S.model ? sortedMediaIds(S.model) : [];
+  if (!mIds.length){
+    tsWrap.append(h('div', { class: 'small muted' }, 'Unggah data disolusi terlebih dahulu untuk mengatur tahap asam & dapar per media.'));
+  } else {
+    const tsList = h('div', { style: 'display:flex;flex-direction:column;gap:10px' });
+    mIds.forEach(mId => {
+      const M = S.model.media[mId];
+      const times = (M && M.times) ? M.times : [];
+      const medTitle = formatMedLabel(mId, getMedConfig(mId));
+      if (!S.twoStageConfig[mId]){
+        S.twoStageConfig[mId] = {
+          enabled: false,
+          method: 'A',
+          volAcid: 750,
+          volSampleAcid: 10,
+          volBuffer: null,
+          dilSampleAcid: null,
+          acidEndTime: 120,
+          acidTimes: null,
+          cumulativeMethodB: true
+        };
+      }
+      const cfgTs = S.twoStageConfig[mId];
+      const boxTs = h('div', { class: 'sp-subpanel' });
+      boxTs.append(h('label', { style: 'display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;font-size:13px;margin:0' },
+        h('input', {
+          type: 'checkbox',
+          'data-twostage-enable': mId,
+          style: 'width:auto;margin:0',
+          checked: Boolean(cfgTs.enabled),
+          onchange: e => {
+            cfgTs.enabled = e.target.checked;
+            if (cfgTs.enabled && (!Array.isArray(cfgTs.acidTimes) || !cfgTs.acidTimes.length) && times.length >= 2){
+              const autoAcids = times.includes(120) && times.some(t => t !== 120)
+                ? times.filter(t => t === 120 || (t < 120 && times.some(x => x > 120)))
+                : [times[0]];
+              cfgTs.acidTimes = autoAcids;
+            }
+            S._bootCache = {};
+            renderSpecialCalcSection();
+            renderResults();
+          }
+        }),
+        `Aktifkan Disolusi 2 Tahap pada ${medTitle}`
+      ));
+
+      if (cfgTs.enabled){
+        const mkTsNum = (lbl, key, ph) => {
+          const cur = cfgTs[key];
+          const disp = (cur !== null && cur !== undefined && isFinite(cur)) ? String(cur).replace('.', ',') : '';
+          return h('label', { class: 'f', style: 'margin:0;font-size:11.5px' }, lbl,
+            h('input', {
+              type: 'text',
+              inputmode: 'decimal',
+              'data-twostage-field': `${mId}:${key}`,
+              value: disp,
+              placeholder: ph,
+              oninput: e => {
+                const raw = e.target.value.trim();
+                const n = raw === '' ? null : toNum(raw);
+                e.target.classList.toggle('bad', raw !== '' && (n === null || !isFinite(n) || n < 0));
+                cfgTs[key] = (n !== null && isFinite(n) && n >= 0) ? n : null;
+                S._bootCache = {};
+                renderResults();
+              }
+            })
+          );
+        };
+
+        const methodSel = h('select', {
+          'data-twostage-field': `${mId}:method`,
+          onchange: e => {
+            cfgTs.method = e.target.value === 'B' ? 'B' : 'A';
+            S._bootCache = {};
+            renderSpecialCalcSection();
+            renderResults();
+          }
+        },
+          h('option', { value: 'A', selected: cfgTs.method !== 'B' }, 'Metode A — Penambahan Dapar (Buffer Addition)'),
+          h('option', { value: 'B', selected: cfgTs.method === 'B' }, 'Metode B — Penggantian Media Penuh (Media Replacement)')
+        );
+
+        boxTs.append(h('div', { class: 'grid', style: 'grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px 10px' },
+          h('label', { class: 'f', style: 'margin:0;font-size:11.5px' }, 'Metode Transisi USP <711>', methodSel),
+          mkTsNum('Volume Tahap Asam (mL)', 'volAcid', '750'),
+          mkTsNum('Vol. Sampling Asam (mL)', 'volSampleAcid', '10'),
+          mkTsNum('Volume Total Buffer (mL)', 'volBuffer', 'Ikuti Volume Media'),
+          mkTsNum('FP Sampel Tahap Asam (ops.)', 'dilSampleAcid', 'Otomatis skalasi volume')
+        ));
+
+        if (cfgTs.method === 'B'){
+          boxTs.append(h('label', { style: 'display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;margin:0' },
+            h('input', {
+              type: 'checkbox',
+              style: 'width:auto;margin:0',
+              checked: cfgTs.cumulativeMethodB !== false,
+              onchange: e => {
+                cfgTs.cumulativeMethodB = e.target.checked;
+                S._bootCache = {};
+                renderResults();
+              }
+            }),
+            'Akumulasikan % terlarut tahap asam ke profil total tahap dapar'
+          ));
+        }
+
+        if (times.length){
+          const specNow = getTwoStageSpec(mId, times);
+          const chips = h('div', { class: 'sp-chip-row' });
+          times.forEach(t => {
+            const isAcid = specNow ? specNow.isAcidTime(t) : false;
+            chips.append(h('button', {
+              type: 'button',
+              class: 'sp-time-chip' + (isAcid ? ' is-acid' : ''),
+              'data-acid-chip': `${mId}:${t}`,
+              title: 'Klik untuk mengubah status titik waktu ini (Tahap Asam vs Tahap Dapar)',
+              onclick: () => {
+                const curList = times.filter(x => specNow && specNow.isAcidTime(x));
+                const exists = curList.includes(Number(t));
+                cfgTs.acidTimes = exists ? curList.filter(x => x !== Number(t)) : [...curList, Number(t)].sort((a, b) => a - b);
+                S._bootCache = {};
+                renderSpecialCalcSection();
+                renderResults();
+              }
+            }, `${t}' · ${isAcid ? 'Asam' : 'Dapar (f2)'}`));
+          });
+          boxTs.append(h('div', null,
+            h('div', { class: 'small muted', style: 'margin-bottom:5px' }, 'Klik titik waktu untuk menandai Tahap Asam (kuning) vs Tahap Dapar (dievaluasi untuk f2):'),
+            chips
+          ));
+        }
+      }
+      tsList.append(boxTs);
+    });
+    tsWrap.append(tsList);
+  }
+
+  body.append(tsWrap);
+  det.append(body);
+  host.append(det);
 }
 
 function renderWeightsForRole(containerEl, role='all'){
@@ -7149,6 +8939,7 @@ function renderWeightsForRole(containerEl, role='all'){
             if (fieldKey === 'ws'){
               S.wsWeights[s.id] = cleanVal;
             }
+            saveCurrentApiSnapshot();
             store();
             renderResults();
           }
@@ -7177,6 +8968,7 @@ function renderWeightsForRole(containerEl, role='all'){
             const v = toNum(raw);
             inp.classList.toggle('bad', raw !== '' && (!isFinite(v) || v <= 0));
             sp[mrKey] = (isFinite(v) && v > 0) ? v : 1;
+            saveCurrentApiSnapshot();
             store();
             renderResults();
           }
@@ -7231,6 +9023,7 @@ function renderWeightsForRole(containerEl, role='all'){
             };
             S.wsWeights[other.id] = S.stdParams[other.id].ws;
           });
+          saveCurrentApiSnapshot();
           store();
           renderWeightsForRole(containerEl, role);
           renderResults();
@@ -7318,19 +9111,26 @@ function getMediumF2Summary(mId){
     const testCalc = calcBatchWithStdMapping(mId, M, tName, 'test', S.testParams);
 
     if(refCalc && refCalc.stats && refCalc.stats.length && testCalc && testCalc.stats && testCalc.stats.length){
-      const f2Res = evalSimilarityF2(M.times, refCalc.stats.map(x=>x.avg), testCalc.stats.map(x=>x.avg), refCalc.stats, testCalc.stats);
+      const f2Res = evalMediumSimilarity(mId, M.times, refCalc, testCalc);
       if(f2Res.both85at15) return {text:'Very Rapid (≥85%)', cls:'ok'};
+      if(f2Res.rsdExceeded){
+        const boot = evalBootstrapF2(M.times, refCalc, testCalc, { B: 5000, mId });
+        if (boot && boot.valid && isFinite(boot.bcaLow)){
+          return { text: `Boot BCa: ${fmt(boot.bcaLow, 1)}`, cls: boot.isSimilar ? 'ok' : 'warn' };
+        }
+      }
       if(isFinite(f2Res.f2)) return {text:`f2: ${fmtF2(f2Res.f2)}`, cls: f2Res.isSimilar ? 'ok' : 'warn'};
     }
   } catch(e){}
   return {text:'Siap dihitung', cls:'info'};
 }
 
-function buildF2ConclusionBox(f2Res, testFullName, refFullName){
+function buildF2ConclusionBox(f2Res, testFullName, refFullName, bootCtx = null){
   const out = classifyF2Outcome(f2Res);
   const badgeClass = out.cls;
   const f2Box = h('div',{class:'f2-box ' + badgeClass});
-  f2Box.append(h('h4',null,`Kesimpulan Faktor Kemiripan f2 (${testFullName} vs ${refFullName})`));
+  const apiTag = isMultiApiActive() ? ` · ${formatApiLabel(S.activeApi)}` : '';
+  f2Box.append(h('h4',null,`Kesimpulan Faktor Kemiripan f2 (${testFullName} vs ${refFullName}${apiTag})`));
 
   const f2ValText = isFinite(f2Res.f2) ? `f2 = ${fmtF2(f2Res.f2)}` : 'f2 = N/A';
   const statusText = out.statusText;
@@ -7348,10 +9148,32 @@ function buildF2ConclusionBox(f2Res, testFullName, refFullName){
       'Kedua produk terdisolusi ≥ 85% dalam 15 menit (FDA, EMA, BPOM), kurva disolusi dianggap similar tanpa evaluasi statistik f2.'));
   }
 
+  S.manualBootstrapOpen = S.manualBootstrapOpen || {};
+  const bootKey = bootCtx && bootCtx.key ? bootCtx.key : '';
+  const autoBoot = Boolean(bootCtx && f2Res.rsdExceeded && !f2Res.both85at15);
+  const showBoot = Boolean(bootCtx && (autoBoot || (bootKey && S.manualBootstrapOpen[bootKey])));
+
   f2Box.append(h('div',{class:'f2-meta-row'},
     h('span',{class:'f2-n-badge'}, `n = ${f2Res.n}`),
+    isFinite(f2Res.f1)
+      ? h('span',{class:'f1-pill', 'data-f1-val': fmt(f2Res.f1, 2), title:'Faktor Perbedaan (Difference Factor, f1)'}, `f1 = ${fmt(f2Res.f1, 2)}`)
+      : null,
     f2Res.usedTimes && f2Res.usedTimes.length
       ? h('span',{class:'small muted'}, `Titik waktu: ${f2Res.usedTimes.map(t=>t+"'").join(', ')}`)
+      : null,
+    f2Res.twoStageFiltered
+      ? h('span',{class:'badge info small'}, `Tahap Dapar (tanpa asam ${(f2Res.acidTimes||[]).map(t=>t+"'").join(', ')})`)
+      : null,
+    (!autoBoot && bootCtx && bootKey && isFinite(f2Res.f2))
+      ? h('button',{
+          type:'button',
+          class:'link small',
+          style:'margin-left:auto;font-size:11.5px',
+          onclick: () => {
+            S.manualBootstrapOpen[bootKey] = !S.manualBootstrapOpen[bootKey];
+            renderResults();
+          }
+        }, showBoot ? 'Sembunyikan Bootstrap f2' : 'Bootstrap f2 (BCa 90% CI)')
       : null,
     (f2Res.n > 0 && !f2Res.minPointsValid)
       ? h('span',{class:'small',style:'color:var(--warn);font-weight:600'}, 'Peringatan: Regulasi BPOM mensyaratkan minimal 3 titik waktu (n ≥ 3).')
@@ -7361,7 +9183,42 @@ function buildF2ConclusionBox(f2Res, testFullName, refFullName){
   if(f2Res.rsdExceeded){
     f2Box.append(h('div',{class:'banner warn',style:'margin-top:6px;margin-bottom:0;padding:7px 10px;font-size:11.5px'},
       h('b',null,'Batas Variabilitas (% RSD): '),
-      'Melebihi batas PerBPOM No. 11/2022 (maks. 20% titik pertama, 10% berikutnya): ' + f2Res.rsdDetails.join('; ')));
+      'Melebihi batas PerBPOM No. 11/2022 (maks. 20% titik pertama, 10% berikutnya): ' + f2Res.rsdDetails.join('; ') +
+      (!f2Res.both85at15 ? ' — Evaluasi dilanjutkan menggunakan Bootstrap f2 (BCa 90% CI).' : '')));
+  }
+
+  if (showBoot && bootCtx && bootCtx.refCalc && bootCtx.testCalc){
+    const bootRes = evalBootstrapF2(bootCtx.times, bootCtx.refCalc, bootCtx.testCalc, { B: 5000, mId: bootCtx.mId });
+    if (bootRes && bootRes.valid){
+      const bCls = bootRes.isSimilar ? 'ok' : 'warn';
+      const bBox = h('div', { class: 'boot-f2-box ' + bCls, 'data-bootstrap-box': '1' },
+        h('div', { style: 'display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap' },
+          h('b', { style: 'font-size:12px' }, `Bootstrap f2 (BCa 90% CI · B = ${bootRes.B.toLocaleString('id-ID')})`),
+          h('span', { class: `badge ${bCls} small` }, bootRes.isSimilar ? 'SIMILAR (Batas Bawah BCa ≥ 50)' : 'NOT SIMILAR (Batas Bawah BCa < 50)')
+        ),
+        h('div', { class: 'boot-f2-grid' },
+          h('div', { class: 'boot-f2-metric' },
+            h('span', { class: 'k' }, 'BCa 90% Confidence Interval'),
+            h('span', { class: 'v' }, `${fmt(bootRes.bcaLow, 2)} – ${fmt(bootRes.bcaHigh, 2)}`)
+          ),
+          h('div', { class: 'boot-f2-metric' },
+            h('span', { class: 'k' }, 'Batas Bawah BCa (Kriteria ≥ 50)'),
+            h('span', { class: 'v' }, fmt(bootRes.bcaLow, 2))
+          ),
+          h('div', { class: 'boot-f2-metric' },
+            h('span', { class: 'k' }, 'Mean Bootstrap f2'),
+            h('span', { class: 'v' }, fmt(bootRes.bootMean, 2))
+          ),
+          h('div', { class: 'boot-f2-metric' },
+            h('span', { class: 'k' }, 'Faktor Bias (z₀) & Akselerasi (a)'),
+            h('span', { class: 'v' }, `${fmt(bootRes.z0, 3)} / ${fmt(bootRes.accel, 3)}`)
+          )
+        )
+      );
+      f2Box.append(bBox);
+    } else if (bootRes && bootRes.reason){
+      f2Box.append(h('div', { class: 'boot-f2-box warn' }, h('span', null, 'Bootstrap f2 belum dapat dihitung: ' + bootRes.reason)));
+    }
   }
   return f2Box;
 }
@@ -7424,14 +9281,14 @@ function renderMediumResultCard(mId){
       }
 
       if(refCalculated && refCalculated.stats && refCalculated.stats.length && tCalc.stats && tCalc.stats.length){
-        const f2Res = evalSimilarityF2(
-          M.times,
-          refCalculated.stats.map(x=>x.avg),
-          tCalc.stats.map(x=>x.avg),
-          refCalculated.stats,
-          tCalc.stats
-        );
-        f2Nodes.push(buildF2ConclusionBox(f2Res, testFullName, refFullName));
+        const f2Res = evalMediumSimilarity(mId, M.times, refCalculated, tCalc);
+        f2Nodes.push(buildF2ConclusionBox(f2Res, testFullName, refFullName, {
+          key: `${S.activeApi || '__default__'}|${mId}|${tName}`,
+          mId,
+          times: M.times,
+          refCalc: refCalculated,
+          testCalc: tCalc
+        }));
       }
     });
 
@@ -7502,6 +9359,9 @@ function renderMediumResultCard(mId){
 
 function renderResults(){
   const root = $('#p4body'); root.innerHTML = '';
+  const apiBar = renderApiSwitchBar({ allowAll: true, hint: 'Evaluasi profil disolusi, f2, f1, dan Bootstrap f2 per zat aktif.' });
+  if (apiBar) root.append(apiBar);
+
   const mIds = S.model ? sortedMediaIds(S.model) : [];
   if(!S.model || !mIds.length){
     root.append(h('div',{class:'card'},h('p',{class:'muted'},'Belum ada data untuk dihitung. Unggah data di Langkah 1.')));
@@ -7513,6 +9373,24 @@ function renderResults(){
     h('button',{class:'btn',onclick:()=>printReportWindow()},'Pratinjau Cetak'),
     h('button',{class:'btn',onclick:()=>exportCSV()},'Unduh CSV'),
     h('button',{class:'btn',onclick:()=>showTSV()},'Salin TSV')));
+
+  if (isMultiApiActive() && S.p4ViewAllApis){
+    S.apiList.forEach(ak => {
+      withApiContext(ak, () => {
+        const curIds = S.model ? sortedMediaIds(S.model) : [];
+        if (!curIds.length) return;
+        const sec = h('div', { style: 'margin-bottom:20px' },
+          h('div', { style: 'display:flex;align-items:center;gap:8px;margin:4px 0 10px' },
+            h('span', { class: 'badge ok' }, 'Zat Aktif'),
+            h('h3', { style: 'margin:0;font-size:15px' }, formatApiLabel(ak))
+          )
+        );
+        curIds.forEach(id => sec.append(renderMediumResultCard(id)));
+        root.append(sec);
+      });
+    });
+    return;
+  }
 
   // Jika hanya 1 medium, tampilkan langsung tanpa sidebar
   if(mIds.length <= 1){
@@ -7696,32 +9574,42 @@ function lineChart(series, times){
 }
 
 function tableExportText(sep){
-  const lines = [['Medium','Tipe','Batch','Baris'].concat([]).join(sep)];
-  const rows = [];
   if(!S.model) return '';
-  for(const id of sortedMediaIds(S.model)){
-    const M = S.model.media[id];
-    const stdSets = S.model.standardSets[id] || [];
-    if(!stdSets.length) continue;
+  const multiApi = isMultiApiActive();
+  const headerCols = multiApi ? ['Zat Aktif','Medium','Tipe','Batch','Baris'] : ['Medium','Tipe','Batch','Baris'];
+  const lines = [headerCols.join(sep)];
+  const rows = [];
+  const apiTargets = multiApi ? [...S.apiList] : ['__default__'];
 
-    const medLabel = formatMedLabel(id);
-    const exportGroup = (batches, role) => {
-      for(const b of Object.keys(batches)){
-        const isRefRole = role === 'Pembanding';
-        const pObj = isRefRole ? S.refParams : S.testParams;
-        const r = calcBatchWithStdMapping(id, M, b, isRefRole ? 'ref' : 'test', pObj);
-        if(!r) continue;
+  apiTargets.forEach(ak => {
+    withApiContext(ak, () => {
+      if (!S.model) return;
+      const apiPrefix = multiApi ? [formatApiLabel(ak)] : [];
+      for(const id of sortedMediaIds(S.model)){
+        const M = S.model.media[id];
+        const stdSets = S.model.standardSets[id] || [];
+        if(!stdSets.length) continue;
 
-        rows.push([medLabel, role, b, 'Vessel \\ menit'].concat(r.times).join(sep));
-        r.res.forEach((row,i)=>{ if(row) rows.push([medLabel, role, b, 'Vessel '+(i+1)].concat(row.map(v=>isFinite(v)?v:'')).join(sep)); });
-        [['Min','min'],['Max','max'],['Rata-rata','avg'],['SD','sd'],['RSD','rsd']].forEach(([l,k])=>{
-          rows.push([medLabel, role, b, l].concat(r.stats.map(x=>(x&&isFinite(x[k]))?x[k]:'')).join(sep));
-        });
+        const medLabel = formatMedLabel(id);
+        const exportGroup = (batches, role) => {
+          for(const b of Object.keys(batches)){
+            const isRefRole = role === 'Pembanding';
+            const pObj = isRefRole ? S.refParams : S.testParams;
+            const r = calcBatchWithStdMapping(id, M, b, isRefRole ? 'ref' : 'test', pObj);
+            if(!r) continue;
+
+            rows.push(apiPrefix.concat([medLabel, role, b, 'Vessel \\ menit']).concat(r.times).join(sep));
+            r.res.forEach((row,i)=>{ if(row) rows.push(apiPrefix.concat([medLabel, role, b, 'Vessel '+(i+1)]).concat(row.map(v=>isFinite(v)?v:'')).join(sep)); });
+            [['Min','min'],['Max','max'],['Rata-rata','avg'],['SD','sd'],['RSD','rsd']].forEach(([l,k])=>{
+              rows.push(apiPrefix.concat([medLabel, role, b, l]).concat(r.stats.map(x=>(x&&isFinite(x[k]))?x[k]:'')).join(sep));
+            });
+          }
+        };
+        exportGroup(M.refBatches, 'Pembanding');
+        exportGroup(M.testBatches, 'Uji');
       }
-    };
-    exportGroup(M.refBatches, 'Pembanding');
-    exportGroup(M.testBatches, 'Uji');
-  }
+    });
+  });
   if(!rows.length) return '';
   return [lines, ...rows].join('\n');
 }
@@ -7961,8 +9849,8 @@ function drawChartCanvas(series, times, w = 520, h = 160) {
 }
 
 function printReportWindow(){
-  const mIds = S.model ? sortedMediaIds(S.model) : [];
-  if(!mIds.length){
+  const baseIds = S.model ? sortedMediaIds(S.model) : [];
+  if(!baseIds.length){
     alert('Belum ada data untuk dicetak.');
     return;
   }
@@ -7972,86 +9860,99 @@ function printReportWindow(){
   const dateStr = new Date().toLocaleDateString('id-ID', {year:'numeric',month:'long',day:'numeric'});
 
   let pagesHtml = '';
+  const multiApi = isMultiApiActive();
+  const apiTargets = multiApi ? [...S.apiList] : ['__default__'];
 
-  mIds.forEach(mId => {
-    const M = S.model.media[mId];
-    const cfg = getMedConfig(mId);
-    const stdSets = S.model.standardSets[mId] || [];
-    if(!stdSets.length) return;
+  apiTargets.forEach(ak => {
+    withApiContext(ak, () => {
+      const mIds = S.model ? sortedMediaIds(S.model) : [];
+      const curApiLabel = multiApi ? formatApiLabel(ak) : (S.condParams.api || '');
+      mIds.forEach(mId => {
+        const M = S.model.media[mId];
+        const cfg = getMedConfig(mId);
+        const stdSets = S.model.standardSets[mId] || [];
+        if(!stdSets.length) return;
 
-    const refBatches = Object.keys(M.refBatches);
-    const testBatches = Object.keys(M.testBatches);
-    if(!refBatches.length || !testBatches.length) return;
+        const refBatches = Object.keys(M.refBatches);
+        const testBatches = Object.keys(M.testBatches);
+        if(!refBatches.length || !testBatches.length) return;
 
-    const refBatchName = refBatches[0];
-    const rB = M.refBatches[refBatchName];
-    const refCalc = calcBatchWithStdMapping(mId, M, refBatchName, 'ref', S.refParams);
+        const refBatchName = refBatches[0];
+        const rB = M.refBatches[refBatchName];
+        const refCalc = calcBatchWithStdMapping(mId, M, refBatchName, 'ref', S.refParams);
 
-    testBatches.forEach(tName => {
-      const tB = M.testBatches[tName];
-      const tCalc = calcBatchWithStdMapping(mId, M, tName, 'test', S.testParams);
+        testBatches.forEach(tName => {
+          const tB = M.testBatches[tName];
+          const tCalc = calcBatchWithStdMapping(mId, M, tName, 'test', S.testParams);
 
-      const f2Res = evalSimilarityF2(
-        M.times,
-        refCalc.stats.map(x=>x.avg),
-        tCalc.stats.map(x=>x.avg),
-        refCalc.stats,
-        tCalc.stats
-      );
+          const f2Res = evalMediumSimilarity(mId, M.times, refCalc, tCalc);
+          const usedSet = new Set((f2Res.usedTimes || []).map(Number));
 
-      const refFullName = formatProductBatch(S.refParams.product, refBatchName, rB, 'Produk Pembanding');
-      const testFullName = formatProductBatch(S.testParams.product, tName, tB, 'Produk Uji');
+          const refFullName = formatProductBatch(S.refParams.product, refBatchName, rB, 'Produk Pembanding');
+          const testFullName = formatProductBatch(S.testParams.product, tName, tB, 'Produk Uji');
 
-      const chartDataUrl = drawChartCanvas([
-        { name: refFullName, vals: refCalc.stats.map(x => x.avg), color: '#475569', dash: true, marker: 'square' },
-        { name: testFullName, vals: tCalc.stats.map(x => x.avg), color: '#0071e3', dash: false, marker: 'circle' }
-      ], M.times, 580, 190);
+          const chartDataUrl = drawChartCanvas([
+            { name: refFullName, vals: refCalc.stats.map(x => x.avg), color: '#475569', dash: true, marker: 'square' },
+            { name: testFullName, vals: tCalc.stats.map(x => x.avg), color: '#0071e3', dash: false, marker: 'circle' }
+          ], M.times, 580, 190);
 
-      // Selisih & kuadrat selisih untuk tabel evaluasi f2
-      const diffs = [];
-      const sqDiffs = [];
-      let sumSq = 0;
-      for(let i = 0; i < M.times.length; i++){
-        const rVal = refCalc.stats[i] ? refCalc.stats[i].avg : 0;
-        const tVal = tCalc.stats[i] ? tCalc.stats[i].avg : 0;
-        const d = rVal - tVal;
-        const sq = Math.pow(d, 2);
-        diffs.push(d);
-        sqDiffs.push(sq);
-        if(i < f2Res.n) sumSq += sq;
-      }
+          // Selisih & kuadrat selisih untuk tabel evaluasi f2
+          const diffs = [];
+          const sqDiffs = [];
+          let sumSq = 0;
+          for(let i = 0; i < M.times.length; i++){
+            const rVal = refCalc.stats[i] ? refCalc.stats[i].avg : 0;
+            const tVal = tCalc.stats[i] ? tCalc.stats[i].avg : 0;
+            const d = rVal - tVal;
+            const sq = Math.pow(d, 2);
+            diffs.push(d);
+            sqDiffs.push(sq);
+            if(usedSet.size ? usedSet.has(Number(M.times[i])) : (i < f2Res.n)) sumSq += sq;
+          }
 
-      const rawRpm = String(S.condParams.rpm || '').trim();
-      const rpmFormatted = rawRpm ? (rawRpm.toLowerCase().endsWith('rpm') ? rawRpm : rawRpm + ' rpm') : '–';
+          const rawRpm = String(S.condParams.rpm || '').trim();
+          const rpmFormatted = rawRpm ? (rawRpm.toLowerCase().endsWith('rpm') ? rawRpm : rawRpm + ' rpm') : '–';
 
-      const f2Out = classifyF2Outcome(f2Res);
-      const f2Label = isFinite(f2Res.f2) ? `f2 = ${fmtF2(f2Res.f2)}` : 'f2: N/A';
-      const usedTimesSuffix = f2Res.usedTimes && f2Res.usedTimes.length ? ` (${f2Res.usedTimes.map(t=>t+"'").join(', ')})` : '';
-      let conclusionBadge = '';
-      if(f2Out.code === 'very_rapid'){
-        conclusionBadge = `<div class="f2-badge ok"><div class="f2-badge-score">${escHtml(f2Label)}</div><div class="f2-badge-body"><b>${f2Out.label}</b><br>Kedua produk mencapai &ge; 85% dalam 15 menit (n = ${f2Res.n}). Perhitungan f2 untuk informasi saja.</div></div>`;
-      } else if(f2Out.code === 'na'){
-        conclusionBadge = `<div class="f2-badge info"><div class="f2-badge-score">${escHtml(f2Label)}</div><div class="f2-badge-body"><b>${f2Out.label}</b><br><b>n = ${f2Res.n}</b>${escHtml(usedTimesSuffix)}</div></div>`;
-      } else {
-        conclusionBadge = `<div class="f2-badge ${f2Out.cls}"><div class="f2-badge-score">${escHtml(f2Label)}</div><div class="f2-badge-body"><b>${f2Out.label}</b><br><b>n = ${f2Res.n}</b>${escHtml(usedTimesSuffix)} &bull; Total &sum;(Rt-Tt)&sup2; = ${fmt(sumSq, 0)}</div></div>`;
-      }
+          const f2Out = classifyF2Outcome(f2Res);
+          const f2Label = isFinite(f2Res.f2) ? `f2 = ${fmtF2(f2Res.f2)}` : 'f2: N/A';
+          const f1Suffix = isFinite(f2Res.f1) ? ` &bull; <b>f1 = ${fmt(f2Res.f1, 2)}</b>` : '';
+          const usedTimesSuffix = f2Res.usedTimes && f2Res.usedTimes.length ? ` (${f2Res.usedTimes.map(t=>t+"'").join(', ')})` : '';
+          const bootKey = `${ak}|${mId}|${tName}`;
+          const needBoot = (f2Res.rsdExceeded && !f2Res.both85at15) || Boolean(S.manualBootstrapOpen && S.manualBootstrapOpen[bootKey]);
+          const bootRes = needBoot ? evalBootstrapF2(M.times, refCalc, tCalc, { B: 5000, mId }) : null;
+          const bootHtml = (bootRes && bootRes.valid)
+            ? `<br><b>Bootstrap f2 (BCa 90% CI, B = ${bootRes.B.toLocaleString('id-ID')}):</b> ${fmt(bootRes.bcaLow, 2)} &ndash; ${fmt(bootRes.bcaHigh, 2)} (Batas Bawah BCa = ${fmt(bootRes.bcaLow, 2)} &rarr; <b>${bootRes.isSimilar ? 'SIMILAR' : 'NOT SIMILAR'}</b>)`
+            : '';
 
-      const medDescHtml = escHtml(formatMedDesc(mId, cfg));
-      const refProdHtml = escHtml(rProdName);
-      const testProdHtml = escHtml(tProdName);
-      const refFullHtml = escHtml(refFullName);
-      const testFullHtml = escHtml(testFullName);
-      const refMfgHtml = `${escHtml(S.refParams.manufacturer || '-')}${S.refParams.mdEd ? '<br><b>MD/ED:</b> ' + escHtml(S.refParams.mdEd) : ''}`;
-      const testMfgHtml = `${escHtml(S.testParams.manufacturer || '-')}${S.testParams.mdEd ? '<br><b>MD/ED:</b> ' + escHtml(S.testParams.mdEd) : ''}`;
-      const refMultiNote = formatMultiStdNote(refCalc);
-      const testMultiNote = formatMultiStdNote(tCalc);
+          let conclusionBadge = '';
+          if(f2Out.code === 'very_rapid'){
+            conclusionBadge = `<div class="f2-badge ok"><div class="f2-badge-score">${escHtml(f2Label)}</div><div class="f2-badge-body"><b>${f2Out.label}</b><br>Kedua produk mencapai &ge; 85% dalam 15 menit (n = ${f2Res.n})${f1Suffix}. Perhitungan f2 untuk informasi saja.</div></div>`;
+          } else if(f2Out.code === 'na'){
+            conclusionBadge = `<div class="f2-badge info"><div class="f2-badge-score">${escHtml(f2Label)}</div><div class="f2-badge-body"><b>${f2Out.label}</b><br><b>n = ${f2Res.n}</b>${escHtml(usedTimesSuffix)}${f1Suffix}</div></div>`;
+          } else {
+            const effCls = (bootRes && bootRes.valid && f2Res.rsdExceeded) ? (bootRes.isSimilar ? 'ok' : 'warn') : f2Out.cls;
+            conclusionBadge = `<div class="f2-badge ${effCls}"><div class="f2-badge-score">${escHtml(f2Label)}</div><div class="f2-badge-body"><b>${f2Out.label}</b><br><b>n = ${f2Res.n}</b>${escHtml(usedTimesSuffix)}${f1Suffix} &bull; Total &sum;(Rt-Tt)&sup2; = ${fmt(sumSq, 0)}${bootHtml}</div></div>`;
+          }
 
-      // HALAMAN 1: Master Report Summary
-      pagesHtml += `
+          const medDescHtml = escHtml(formatMedDesc(mId, cfg));
+          const refProdHtml = escHtml(rProdName);
+          const testProdHtml = escHtml(tProdName);
+          const refFullHtml = escHtml(refFullName);
+          const testFullHtml = escHtml(testFullName);
+          const refMfgHtml = `${escHtml(S.refParams.manufacturer || '-')}${S.refParams.mdEd ? '<br><b>MD/ED:</b> ' + escHtml(S.refParams.mdEd) : ''}`;
+          const testMfgHtml = `${escHtml(S.testParams.manufacturer || '-')}${S.testParams.mdEd ? '<br><b>MD/ED:</b> ' + escHtml(S.testParams.mdEd) : ''}`;
+          const refMultiNote = formatMultiStdNote(refCalc);
+          const testMultiNote = formatMultiStdNote(tCalc);
+          const apiRowHtml = curApiLabel
+            ? `<tr><td class="lbl">Active Ingredient (API)</td><td><b>${escHtml(curApiLabel)}</b></td><td class="lbl">Label Claim</td><td>${escHtml(S.testParams.lc ? S.testParams.lc + ' mg' : '–')}</td></tr>`
+            : '';
+
+          // HALAMAN 1: Master Report Summary
+          pagesHtml += `
       <div class="sheet-page">
         <div class="rep-header">
           <h1>LAPORAN HASIL UJI DISOLUSI TERBANDING (UDT)</h1>
-          <div class="rep-sub">Analytical Development - Pharos Indonesia</div>
+          <div class="rep-sub">Analytical Development - Pharos Indonesia${curApiLabel ? ' &bull; ' + escHtml(curApiLabel) : ''}</div>
           <p>Dicetak pada: ${escHtml(dateStr)}</p>
         </div>
 
@@ -8061,6 +9962,7 @@ function printReportWindow(){
             <td class="lbl">Reference Product</td><td><b>${refProdHtml}</b></td>
             <td class="lbl">Test Product</td><td><b>${testProdHtml}</b></td>
           </tr>
+          ${apiRowHtml}
           <tr>
             <td class="lbl">Medium</td><td>${medDescHtml}</td>
             <td class="lbl">Volume medium</td><td>${escHtml(S.testParams.volMedia ? S.testParams.volMedia + ' ml' : '–')}</td>
@@ -8250,6 +10152,8 @@ function printReportWindow(){
 
       </div>
       `;
+        });
+      });
     });
   });
 
@@ -8348,82 +10252,91 @@ async function exportPDF(){
     const dateStr = new Date().toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' });
 
     let isFirstPage = true;
+    const multiApiPdf = isMultiApiActive();
+    const pdfApiTargets = multiApiPdf ? [...S.apiList] : ['__default__'];
 
-    for(const mId of mIds){
-      const M = S.model.media[mId];
-      const cfg = getMedConfig(mId);
-      const stdSets = S.model.standardSets[mId] || [];
-      if(!stdSets.length) continue;
+    for (const ak of pdfApiTargets){
+      withApiContext(ak, () => {
+        const curIds = S.model ? sortedMediaIds(S.model) : [];
+        const curApiLabel = multiApiPdf ? formatApiLabel(ak) : (S.condParams.api || '');
+        for(const mId of curIds){
+          const M = S.model.media[mId];
+          const cfg = getMedConfig(mId);
+          const stdSets = S.model.standardSets[mId] || [];
+          if(!stdSets.length) continue;
 
-      const refBatches = Object.keys(M.refBatches);
-      const testBatches = Object.keys(M.testBatches);
-      if(!refBatches.length || !testBatches.length) continue;
+          const refBatches = Object.keys(M.refBatches);
+          const testBatches = Object.keys(M.testBatches);
+          if(!refBatches.length || !testBatches.length) continue;
 
-      const refBatchName = refBatches[0];
-      const rB = M.refBatches[refBatchName];
-      const refCalc = calcBatchWithStdMapping(mId, M, refBatchName, 'ref', S.refParams);
+          const refBatchName = refBatches[0];
+          const rB = M.refBatches[refBatchName];
+          const refCalc = calcBatchWithStdMapping(mId, M, refBatchName, 'ref', S.refParams);
 
-      for(const tBatchName of testBatches){
-        const tB = M.testBatches[tBatchName];
-        const tCalc = calcBatchWithStdMapping(mId, M, tBatchName, 'test', S.testParams);
+          for(const tBatchName of testBatches){
+            const tB = M.testBatches[tBatchName];
+            const tCalc = calcBatchWithStdMapping(mId, M, tBatchName, 'test', S.testParams);
 
-        const f2Res = evalSimilarityF2(
-          M.times,
-          refCalc.stats.map(x=>x.avg),
-          tCalc.stats.map(x=>x.avg),
-          refCalc.stats,
-          tCalc.stats
-        );
+            const f2Res = evalMediumSimilarity(mId, M.times, refCalc, tCalc);
+            const usedSet = new Set((f2Res.usedTimes || []).map(Number));
 
-        const refFullName = formatProductBatch(S.refParams.product, refBatchName, rB, 'Produk Pembanding');
-        const testFullName = formatProductBatch(S.testParams.product, tBatchName, tB, 'Produk Uji');
+            const refFullName = formatProductBatch(S.refParams.product, refBatchName, rB, 'Produk Pembanding');
+            const testFullName = formatProductBatch(S.testParams.product, tBatchName, tB, 'Produk Uji');
 
-        // ==================== HALAMAN 1: MASTER REPORT SUMMARY ====================
-        if(!isFirstPage) doc.addPage();
-        isFirstPage = false;
+            // ==================== HALAMAN 1: MASTER REPORT SUMMARY ====================
+            if(!isFirstPage) doc.addPage();
+            isFirstPage = false;
 
-        // 1. Kop / Header Laporan
-        doc.setFillColor(244, 249, 255);
-        doc.setDrawColor(203, 213, 225);
-        doc.setLineWidth(0.3);
-        doc.roundedRect(14, 10, 182, 16, 1.5, 1.5, 'FD');
-        doc.setFillColor(0, 113, 227);
-        doc.rect(14, 10, 182, 1.2, 'F');
+            // 1. Kop / Header Laporan
+            doc.setFillColor(244, 249, 255);
+            doc.setDrawColor(203, 213, 225);
+            doc.setLineWidth(0.3);
+            doc.roundedRect(14, 10, 182, 16, 1.5, 1.5, 'FD');
+            doc.setFillColor(0, 113, 227);
+            doc.rect(14, 10, 182, 1.2, 'F');
 
-        doc.setFontSize(11.5);
-        doc.setFont('helvetica', 'bold');
-        doc.setTextColor(15, 23, 42);
-        doc.text('LAPORAN HASIL UJI DISOLUSI TERBANDING (UDT)', 105, 15.8, { align: 'center' });
+            doc.setFontSize(11.5);
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(15, 23, 42);
+            doc.text('LAPORAN HASIL UJI DISOLUSI TERBANDING (UDT)', 105, 15.8, { align: 'center' });
 
-        doc.setFontSize(8.5);
-        doc.setFont('helvetica', 'bold');
-        doc.setTextColor(0, 113, 227);
-        doc.text('Analytical Development - Pharos Indonesia', 105, 20.2, { align: 'center' });
+            doc.setFontSize(8.5);
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(0, 113, 227);
+            doc.text('Analytical Development - Pharos Indonesia' + (curApiLabel ? '  |  ' + curApiLabel : ''), 105, 20.2, { align: 'center' });
 
-        doc.setFontSize(6.8);
-        doc.setFont('helvetica', 'normal');
-        doc.setTextColor(100, 116, 139);
-        doc.text(`Dicetak pada: ${dateStr}`, 105, 24.0, { align: 'center' });
+            doc.setFontSize(6.8);
+            doc.setFont('helvetica', 'normal');
+            doc.setTextColor(100, 116, 139);
+            doc.text(`Dicetak pada: ${dateStr}`, 105, 24.0, { align: 'center' });
 
-        const rManufacturer = S.refParams.manufacturer || '';
-        const rMdEd = S.refParams.mdEd || '';
-        const tManufacturer = S.testParams.manufacturer || '';
-        const tMdEd = S.testParams.mdEd || '';
+            const rManufacturer = S.refParams.manufacturer || '';
+            const rMdEd = S.refParams.mdEd || '';
+            const tManufacturer = S.testParams.manufacturer || '';
+            const tMdEd = S.testParams.mdEd || '';
 
-        const rawRpm = String(S.condParams.rpm || '').trim();
-        const rpmFormatted = rawRpm ? (rawRpm.toLowerCase().endsWith('rpm') ? rawRpm : rawRpm + ' rpm') : '–';
+            const rawRpm = String(S.condParams.rpm || '').trim();
+            const rpmFormatted = rawRpm ? (rawRpm.toLowerCase().endsWith('rpm') ? rawRpm : rawRpm + ' rpm') : '–';
 
-        // 2. Parameter & Kondisi Pengujian (Persis Format Sheet Master Report E8:E15)
-        const condRows = [
-          [{content:'Reference Product', styles:{fontStyle:'bold', fillColor:[248,250,252]}}, {content:rProdName, styles:{fontStyle:'bold'}},
-           {content:'Test Product', styles:{fontStyle:'bold', fillColor:[248,250,252]}}, {content:tProdName, styles:{fontStyle:'bold'}}],
-          [{content:'Medium', styles:{fontStyle:'bold', fillColor:[248,250,252]}}, formatMedDesc(mId, cfg),
-           {content:'Volume medium', styles:{fontStyle:'bold', fillColor:[248,250,252]}}, S.testParams.volMedia ? S.testParams.volMedia + ' ml' : '–'],
-          [{content:'Apparatus', styles:{fontStyle:'bold', fillColor:[248,250,252]}}, S.condParams.apparatus || '–',
-           {content:'Rotation speed', styles:{fontStyle:'bold', fillColor:[248,250,252]}}, rpmFormatted],
-          [{content:'Analytical method', styles:{fontStyle:'bold', fillColor:[248,250,252]}}, S.condParams.instrument || '–',
-           {content:'Method reference', styles:{fontStyle:'bold', fillColor:[248,250,252]}}, S.condParams.methodRef || '–']
-        ];
+            // 2. Parameter & Kondisi Pengujian (Persis Format Sheet Master Report E8:E15)
+            const condRows = [
+              [{content:'Reference Product', styles:{fontStyle:'bold', fillColor:[248,250,252]}}, {content:rProdName, styles:{fontStyle:'bold'}},
+               {content:'Test Product', styles:{fontStyle:'bold', fillColor:[248,250,252]}}, {content:tProdName, styles:{fontStyle:'bold'}}]
+            ];
+            if (curApiLabel){
+              condRows.push([
+                {content:'Active Ingredient', styles:{fontStyle:'bold', fillColor:[248,250,252]}}, {content:curApiLabel, styles:{fontStyle:'bold'}},
+                {content:'Label Claim', styles:{fontStyle:'bold', fillColor:[248,250,252]}}, S.testParams.lc ? S.testParams.lc + ' mg' : '–'
+              ]);
+            }
+            condRows.push(
+              [{content:'Medium', styles:{fontStyle:'bold', fillColor:[248,250,252]}}, formatMedDesc(mId, cfg),
+               {content:'Volume medium', styles:{fontStyle:'bold', fillColor:[248,250,252]}}, S.testParams.volMedia ? S.testParams.volMedia + ' ml' : '–'],
+              [{content:'Apparatus', styles:{fontStyle:'bold', fillColor:[248,250,252]}}, S.condParams.apparatus || '–',
+               {content:'Rotation speed', styles:{fontStyle:'bold', fillColor:[248,250,252]}}, rpmFormatted],
+              [{content:'Analytical method', styles:{fontStyle:'bold', fillColor:[248,250,252]}}, S.condParams.instrument || '–',
+               {content:'Method reference', styles:{fontStyle:'bold', fillColor:[248,250,252]}}, S.condParams.methodRef || '–']
+            );
 
         doc.autoTable({
           startY: 28.5,
@@ -8510,7 +10423,7 @@ async function exportPDF(){
           const sq = Math.pow(d, 2);
           diffs.push(d);
           sqDiffs.push(sq);
-          if(i < f2Res.n) sumSq += sq;
+          if(usedSet.size ? usedSet.has(Number(M.times[i])) : (i < f2Res.n)) sumSq += sq;
         }
 
         const f2Head = [['Parameter Evaluasi f2', ...M.times.map(t => t + "'")]];
@@ -8538,20 +10451,27 @@ async function exportPDF(){
         curY = doc.lastAutoTable.finalY + 3;
         const f2Out = classifyF2Outcome(f2Res);
         const f2Label = isFinite(f2Res.f2) ? `f2 = ${fmtF2(f2Res.f2)}` : 'f2: N/A';
+        const f1TextPdf = isFinite(f2Res.f1) ? `  |  f1 = ${fmt(f2Res.f1, 2)}` : '';
         const usedTimesLabel = f2Res.usedTimes && f2Res.usedTimes.length ? ` (${f2Res.usedTimes.map(t=>t+"'").join(', ')})` : '';
+        const bootKeyPdf = `${ak}|${mId}|${tBatchName}`;
+        const needBootPdf = (f2Res.rsdExceeded && !f2Res.both85at15) || Boolean(S.manualBootstrapOpen && S.manualBootstrapOpen[bootKeyPdf]);
+        const bootResPdf = needBootPdf ? evalBootstrapF2(M.times, refCalc, tCalc, { B: 5000, mId }) : null;
+        const bootLinePdf = (bootResPdf && bootResPdf.valid)
+          ? `\nBootstrap f2 (BCa 90% CI, B=${bootResPdf.B}): ${fmt(bootResPdf.bcaLow, 2)} - ${fmt(bootResPdf.bcaHigh, 2)} -> ${bootResPdf.isSimilar ? 'SIMILAR' : 'NOT SIMILAR'}`
+          : '';
 
         let boxBg = [236, 253, 245], boxBorder = [5, 150, 105], boxTitle = f2Out.label;
-        let boxDesc = `n = ${f2Res.n}${usedTimesLabel}  |  Total Sigma(Rt-Tt)^2 = ${fmt(sumSq, 0)}`;
+        let boxDesc = `n = ${f2Res.n}${usedTimesLabel}${f1TextPdf}  |  Total Sigma(Rt-Tt)^2 = ${fmt(sumSq, 0)}${bootLinePdf}`;
 
         if(f2Out.code === 'very_rapid'){
-          boxDesc = `n = ${f2Res.n}  |  Kedua produk mencapai >= 85% dalam 15 menit. Perhitungan f2 untuk informasi saja.`;
-        } else if(f2Out.code === 'not_similar'){
+          boxDesc = `n = ${f2Res.n}${f1TextPdf}  |  Kedua produk mencapai >= 85% dalam 15 menit. Perhitungan f2 untuk informasi saja.`;
+        } else if((bootResPdf && bootResPdf.valid && f2Res.rsdExceeded && !bootResPdf.isSimilar) || (!bootResPdf && f2Out.code === 'not_similar')){
           boxBg = [255, 251, 235];
           boxBorder = [217, 119, 6];
         } else if(f2Out.code === 'na'){
           boxBg = [239, 246, 255];
           boxBorder = [0, 113, 227];
-          boxDesc = `n = ${f2Res.n}${usedTimesLabel}  |  ${f2Out.statusText}`;
+          boxDesc = `n = ${f2Res.n}${usedTimesLabel}${f1TextPdf}  |  ${f2Out.statusText}`;
         }
 
         doc.setFontSize(8.2);
@@ -8697,7 +10617,9 @@ async function exportPDF(){
         });
 
 
-      }
+          }
+        }
+      });
     }
 
     // Nomor Halaman pada Setiap Halaman
@@ -9604,6 +11526,36 @@ function setExportBtnsDisabled(disabled){
   });
 }
 
+function getCalcSheetKey(mId, apiKeyOpt){
+  const ak = apiKeyOpt !== undefined ? apiKeyOpt : S.activeApi;
+  if (isMultiApiActive() && ak && ak !== '__default__') return `${ak}::${mId}`;
+  return mId;
+}
+
+function buildEvalSumExpr(baseColCode, rowNum, allTimes, usedTimes, fallbackN){
+  const maxCols = 7;
+  const times7 = Array.isArray(allTimes) ? allTimes.slice(0, maxCols) : [];
+  let idxs = [];
+  if (Array.isArray(usedTimes) && usedTimes.length && times7.length){
+    const uSet = new Set(usedTimes.map(Number));
+    times7.forEach((t, idx) => {
+      if (uSet.has(Number(t))) idxs.push(idx);
+    });
+  }
+  if (!idxs.length){
+    const nSafe = Math.max(1, Math.min(Number(fallbackN) || 1, maxCols));
+    for (let i = 0; i < nSafe; i++) idxs.push(i);
+  }
+  const isContig = idxs.every((v, i) => i === 0 || v === idxs[i - 1] + 1);
+  if (isContig){
+    const cStart = String.fromCharCode(baseColCode + idxs[0]);
+    const cEnd = String.fromCharCode(baseColCode + idxs[idxs.length - 1]);
+    return { formula: `=SUM(${cStart}${rowNum}:${cEnd}${rowNum})`, count: idxs.length };
+  }
+  const refs = idxs.map(idx => `${String.fromCharCode(baseColCode + idx)}${rowNum}`);
+  return { formula: `=SUM(${refs.join(',')})`, count: idxs.length };
+}
+
 function renderSend(){
   const box = $('#sendList');
   if(!box) return;
@@ -9622,6 +11574,15 @@ function renderSend(){
     return;
   }
 
+  const multiApi = isMultiApiActive();
+  const apiTargets = multiApi ? [...S.apiList] : ['__default__'];
+  if (multiApi){
+    box.append(h('div', { class: 'banner info', style: 'margin:0 0 12px;padding:9px 12px;font-size:12px' },
+      h('b', null, `Mode Sediaan Kombinasi (${S.apiList.length} Zat Aktif): `),
+      `Ekspor membuat 1 file Google Sheet terpisah per (Zat Aktif × Media) untuk ${S.apiList.map(formatApiLabel).join(' & ')} agar struktur Master Template tetap utuh 100%.`
+    ));
+  }
+
   const readyIds = [];
   ids.forEach(id => {
     const rd = readiness(id);
@@ -9630,11 +11591,18 @@ function renderSend(){
   });
 
   const selectedReadyIds = readyIds.filter(id => Boolean(S.include[id]));
-  const activeCalcCount = selectedReadyIds.filter(id => S.calcSheets[id] && S.calcSheets[id].id).length;
+  const totalSlots = selectedReadyIds.length * apiTargets.length;
+  let activeCalcSlots = 0;
+  selectedReadyIds.forEach(id => {
+    apiTargets.forEach(ak => {
+      const ck = getCalcSheetKey(id, ak);
+      if (S.calcSheets[ck] && S.calcSheets[ck].id) activeCalcSlots++;
+    });
+  });
 
-  if(calcBadgeEl && selectedReadyIds.length > 0 && activeCalcCount > 0){
+  if(calcBadgeEl && totalSlots > 0 && activeCalcSlots > 0){
     calcBadgeEl.append(h('span',{class:'badge ok',style:'font-size:10.5px'},
-      activeCalcCount === selectedReadyIds.length ? '✓ Sudah dibuat' : `${activeCalcCount}/${selectedReadyIds.length} dibuat`
+      activeCalcSlots === totalSlots ? '✓ Sudah dibuat' : `${activeCalcSlots}/${totalSlots} dibuat`
     ));
   }
 
@@ -9667,7 +11635,7 @@ function renderSend(){
     const tCount = Object.keys(S.model.media[id].testBatches).length;
     const rCount = Object.keys(S.model.media[id].refBatches).length;
     const cfg = getMedConfig(id);
-    const calcInfo = S.calcSheets[id];
+    const calcInfos = apiTargets.map(ak => ({ ak, info: S.calcSheets[getCalcSheetKey(id, ak)] })).filter(x => x.info && x.info.id);
 
     const chk = h('input',{
       type:'checkbox',
@@ -9682,19 +11650,21 @@ function renderSend(){
     const rightStatus = h('div',{class:'p5-media-right'});
     if (isDisabled){
       rightStatus.append(h('span',{class:'badge err',style:'font-size:11px'}, 'Belum siap: ' + rd.join('; ')));
-    } else if (calcInfo && calcInfo.id){
+    } else if (calcInfos.length){
       rightStatus.append(
-        h('span',{class:'badge ok',style:'font-size:11px'}, '✓ Sheet Calculation Aktif'),
-        h('a',{
-          href: calcInfo.url,
+        h('span',{class:'badge ok',style:'font-size:11px'}, multiApi ? `✓ ${calcInfos.length}/${apiTargets.length} Sheet Aktif` : '✓ Sheet Calculation Aktif')
+      );
+      calcInfos.forEach(ci => {
+        rightStatus.append(h('a',{
+          href: ci.info.url,
           target: '_blank',
           rel: 'noopener',
           class: 'btn small',
           style: 'text-decoration:none;padding:4px 9px;font-size:11.5px',
-          title: calcInfo.title || 'Buka Google Sheet',
+          title: ci.info.title || 'Buka Google Sheet',
           onclick: e => e.stopPropagation()
-        }, 'Buka Sheet ↗')
-      );
+        }, multiApi ? `Buka ${formatApiLabel(ci.ak)} ↗` : 'Buka Sheet ↗'));
+      });
     } else {
       rightStatus.append(h('span',{class:'badge info',style:'font-size:11px'}, 'Siap diekspor'));
     }
@@ -9894,8 +11864,12 @@ async function sendCalculationMedium(mId){
 
   const tProdName = (S.testParams.product || 'UDT').trim();
   const medLabelShort = formatMedLabel(mId, cfg);
-  const title = `UDT ${tProdName} ${testBatches.join('_')} ${medLabelShort}`;
-  log(`${medLabelShort}: menyalin Master Calculation → ${title}`);
+  const multiApi = isMultiApiActive();
+  const activeApiLbl = multiApi ? formatApiLabel(S.activeApi) : '';
+  const title = multiApi
+    ? `UDT ${tProdName} [${activeApiLbl}] ${testBatches.join('_')} ${medLabelShort}`
+    : `UDT ${tProdName} ${testBatches.join('_')} ${medLabelShort}`;
+  log(`${medLabelShort}${activeApiLbl ? ' [' + activeApiLbl + ']' : ''}: menyalin Master Calculation → ${title}`);
 
   const destFolderId = (S.outputFolderId || '').trim() || CONFIG.outputFolder;
   const cp = await call(DRIVE,'copy_file',{fileId:tpl, parentId:destFolderId, title});
@@ -9956,10 +11930,11 @@ async function sendCalculationMedium(mId){
     const prodName = (isRef ? S.refParams.product : S.testParams.product) || (isRef ? 'Produk Pembanding' : 'Produk Uji');
     const analystName = (isRef ? S.refParams.analyst : S.testParams.analyst) || '';
     const dateStr = getEffectiveMediaDateStr(mId, spec.role) || fmtDateEN(todayISO());
-    const apiName = S.condParams.api || (prodName.split(/\s+/)[0] || '');
+    const apiName = multiApi ? activeApiLbl : (S.condParams.api || (prodName.split(/\s+/)[0] || ''));
 
     const plan = buildTabWrites({
       V, T: times.length,
+      times,
       labels: times.map(t=>t+"'"),
       areas,
       std: fin(sObj.std).slice(0, 5),
@@ -9967,6 +11942,7 @@ async function sendCalculationMedium(mId){
       bsEnd: fin(sObj.bsEnd).slice(0, 2),
       params: p,
       vesselStdOverrides,
+      twoStage: getTwoStageSpec(mId, times),
       header: {
         product: prodName,
         batch: spec.batch,
@@ -9997,9 +11973,10 @@ async function sendCalculationMedium(mId){
   });
 
   const url = cp.viewUrl || ('https://docs.google.com/spreadsheets/d/'+nid+'/edit');
-  S.calcSheets[mId] = { id: nid, title, url, createdAt: Date.now() };
+  const calcKey = getCalcSheetKey(mId);
+  S.calcSheets[calcKey] = { id: nid, title, url, createdAt: Date.now(), api: multiApi ? activeApiLbl : '' };
   try{ localStorage.setItem('udt_calc_sheets', JSON.stringify(S.calcSheets)); }catch(e){}
-  return { id: mId, newId: nid, title: `[Calculation] ${title}`, url };
+  return { id: mId, api: activeApiLbl, newId: nid, title: `[Calculation] ${title}`, url };
 }
 
 // ===================== 2. COMMAND: REPORT =====================
@@ -10015,12 +11992,13 @@ async function sendReportMedium(mId){
     throw new Error(`Medium ${medLabelShort} membutuhkan data Produk Pembanding (Reference) untuk membuat tab Report.`);
   }
 
-  // Pastikan file Calculation untuk medium ini sudah ada; jika belum, buat terlebih dahulu
-  let calcEntry = S.calcSheets[mId];
+  // Pastikan file Calculation untuk medium (& zat aktif) ini sudah ada; jika belum, buat terlebih dahulu
+  const calcKey = getCalcSheetKey(mId);
+  let calcEntry = S.calcSheets[calcKey];
   if(!calcEntry || !calcEntry.id){
     log(`${medLabelShort}: file Calculation belum dibuat pada sesi ini, menjalankan Calculation terlebih dahulu...`);
     const createdCalc = await sendCalculationMedium(mId);
-    calcEntry = S.calcSheets[mId] || { id: createdCalc.newId, title: createdCalc.title, url: createdCalc.url };
+    calcEntry = S.calcSheets[calcKey] || { id: createdCalc.newId, title: createdCalc.title, url: createdCalc.url };
   }
   const calcSpreadsheetId = calcEntry.id;
   markCreated(calcSpreadsheetId);
@@ -10098,9 +12076,8 @@ async function sendReportMedium(mId){
     const tB = M.testBatches[tBatch];
     const tCalc = calcBatchWithStdMapping(mId, M, tBatch, 'test', S.testParams);
 
-    const f2Res = evalSimilarityF2(M.times, rCalc.stats.map(x=>x.avg), tCalc.stats.map(x=>x.avg), rCalc.stats, tCalc.stats);
-    const n = (f2Res && f2Res.n && f2Res.n >= 1) ? Math.min(f2Res.n, 7, M.times.length) : Math.min(M.times.length, 7);
-    const endCol = String.fromCharCode(71 + n - 1); // 71='G'
+    const f2Res = evalMediumSimilarity(mId, M.times, rCalc, tCalc);
+    const nFallback = (f2Res && f2Res.n && f2Res.n >= 1) ? Math.min(f2Res.n, 7, M.times.length) : Math.min(M.times.length, 7);
 
     const refVCount = rCalc.V || 0;
     const refGrid = [];
@@ -10188,9 +12165,11 @@ async function sendReportMedium(mId){
     });
 
     // 4 target utama pada Report: nilai % dissolved Reference, nilai % dissolved Test, rumus SUM f2, dan nilai n
+    const sqSumSpec = buildEvalSumExpr(71, sqRow, M.times, f2Res.usedTimes, nFallback);
+    const n = sqSumSpec.count;
     reportWrites.push({ range: `${quoteTab(repTitle)}!G${refStartRow}:M${refEndRow}`, values: refGrid });
     reportWrites.push({ range: `${quoteTab(repTitle)}!G${testStartRow}:M${testEndRow}`, values: testGrid });
-    reportWrites.push({ range: `${quoteTab(repTitle)}!G${sumRow}`, values: [[`=SUM(G${sqRow}:${endCol}${sqRow})`]] });
+    reportWrites.push({ range: `${quoteTab(repTitle)}!G${sumRow}`, values: [[sqSumSpec.formula]] });
     reportWrites.push({ range: `${quoteTab(repTitle)}!G${nRow}`, values: [[n]] });
 
     // 5. Kesimpulan pada G53 serta rumus SUM pada G55 dan G56 sesuai nilai n
@@ -10201,13 +12180,22 @@ async function sendReportMedium(mId){
     const refAvgRow = 19 + rowOff;    // Baris 20 (AVG Reference) pada Master Report
 
     const f2Out = classifyF2Outcome(f2Res);
-    const repConclusion = f2Out.code === 'very_rapid'
+    let repConclusion = f2Out.code === 'very_rapid'
       ? 'similar, both products rapidly dissolved (≥85% in 15 minutes).\nF2 calculation for information only'
       : (f2Out.code === 'similar' ? 'similar' : (f2Out.code === 'not_similar' ? 'not similar' : ''));
 
+    if (f2Res.rsdExceeded && !f2Res.both85at15){
+      const bootRes = evalBootstrapF2(M.times, rCalc, tCalc, { B: 5000, mId });
+      if (bootRes && bootRes.valid){
+        repConclusion = `${bootRes.isSimilar ? 'similar' : 'not similar'} (Bootstrap f2 BCa 90% CI: ${fmt(bootRes.bcaLow, 2)} - ${fmt(bootRes.bcaHigh, 2)}; B=${bootRes.B})`;
+      }
+    }
+
+    const f1DiffSpec = buildEvalSumExpr(71, f1DiffRow, M.times, f2Res.usedTimes, nFallback);
+    const f1RefSpec = buildEvalSumExpr(71, refAvgRow, M.times, f2Res.usedTimes, nFallback);
     reportWrites.push({ range: `${quoteTab(repTitle)}!G${conclRow}`, values: [[repConclusion]] });
-    reportWrites.push({ range: `${quoteTab(repTitle)}!G${f1SumDiffRow}`, values: [[`=SUM(G${f1DiffRow}:${endCol}${f1DiffRow})`]] });
-    reportWrites.push({ range: `${quoteTab(repTitle)}!G${f1SumRefRow}`, values: [[`=SUM(G${refAvgRow}:${endCol}${refAvgRow})`]] });
+    reportWrites.push({ range: `${quoteTab(repTitle)}!G${f1SumDiffRow}`, values: [[f1DiffSpec.formula]] });
+    reportWrites.push({ range: `${quoteTab(repTitle)}!G${f1SumRefRow}`, values: [[f1RefSpec.formula]] });
 
     log(`  tab "${repTitle}" siap (f2: ${isFinite(f2Res.f2) ? fmtF2(f2Res.f2) : 'N/A'}, n=${n}, Ref ${refVCount} vessel, Uji ${testVCount} vessel)`);
   }
@@ -10236,8 +12224,10 @@ function extractIdFromInput(raw){
 
 async function ensureSummarySpreadsheet(){
   const prodName = (S.testParams.product || 'Produk UDT').trim();
-  const prodKey = prodName.toLowerCase();
-  const summaryTitle = `SUMMARY UDT ${prodName}`;
+  const multiApi = isMultiApiActive();
+  const apiTag = multiApi ? formatApiLabel(S.activeApi) : '';
+  const prodKey = multiApi ? `${prodName.toLowerCase()}::${apiTag.toLowerCase()}` : prodName.toLowerCase();
+  const summaryTitle = multiApi ? `SUMMARY UDT ${prodName} [${apiTag}]` : `SUMMARY UDT ${prodName}`;
   const destFolderId = (S.outputFolderId || '').trim() || CONFIG.outputFolder;
 
   // 1. Cek apakah pengguna mengisi ID/URL file Summary di kotak input
@@ -10359,8 +12349,9 @@ function buildSummaryBlockWrites(tabTitle, k, role, prodName, batchName, dateStr
 
   // Jika blok Produk Uji (k >= 1), tulis blok perhitungan f2 di M(s):U(s+4)
   if(k >= 1){
-    const n = (f2Res && f2Res.n && f2Res.n >= 1) ? Math.min(f2Res.n, 7) : 7;
-    const endColSum = String.fromCharCode(78 + n - 1); // 78='N' (5'), O (10'), P (15'), Q (20'), R (30'), S (45'), T (60')
+    const nFallback = (f2Res && f2Res.n && f2Res.n >= 1) ? Math.min(f2Res.n, 7) : 7;
+    const sumSpec = buildEvalSumExpr(78, s, calc.times, f2Res && f2Res.usedTimes, nFallback); // 78='N'
+    const n = sumSpec.count;
     w(`M${s}:T${s}`, [[
       '(Rt- Tt)2',
       `=(E$14-E${s})^2`,
@@ -10371,7 +12362,7 @@ function buildSummaryBlockWrites(tabTitle, k, role, prodName, batchName, dateStr
       `=(J$14-J${s})^2`,
       `=(K$14-K${s})^2`
     ]]);
-    w(`M${s+1}:N${s+1}`, [['Total', `=SUM(N${s}:${endColSum}${s})`]]);
+    w(`M${s+1}:N${s+1}`, [['Total', sumSpec.formula]]);
     w(`M${s+2}:N${s+2}`, [['n', n]]);
     w(`M${s+3}:N${s+3}`, [['A', `=(1+(1/N${s+2}*N${s+1}))^-0.5`]]);
     w(`M${s+4}:N${s+4}`, [['F2', `=50*LOG(N${s+3}*100)`]]);
@@ -10380,6 +12371,9 @@ function buildSummaryBlockWrites(tabTitle, k, role, prodName, batchName, dateStr
     let concl = '';
     if(f2Out.code === 'very_rapid'){
       concl = `Profil disolusi ${prodName} (${batchName}) similar terhadap produk pembanding ${refProdName} (${refBatchName}) — both products rapidly dissolved (≥85% in 15 minutes).`;
+    } else if (f2Res && f2Res.bootRes && f2Res.bootRes.valid && f2Res.rsdExceeded){
+      const br = f2Res.bootRes;
+      concl = `Profil disolusi ${prodName} (${batchName}) ${br.isSimilar ? 'similar' : 'not similar'} terhadap produk pembanding ${refProdName} (${refBatchName}) berdasarkan Bootstrap f2 BCa 90% CI: ${fmt(br.bcaLow, 2)} – ${fmt(br.bcaHigh, 2)} (B=${br.B}).`;
     } else if(f2Out.code === 'similar'){
       concl = `Profil disolusi ${prodName} (${batchName}) similar terhadap produk pembanding ${refProdName} (${refBatchName}) dengan nilai f2 = ${fmtF2(f2Res.f2)} (≥ 50).`;
     } else if(f2Out.code === 'not_similar'){
@@ -10431,7 +12425,7 @@ async function sendSummaryMedium(mId, sumSheet){
   const writes = [];
   const tProdName = S.testParams.product || 'Produk Uji';
   const rProdName = S.refParams.product || 'Produk Pembanding';
-  const apiName = S.condParams.api || (tProdName.split(/\s+/)[0] || '');
+  const apiName = isMultiApiActive() ? formatApiLabel(S.activeApi) : (S.condParams.api || (tProdName.split(/\s+/)[0] || ''));
   const labels7 = Array.from({length:7}, (_,i) => M.times[i] != null ? (M.times[i]+"'") : ([5,10,15,20,30,45,60][i]+"'"));
 
   // Update informasi header tab Summary (A2, D4:D9, E13:K13)
@@ -10494,7 +12488,10 @@ async function sendSummaryMedium(mId, sumSheet){
   for(const tBatch of testBatches){
     const tB = M.testBatches[tBatch];
     const tCalc = calcBatchWithStdMapping(mId, M, tBatch, 'test', S.testParams);
-    const f2Res = rCalc ? evalSimilarityF2(M.times, rCalc.stats.map(x=>x.avg), tCalc.stats.map(x=>x.avg), rCalc.stats, tCalc.stats) : null;
+    const f2Res = rCalc ? evalMediumSimilarity(mId, M.times, rCalc, tCalc) : null;
+    if (f2Res && f2Res.rsdExceeded && !f2Res.both85at15){
+      f2Res.bootRes = evalBootstrapF2(M.times, rCalc, tCalc, { B: 5000, mId });
+    }
     const testDateStr = getEffectiveMediaDateStr(mId, 'test') || fmtDateEN(todayISO());
 
     // Cek apakah batch ini sudah pernah ditulis pada salah satu kelompok data k >= 1
@@ -10602,36 +12599,54 @@ async function executeExportCommand(mode){
 
   const done = [];
   let exportErrMsg = '';
+  const multiApi = isMultiApiActive();
+  const apiTargets = multiApi ? [...S.apiList] : ['__default__'];
   try{
     if(mode === 'summary'){
-      updateExportProgress(15, 'Menyiapkan spreadsheet Master Summary...');
-      const sumSheet = await ensureSummarySpreadsheet();
+      let apiIdx = 0;
+      const totalSteps = ids.length * apiTargets.length;
       let stepIdx = 0;
-      for(const id of ids){
-        const medLbl = formatMedLabel(id);
-        const pct = 20 + Math.round((stepIdx / ids.length) * 70);
-        updateExportProgress(pct, `Mengirim summary medium ${medLbl}...`);
-        await sendSummaryMedium(id, sumSheet);
-        stepIdx++;
-        const finishPct = 20 + Math.round((stepIdx / ids.length) * 70);
-        updateExportProgress(finishPct, `Selesai summary medium ${medLbl} (${stepIdx}/${ids.length})`);
+      for (const ak of apiTargets){
+        await withApiContextAsync(ak, async () => {
+          const apiSuffix = multiApi ? ` [${formatApiLabel(ak)}]` : '';
+          updateExportProgress(12 + Math.round((apiIdx / apiTargets.length) * 10), `Menyiapkan spreadsheet Master Summary${apiSuffix}...`);
+          const sumSheet = await ensureSummarySpreadsheet();
+          for(const id of ids){
+            if (readiness(id).length > 0) continue;
+            const medLbl = formatMedLabel(id);
+            const pct = 20 + Math.round((stepIdx / Math.max(1, totalSteps)) * 70);
+            updateExportProgress(pct, `Mengirim summary medium ${medLbl}${apiSuffix}...`);
+            await sendSummaryMedium(id, sumSheet);
+            stepIdx++;
+            const finishPct = 20 + Math.round((stepIdx / Math.max(1, totalSteps)) * 70);
+            updateExportProgress(finishPct, `Selesai summary medium ${medLbl}${apiSuffix} (${stepIdx}/${totalSteps})`);
+          }
+          done.push({ title: `[Summary] ${sumSheet.title}`, url: sumSheet.url });
+        });
+        apiIdx++;
       }
-      done.push({ title: `[Summary] ${sumSheet.title}`, url: sumSheet.url });
     } else {
+      const totalSteps = ids.length * apiTargets.length;
       let stepIdx = 0;
-      for(const id of ids){
-        const medLbl = formatMedLabel(id);
-        const basePct = 15 + Math.round((stepIdx / ids.length) * 75);
-        if(mode === 'calc'){
-          updateExportProgress(basePct, `Menyalin & menulis Calculation (${medLbl})...`);
-          done.push(await sendCalculationMedium(id));
-        } else if(mode === 'report'){
-          updateExportProgress(basePct, `Membuat & menulis Report (${medLbl})...`);
-          done.push(await sendReportMedium(id));
-        }
-        stepIdx++;
-        const finishPct = 15 + Math.round((stepIdx / ids.length) * 75);
-        updateExportProgress(finishPct, `Selesai ${medLbl} (${stepIdx}/${ids.length})`);
+      for (const ak of apiTargets){
+        await withApiContextAsync(ak, async () => {
+          const apiSuffix = multiApi ? ` · ${formatApiLabel(ak)}` : '';
+          for(const id of ids){
+            if (readiness(id).length > 0) continue;
+            const medLbl = formatMedLabel(id);
+            const basePct = 15 + Math.round((stepIdx / Math.max(1, totalSteps)) * 75);
+            if(mode === 'calc'){
+              updateExportProgress(basePct, `Menyalin & menulis Calculation (${medLbl}${apiSuffix})...`);
+              done.push(await sendCalculationMedium(id));
+            } else if(mode === 'report'){
+              updateExportProgress(basePct, `Membuat & menulis Report (${medLbl}${apiSuffix})...`);
+              done.push(await sendReportMedium(id));
+            }
+            stepIdx++;
+            const finishPct = 15 + Math.round((stepIdx / Math.max(1, totalSteps)) * 75);
+            updateExportProgress(finishPct, `Selesai ${medLbl}${apiSuffix} (${stepIdx}/${totalSteps})`);
+          }
+        });
       }
     }
     updateExportProgress(100, `Proses [${modeLabel}] selesai!`, 'ok');
@@ -12215,7 +14230,7 @@ function init(){
   go(1);
   initConn();
 }
-window.__udt = {S, rebuild, go, handleBeforeUnload, toggleTheme, isDarkThemeActive, exportCSV, showTSV, addFilesForRole, textEntry, fileRows, readPdf, verifyAreaTokenInText, tryAiTableFallback, itemsToLines, parsePdfText, parseCaryPdfPages, parseHeaderMeta, extractRunDatesFromText, fmtDateEN, fmtDateRangeEN, getAutoMediaDatesISO, getAutoMediaDateDisplay, getEffectiveMediaDateStr, resolveStdCalcParams, computeStdDisplayStats, extractTimeFromFilename, extractBatchFromFilename, extractBatchAndProductFromPrefix, PDF_PREVIEW, openPdfPreview, closePdfPreview, makePdfPreviewBtn, renderCheck, renderParams, renderResults, renderSend, executeExportCommand, formatTabTitle, lineChart, drawChartCanvas, exportPDF, printReportWindow, parseCSV, classifyName, extractMediumFromString, analyzePendingResolutions, openPreStep2Modal, openAliasManagerModal, checkMediumValidation, statusOf, DEFAULT_BACKEND_URL, DEFAULT_GAS_URL, callGoogleScriptTool, openComposioConnect, handleAutoResolveWithAI, applyAiSuggestionsToModal, detectIntraFileBatchMerges, computeCombineAllPlan, getBatchSourceGroups, getBatchUsedStdGroups, buildCalcStdSpec, calcBatchWithStdMapping, buildTabWrites, formatMultiStdNote, toNum, escHtml, classifyF2Outcome, formatMedLabel, formatMedDesc, tableExportText};
+window.__udt = {S, rebuild, go, handleBeforeUnload, toggleTheme, isDarkThemeActive, createDefaultSpecialCalc, exportCSV, showTSV, addFilesForRole, textEntry, fileRows, readPdf, verifyAreaTokenInText, tryAiTableFallback, itemsToLines, parsePdfText, parseCaryPdfPages, parseHeaderMeta, extractRunDatesFromText, fmtDateEN, fmtDateRangeEN, getAutoMediaDatesISO, getAutoMediaDateDisplay, getEffectiveMediaDateStr, resolveStdCalcParams, computeStdDisplayStats, extractTimeFromFilename, extractBatchFromFilename, extractBatchAndProductFromPrefix, PDF_PREVIEW, openPdfPreview, closePdfPreview, makePdfPreviewBtn, renderCheck, renderParams, renderSpecialCalcSection, renderResults, renderSend, executeExportCommand, formatTabTitle, lineChart, drawChartCanvas, exportPDF, printReportWindow, parseCSV, classifyName, extractMediumFromString, analyzePendingResolutions, openPreStep2Modal, openAliasManagerModal, checkMediumValidation, statusOf, DEFAULT_BACKEND_URL, DEFAULT_GAS_URL, callGoogleScriptTool, openComposioConnect, handleAutoResolveWithAI, applyAiSuggestionsToModal, detectIntraFileBatchMerges, computeCombineAllPlan, getBatchSourceGroups, getBatchUsedStdGroups, buildCalcStdSpec, calcBatchWithStdMapping, calcBatchProfile, evalSimilarityF2, evalMediumSimilarity, evalBootstrapF2, getTwoStageSpec, isMultiApiActive, setActiveApi, withApiContext, withApiContextAsync, getCalcSheetKey, buildTabWrites, formatMultiStdNote, toNum, escHtml, classifyF2Outcome, formatMedLabel, formatMedDesc, tableExportText};
 init();
 </script>
 <div id="resModalRoot"></div>
