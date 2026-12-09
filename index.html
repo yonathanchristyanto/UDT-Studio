@@ -5910,6 +5910,120 @@ function markCreated(id){
   try{ localStorage.setItem('udt_created_ids', JSON.stringify([...S.created].slice(-100))); }catch(e){}
 }
 
+// ===================== Dialog In-Page (menggantikan confirm/prompt/alert bawaan browser agar fokus input tidak terkunci) =====================
+let _activeUdtDialogCancel = null;
+function openUdtDialog(opts = {}){
+  if (typeof document === 'undefined' || !document.getElementById) return Promise.resolve(opts.kind === 'prompt' ? (opts.defaultValue || null) : (opts.kind === 'confirm'));
+  const root = document.getElementById('udtDialogRoot');
+  if (!root) return Promise.resolve(opts.kind === 'prompt' ? (opts.defaultValue || null) : (opts.kind === 'confirm'));
+  if (typeof _activeUdtDialogCancel === 'function'){
+    try { _activeUdtDialogCancel(); } catch(_) {}
+    _activeUdtDialogCancel = null;
+  }
+  const kind = opts.kind || 'alert';
+  const title = opts.title || (kind === 'confirm' ? 'Konfirmasi' : (kind === 'prompt' ? 'Masukkan Nilai' : 'Informasi'));
+  const msg = String(opts.message || '');
+  const okLabel = opts.confirmText || (kind === 'alert' ? 'Tutup' : 'Ya, Lanjutkan');
+  const cancelLabel = opts.cancelText || 'Batal';
+
+  return new Promise(resolve => {
+    let settled = false;
+    let promptInp = null;
+    const onKey = (ev) => {
+      if (ev.key === 'Escape'){
+        ev.preventDefault();
+        ev.stopPropagation();
+        finish(kind === 'prompt' ? null : (kind === 'confirm' ? false : undefined));
+      } else if (ev.key === 'Enter' && kind !== 'confirm'){
+        ev.preventDefault();
+        ev.stopPropagation();
+        finish(kind === 'prompt' ? (promptInp ? promptInp.value : '') : undefined);
+      }
+    };
+    const finish = (val) => {
+      if (settled) return;
+      settled = true;
+      _activeUdtDialogCancel = null;
+      window.removeEventListener('keydown', onKey, true);
+      root.innerHTML = '';
+      try {
+        if (document.activeElement && document.activeElement !== document.body && typeof document.activeElement.blur === 'function'){
+          document.activeElement.blur();
+        }
+        if (typeof window.focus === 'function') window.focus();
+      } catch(_) {}
+      resolve(val);
+    };
+    _activeUdtDialogCancel = () => finish(kind === 'prompt' ? null : (kind === 'confirm' ? false : undefined));
+
+    const backdrop = h('div', {
+      class: 'udt-modal-backdrop',
+      style: 'z-index:10025;right:0',
+      onclick: e => {
+        if (e.target === backdrop) finish(kind === 'prompt' ? null : (kind === 'confirm' ? false : undefined));
+      }
+    });
+    const modal = h('div', {
+      class: 'udt-modal',
+      role: 'dialog',
+      'aria-modal': 'true',
+      style: 'max-width:440px;width:92vw'
+    });
+    if (kind === 'prompt'){
+      promptInp = h('input', {
+        type: 'text',
+        value: opts.defaultValue != null ? String(opts.defaultValue) : '',
+        style: 'width:100%;margin-top:8px'
+      });
+    }
+    const okBtn = h('button', {
+      type: 'button',
+      class: 'btn small ' + (opts.danger ? 'danger-outline' : 'primary'),
+      'data-udt-dialog-ok': '1',
+      onclick: () => finish(kind === 'prompt' ? (promptInp ? promptInp.value : '') : (kind === 'confirm' ? true : undefined))
+    }, okLabel);
+    const cancelBtn = kind !== 'alert' ? h('button', {
+      type: 'button',
+      class: 'btn small',
+      'data-udt-dialog-cancel': '1',
+      onclick: () => finish(kind === 'prompt' ? null : false)
+    }, cancelLabel) : null;
+
+    modal.append(
+      h('div', { class: 'udt-modal-head' },
+        h('h3', { style: 'margin:0;font-size:15px' }, title),
+        h('button', {
+          type: 'button',
+          class: 'btn btn-xs',
+          'aria-label': 'Tutup dialog',
+          onclick: () => finish(kind === 'prompt' ? null : (kind === 'confirm' ? false : undefined))
+        }, '×')
+      ),
+      h('div', { class: 'udt-modal-body', style: 'padding:14px 16px' },
+        h('p', { style: 'margin:0;line-height:1.5;font-size:13px;white-space:pre-line' }, msg),
+        promptInp
+      ),
+      h('div', { class: 'udt-modal-foot', style: 'justify-content:flex-end;gap:8px' },
+        cancelBtn,
+        okBtn
+      )
+    );
+    backdrop.append(modal);
+    root.innerHTML = '';
+    root.append(backdrop);
+    window.addEventListener('keydown', onKey, true);
+    setTimeout(() => {
+      try {
+        if (promptInp){ promptInp.focus(); promptInp.select(); }
+        else okBtn.focus();
+      } catch(_) {}
+    }, 0);
+  });
+}
+function udtAlert(message, title = 'Informasi'){ return openUdtDialog({ kind: 'alert', title, message, confirmText: 'OK' }); }
+function udtConfirm(message, title = 'Konfirmasi', opts = {}){ return openUdtDialog({ kind: 'confirm', title, message, ...opts }); }
+function udtPrompt(message, defaultValue = '', title = 'Masukkan Nilai'){ return openUdtDialog({ kind: 'prompt', title, message, defaultValue, confirmText: 'Simpan' }); }
+
 const $ = (s,r=document)=>r.querySelector(s);
 function h(tag,a,...kids){
   const e=document.createElement(tag);
@@ -5945,8 +6059,17 @@ function restore(){
   }catch(e){}
 }
 
-function resetAllParams(){
-  if(!confirm('Kosongkan semua parameter dan perhitungan kembali ke kondisi awal (bersih)?')) return;
+function restoreStep3DocumentFocus(){
+  try {
+    if (document.activeElement && document.activeElement !== document.body && !document.body.contains(document.activeElement)){
+      if (typeof document.activeElement.blur === 'function') document.activeElement.blur();
+    }
+    if (typeof window.focus === 'function') window.focus();
+  } catch(_) {}
+}
+
+async function resetAllParams(){
+  if(!(await udtConfirm('Kosongkan semua parameter dan perhitungan kembali ke kondisi awal (bersih)?', 'Konfirmasi Kosongkan Isian', { danger: true, confirmText: 'Ya, Kosongkan' }))) return;
   Object.assign(S.testParams, { product:'', batch:'', manufacturer:'', mdEd:'', analyst:'', runDate:'', ...DEF_CALC });
   Object.assign(S.refParams, { product:'', batch:'', manufacturer:'', mdEd:'', analyst:'', runDate:'', ...DEF_CALC });
   Object.assign(S.condParams, { api:'', apparatusPreset:'', apparatus:'', instrumentPreset:'', instrument:'', rpm:'', methodRef:'' });
@@ -5966,6 +6089,7 @@ function resetAllParams(){
   rebuild();
   renderParams();
   renderResults();
+  restoreStep3DocumentFocus();
 }
 
 function todayISO(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
@@ -6642,11 +6766,11 @@ function removeFile(id, role){
   rebuild();
 }
 
-function clearRoleFiles(role){
+async function clearRoleFiles(role){
   const rKey = role === 'ref' ? 'ref' : 'test';
   const arr = rKey === 'ref' ? S.refFiles : S.testFiles;
   if (!arr.length) return;
-  if (!confirm(`Hapus semua ${arr.length} file pada ${rKey === 'ref' ? 'Produk Pembanding' : 'Produk Uji'}?`)) return;
+  if (!(await udtConfirm(`Hapus semua ${arr.length} file pada ${rKey === 'ref' ? 'Produk Pembanding' : 'Produk Uji'}?`, 'Hapus Semua File', { danger: true, confirmText: 'Ya, Hapus' }))) return;
   arr.forEach(f => {
     if (f && f.blobUrl && typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function'){
       try { URL.revokeObjectURL(f.blobUrl); } catch(_) {}
@@ -9036,12 +9160,13 @@ function applyMethodDbItem(it){
   }
   renderParams();
   renderResults();
+  restoreStep3DocumentFocus();
 }
 async function saveCurrentMethodToDb(){
   if (METHOD_DB.busy) return;
   let prod = String(S.testParams.product || '').trim();
   if (!prod){
-    const asked = prompt('Masukkan Nama Produk untuk disimpan ke Database Master Metode Produk (mis. Ezero 10/10 mg):', '');
+    const asked = await udtPrompt('Masukkan Nama Produk untuk disimpan ke Database Master Metode Produk (mis. Ezero 10/10 mg):', '', 'Simpan Metode Produk');
     if (!asked || !asked.trim()) return;
     prod = asked.trim();
     S.testParams.product = prod;
@@ -9052,7 +9177,7 @@ async function saveCurrentMethodToDb(){
     id = getMethodDbId();
   }
   if (!id){
-    if (!confirm(`Belum ditemukan spreadsheet "${METHOD_DB_TITLE}". Buat otomatis sekarang di Google Drive lalu simpan metode "${prod}" ke tab "${METHOD_DB_TAB}"?`)) return;
+    if (!(await udtConfirm(`Belum ditemukan spreadsheet "${METHOD_DB_TITLE}". Buat otomatis sekarang di Google Drive lalu simpan metode "${prod}" ke tab "${METHOD_DB_TAB}"?`, 'Buat Spreadsheet Database Metode'))) return;
     id = await createMethodDbSheet();
     if (!id) return;
   }
@@ -9070,7 +9195,7 @@ async function saveCurrentMethodToDb(){
     let targetRow = Math.max(2, values.length + 1);
     let actionTxt = 'disimpan sebagai entri baru';
     if (match){
-      if (!confirm(`Metode untuk produk "${match.product}" sudah ada di baris ke-${match.rowNumber}. Perbarui parameter metode produk ini?`)){
+      if (!(await udtConfirm(`Metode untuk produk "${match.product}" sudah ada di baris ke-${match.rowNumber}. Perbarui parameter metode produk ini?`, 'Perbarui Metode Tersimpan'))){
         METHOD_DB.notice = '';
         METHOD_DB.busy = false;
         refreshMethodDbCard();
@@ -9091,10 +9216,11 @@ async function saveCurrentMethodToDb(){
     await loadMethodDb(true);
     METHOD_DB.notice = `Metode UDT "${prod}" berhasil ${actionTxt} pada tab "${info.tab}".`;
     renderParams();
+    restoreStep3DocumentFocus();
   } catch(err){
     METHOD_DB.error = err.message || String(err);
     METHOD_DB.notice = '';
-    alert('Gagal menyimpan metode produk UDT: ' + METHOD_DB.error);
+    await udtAlert('Gagal menyimpan metode produk UDT: ' + METHOD_DB.error, 'Gagal Menyimpan Metode');
   } finally {
     METHOD_DB.busy = false;
     refreshMethodDbCard();
@@ -9203,11 +9329,11 @@ function buildMethodDbCard(){
     h('div', { class: 'grid', style: 'grid-template-columns:1fr;margin-top:6px' },
       h('label', { class: 'f' }, 'Link Spreadsheet Database Metode Produk', linkInp),
       h('div', { class: 'row', style: 'flex-wrap:wrap;gap:6px' },
-        h('button', { type: 'button', class: 'btn small primary', onclick: () => {
+        h('button', { type: 'button', class: 'btn small primary', onclick: async () => {
           const parsed = parseSheetIdFromInput(linkInp.value);
-          if (!parsed){ alert('URL atau ID spreadsheet tidak valid.'); return; }
+          if (!parsed){ await udtAlert('URL atau ID spreadsheet tidak valid.', 'Link Tidak Valid'); return; }
           try { setMethodDbId(parsed); loadMethodDb(true); }
-          catch(e){ alert(e.message); }
+          catch(e){ await udtAlert(e.message, 'Gagal Menghubungkan Link'); }
         } }, 'Hubungkan Link'),
         h('button', { type: 'button', class: 'btn small', onclick: () => createMethodDbSheet() }, '＋ Buat Spreadsheet Baru'),
         getMethodDbId() ? h('button', { type: 'button', class: 'btn small', onclick: () => { setMethodDbId(''); renderMethodDbSection(); } }, 'Putuskan Link') : null
@@ -10039,9 +10165,10 @@ function buildUdtStdCardPicker(stdObj, sp, pctWsInp, containerEl, role){
           return h('tr', {
             class: 'pick' + (it.warn ? ' is-warn' : ''),
             title: kind === 'WS' ? 'Klik untuk mengisi % Potensi WS pada kartu ini' : 'Klik untuk memilih RS (buka CoA untuk cek potensi)',
-            onclick: () => {
-              if (it.warn && !confirm(`Status standar ini "${it.status}". Tetap gunakan?`)) return;
+            onclick: async () => {
+              if (it.warn && !(await udtConfirm(`Status standar ini "${it.status}". Tetap gunakan?`, 'Konfirmasi Status Standar'))) return;
               applySelectedStdItem(it);
+              restoreStep3DocumentFocus();
             }
           },
             h('td', null, it.name),
@@ -10151,11 +10278,11 @@ function renderWeightsForRole(containerEl, role='all'){
       h('label',{class:'f',style:'margin:0;font-size:11.5px'},`Link ${STD_DB_LABEL.RS}`, linkRsInp),
       h('label',{class:'f',style:'margin:0;font-size:11.5px'},'Link Folder CoA WS (Google Drive)', linkCoaInp),
       h('div',{class:'row',style:'gap:6px;flex-wrap:wrap'},
-        h('button',{type:'button',class:'btn small primary',onclick:()=>{
+        h('button',{type:'button',class:'btn small primary',onclick: async ()=>{
           const wsId = parseSheetIdFromInput(linkWsInp.value);
           const rsId = parseSheetIdFromInput(linkRsInp.value);
           const cfId = parseDriveFolderIdFromInput(linkCoaInp.value);
-          if(!wsId || !rsId || !cfId){ alert('Pastikan link Google Sheets WS/RS dan Folder CoA WS valid.'); return; }
+          if(!wsId || !rsId || !cfId){ await udtAlert('Pastikan link Google Sheets WS/RS dan Folder CoA WS valid.', 'Link Tidak Valid'); return; }
           setStdDbId('WS', wsId);
           setStdDbId('RS', rsId);
           setCoaWsFolderId(cfId);
@@ -10322,6 +10449,7 @@ function renderWeightsForRole(containerEl, role='all'){
           store();
           renderWeightsForRole(containerEl, role);
           renderResults();
+          restoreStep3DocumentFocus();
         }
       }, 'Samakan ke semua') : null;
 
@@ -10952,12 +11080,12 @@ function tableExportText(sep){
 async function exportCSV(){
   const mIds = S.model ? sortedMediaIds(S.model) : [];
   if(!S.model || !mIds.length){
-    alert('Belum ada data disolusi untuk diekspor ke CSV.');
+    await udtAlert('Belum ada data disolusi untuk diekspor ke CSV.', 'Data Belum Tersedia');
     return;
   }
   const text = tableExportText(';').replace(/(\d)\.(\d)/g,'$1,$2');
   if(!text.trim()){
-    alert('Belum ada tabel hasil yang siap diekspor ke CSV.');
+    await udtAlert('Belum ada tabel hasil yang siap diekspor ke CSV.', 'Tabel Kosong');
     return;
   }
   if(S.dl && typeof S.dl.save === 'function'){
@@ -11183,10 +11311,10 @@ function drawChartCanvas(series, times, w = 520, h = 160) {
   return canvas.toDataURL('image/png');
 }
 
-function printReportWindow(){
+async function printReportWindow(){
   const baseIds = S.model ? sortedMediaIds(S.model) : [];
   if(!baseIds.length){
-    alert('Belum ada data untuk dicetak.');
+    await udtAlert('Belum ada data untuk dicetak.', 'Data Belum Tersedia');
     return;
   }
 
@@ -11493,13 +11621,13 @@ function printReportWindow(){
   });
 
   if(!pagesHtml){
-    alert('Laporan Cetak membutuhkan minimal 1 medium yang memiliki data Produk Uji, Produk Pembanding, dan Standar lengkap.');
+    await udtAlert('Laporan Cetak membutuhkan minimal 1 medium yang memiliki data Produk Uji, Produk Pembanding, dan Standar lengkap.', 'Data Belum Lengkap');
     return;
   }
 
   const win = window.open('', '_blank');
   if(!win){
-    alert('Pop-up terblokir. Harap izinkan pop-up peramban untuk mencetak/menyimpan PDF.');
+    await udtAlert('Pop-up terblokir. Harap izinkan pop-up peramban untuk mencetak/menyimpan PDF.', 'Pop-up Terblokir');
     return;
   }
 
@@ -11560,7 +11688,7 @@ function printReportWindow(){
 async function exportPDF(){
   const mIds = S.model ? sortedMediaIds(S.model) : [];
   if(!S.model || !mIds.length){
-    alert('Belum ada data disolusi untuk diekspor ke PDF. Silakan unggah dan proses data terlebih dahulu.');
+    await udtAlert('Belum ada data disolusi untuk diekspor ke PDF. Silakan unggah dan proses data terlebih dahulu.', 'Data Belum Tersedia');
     return;
   }
 
@@ -11570,7 +11698,7 @@ async function exportPDF(){
     return stdSets.length && Object.keys(M.refBatches).length && Object.keys(M.testBatches).length;
   });
   if(!hasReadyPair){
-    alert('Laporan PDF membutuhkan minimal 1 medium yang memiliki data Produk Uji, Produk Pembanding, dan Standar lengkap.');
+    await udtAlert('Laporan PDF membutuhkan minimal 1 medium yang memiliki data Produk Uji, Produk Pembanding, dan Standar lengkap.', 'Data Belum Lengkap');
     return;
   }
 
@@ -12421,7 +12549,7 @@ async function openComposioConnect(toolkit){
   const out = $('#testOut');
   const label = toolkit === 'googledrive' ? 'Google Drive' : 'Google Sheets';
   if(!S.backendUrl){
-    alert('Hubungkan URL Backend Bridge (Vercel / Worker) terlebih dahulu.');
+    await udtAlert('Hubungkan URL Backend Bridge (Vercel / Worker) terlebih dahulu.', 'Backend Belum Terhubung');
     return;
   }
   if(out){
@@ -12463,7 +12591,7 @@ async function openComposioConnect(toolkit){
       out.innerHTML = '';
       out.append(h('div',{class:'banner err'},`Gagal membuat Connect Link ${label}: ${errMsg(e)}`));
     } else {
-      alert(`Gagal membuat Connect Link ${label}: ${errMsg(e)}`);
+      await udtAlert(`Gagal membuat Connect Link ${label}: ${errMsg(e)}`, 'Gagal Membuat Connect Link');
     }
   }
 }
@@ -12503,12 +12631,12 @@ function buildBackendSetupCard(){
       }),
       h('button',{
         class:'btn primary small',
-        onclick:()=>{
+        onclick: async ()=>{
           const raw = ($('#backendUrlInput')?.value || '').trim().replace(/\/+$/,'');
           const tok = ($('#backendTokenInput')?.value || '').trim();
-          if(!raw){ alert('Silakan tempelkan URL Backend Bridge terlebih dahulu.'); return; }
+          if(!raw){ await udtAlert('Silakan tempelkan URL Backend Bridge terlebih dahulu.', 'URL Kosong'); return; }
           if(!/^https?:\/\/.+/i.test(raw)){
-            alert('URL Backend Bridge harus diawali https:// (atau http://localhost untuk uji lokal).');
+            await udtAlert('URL Backend Bridge harus diawali https:// (atau http://localhost untuk uji lokal).', 'Format URL Tidak Valid');
             return;
           }
           S.backendUrl = raw;
@@ -12548,8 +12676,8 @@ function buildLegacyGasSection(){
           h('span',{class:'small muted',style:'margin-left:8px'},`Sementara masih memakai Google Apps Script (${maskConnUrl(S.gasUrl)}) hingga Worker dipasang.`)),
         h('div',{class:'row',style:'gap:6px'},
           h('button',{class:'btn small',onclick:()=>testConn()},'Uji Akses Template'),
-          h('button',{class:'btn small',onclick:()=>{
-            if(confirm('Nonaktifkan fallback Google Apps Script Legacy?')){
+          h('button',{class:'btn small',onclick: async ()=>{
+            if(await udtConfirm('Nonaktifkan fallback Google Apps Script Legacy?', 'Putus Koneksi GAS')){
               S.gasUrl = '';
               localStorage.removeItem('udt_gas_url');
               renderConnStatus();
@@ -12569,16 +12697,16 @@ function buildLegacyGasSection(){
         }),
         h('button',{
           class:'btn small',
-          onclick:()=>{
+          onclick: async ()=>{
             const inp = $('#gasInput');
             let val = (inp?.value || '').trim();
-            if(!val){ alert('Silakan tempelkan Web App URL Google Apps Script terlebih dahulu.'); return; }
+            if(!val){ await udtAlert('Silakan tempelkan Web App URL Google Apps Script terlebih dahulu.', 'URL Kosong'); return; }
             if(val.includes('/edit')){
-              alert('URL yang Anda masukkan adalah halaman editor script, bukan Web App URL. Salin URL Deploy yang berakhiran /exec.');
+              await udtAlert('URL yang Anda masukkan adalah halaman editor script, bukan Web App URL. Salin URL Deploy yang berakhiran /exec.', 'URL Tidak Valid');
               return;
             }
             if(!val.startsWith('https://script.google.com/')){
-              if(!confirm('URL tidak diawali "https://script.google.com/". Tetap lanjutkan?')) return;
+              if(!(await udtConfirm('URL tidak diawali "https://script.google.com/". Tetap lanjutkan?', 'Konfirmasi URL GAS'))) return;
             }
             S.gasUrl = val;
             localStorage.setItem('udt_gas_url', val);
@@ -12615,9 +12743,9 @@ function buildManualOAuthSection(){
           }),
           h('button',{
             class:'btn small',
-            onclick:()=>{
+            onclick: async ()=>{
               const val = ($('#tokInput')?.value || '').trim();
-              if(!val){ alert('Silakan tempel token Google terlebih dahulu.'); return; }
+              if(!val){ await udtAlert('Silakan tempel token Google terlebih dahulu.', 'Token Kosong'); return; }
               S.googleToken = val;
               S.tokenExp = 0;
               renderConnStatus();
@@ -12687,8 +12815,8 @@ function renderConnStatus(){
         ),
         h('div',{class:'row',style:'gap:6px'},
           h('button',{id:'testBtn',type:'button',class:'btn small',onclick:()=>testConn()},'Cek Template'),
-          h('button',{type:'button',class:'btn small',onclick:()=>{
-            if(confirm('Putuskan koneksi Backend Bridge?')){
+          h('button',{type:'button',class:'btn small',onclick: async ()=>{
+            if(await udtConfirm('Putuskan koneksi Backend Bridge?', 'Putus Koneksi Backend')){
               disconnectBackendWorker();
               renderConnStatus();
               renderSend();
@@ -13953,11 +14081,11 @@ function updateExportProgress(pct, label, status){
 async function executeExportCommand(mode){
   if(S.busy) return;
   const ids = sortedMediaIds(S.model).filter(id => S.include[id] && readiness(id).length===0);
-  if(!ids.length){ alert('Tidak ada medium yang siap dikirim.'); return; }
+  if(!ids.length){ await udtAlert('Tidak ada medium yang siap dikirim.', 'Belum Ada Medium Siap'); return; }
 
   if(!S.backendUrl && !S.mcp && !S.gasUrl){
     try{ await ensureToken(); }
-    catch(e){ alert(errMsg(e)); return; }
+    catch(e){ await udtAlert(errMsg(e), 'Autentikasi Google Diperlukan'); return; }
   }
 
   S.busy = true;
@@ -14355,7 +14483,7 @@ async function handleAutoResolveWithAI(unassignedList, opts = {}){
           _activeModalAiCtx.setStatus('info', 'Analisis otomatis AI belum aktif (' + msg + '). Anda tetap dapat memilih penyesuaian manual di bawah.');
         }
       } else if (!opts.isAuto){
-        alert('Gagal menganalisis dengan AI: ' + msg);
+        await udtAlert('Gagal menganalisis dengan AI: ' + msg, 'Analisis AI Gagal');
       }
       return null;
     } finally {
@@ -15602,10 +15730,11 @@ function init(){
   go(1);
   initConn();
 }
-window.__udt = {S, rebuild, go, handleBeforeUnload, toggleTheme, isDarkThemeActive, createDefaultSpecialCalc, exportCSV, showTSV, addFilesForRole, textEntry, fileRows, readPdf, verifyAreaTokenInText, tryAiTableFallback, hasSystematicIntraFileConflicts, extractSurfactantFromString, itemsToLines, parsePdfText, parseCaryPdfPages, parseHeaderMeta, extractRunDatesFromText, fmtDateEN, fmtDateRangeEN, getAutoMediaDatesISO, getAutoMediaDateDisplay, getEffectiveMediaDateStr, resolveStdCalcParams, computeStdDisplayStats, extractTimeFromFilename, extractBatchFromFilename, extractBatchAndProductFromPrefix, PDF_PREVIEW, openPdfPreview, openDrivePdfPreview, closePdfPreview, makePdfPreviewBtn, STD_DB, COA_WS_DB, DEFAULT_RS_DB_ID, DEFAULT_WS_DB_ID, DEFAULT_COA_WS_FOLDER_ID, READONLY_SHEET_IDS, parseRsDbValues, parseWsDbValues, findMatchingCoaWs, loadStdDb, loadCoaWsDb, METHOD_DB, METHOD_DB_TITLE, METHOD_DB_TAB, METHOD_DB_HEADERS, parseMethodDbValues, buildMethodDbRowFromState, applyMethodDbItem, assertWritable, getMethodDbId, setMethodDbId, renderCheck, renderParams, renderSpecialCalcSection, renderResults, renderSend, executeExportCommand, formatTabTitle, lineChart, drawChartCanvas, exportPDF, printReportWindow, parseCSV, classifyName, extractMediumFromString, analyzePendingResolutions, openPreStep2Modal, openAliasManagerModal, checkMediumValidation, statusOf, DEFAULT_BACKEND_URL, DEFAULT_GAS_URL, callGoogleScriptTool, openComposioConnect, handleAutoResolveWithAI, applyAiSuggestionsToModal, detectIntraFileBatchMerges, computeCombineAllPlan, getBatchSourceGroups, getBatchUsedStdGroups, buildCalcStdSpec, calcBatchWithStdMapping, calcBatchProfile, evalSimilarityF2, evalMediumSimilarity, evalBootstrapF2, getTwoStageSpec, isMultiApiActive, setActiveApi, withApiContext, withApiContextAsync, getCalcSheetKey, buildTabWrites, formatMultiStdNote, toNum, escHtml, classifyF2Outcome, formatMedLabel, formatMedDesc, tableExportText};
+window.__udt = {S, rebuild, go, handleBeforeUnload, udtAlert, udtConfirm, udtPrompt, restoreStep3DocumentFocus, toggleTheme, isDarkThemeActive, createDefaultSpecialCalc, exportCSV, showTSV, addFilesForRole, textEntry, fileRows, readPdf, verifyAreaTokenInText, tryAiTableFallback, hasSystematicIntraFileConflicts, extractSurfactantFromString, itemsToLines, parsePdfText, parseCaryPdfPages, parseHeaderMeta, extractRunDatesFromText, fmtDateEN, fmtDateRangeEN, getAutoMediaDatesISO, getAutoMediaDateDisplay, getEffectiveMediaDateStr, resolveStdCalcParams, computeStdDisplayStats, extractTimeFromFilename, extractBatchFromFilename, extractBatchAndProductFromPrefix, PDF_PREVIEW, openPdfPreview, openDrivePdfPreview, closePdfPreview, makePdfPreviewBtn, STD_DB, COA_WS_DB, DEFAULT_RS_DB_ID, DEFAULT_WS_DB_ID, DEFAULT_COA_WS_FOLDER_ID, READONLY_SHEET_IDS, parseRsDbValues, parseWsDbValues, findMatchingCoaWs, loadStdDb, loadCoaWsDb, METHOD_DB, METHOD_DB_TITLE, METHOD_DB_TAB, METHOD_DB_HEADERS, parseMethodDbValues, buildMethodDbRowFromState, applyMethodDbItem, assertWritable, getMethodDbId, setMethodDbId, renderCheck, renderParams, renderSpecialCalcSection, renderResults, renderSend, executeExportCommand, formatTabTitle, lineChart, drawChartCanvas, exportPDF, printReportWindow, parseCSV, classifyName, extractMediumFromString, analyzePendingResolutions, openPreStep2Modal, openAliasManagerModal, checkMediumValidation, statusOf, DEFAULT_BACKEND_URL, DEFAULT_GAS_URL, callGoogleScriptTool, openComposioConnect, handleAutoResolveWithAI, applyAiSuggestionsToModal, detectIntraFileBatchMerges, computeCombineAllPlan, getBatchSourceGroups, getBatchUsedStdGroups, buildCalcStdSpec, calcBatchWithStdMapping, calcBatchProfile, evalSimilarityF2, evalMediumSimilarity, evalBootstrapF2, getTwoStageSpec, isMultiApiActive, setActiveApi, withApiContext, withApiContextAsync, getCalcSheetKey, buildTabWrites, formatMultiStdNote, toNum, escHtml, classifyF2Outcome, formatMedLabel, formatMedDesc, tableExportText};
 init();
 </script>
 <div id="resModalRoot"></div>
+<div id="udtDialogRoot"></div>
 <aside id="pdfPreviewPane" class="pdf-pane" aria-label="Pratinjau PDF"></aside>
 </body>
 </html>
