@@ -468,9 +468,14 @@ async function auditResolutionsWithGemini(env, input = {}) {
   const mediaIssues = Array.isArray(input.mediaIssues) ? input.mediaIssues.slice(0, 30) : [];
   const prefixGroups = Array.isArray(input.prefixGroups) ? input.prefixGroups.slice(0, 40) : [];
   const conflictGroups = Array.isArray(input.conflictGroups) ? input.conflictGroups.slice(0, 20) : [];
+  const userHint = String(input.userHint || '').trim().slice(0, 1000);
   if (!mediaIssues.length && !prefixGroups.length && !conflictGroups.length) {
-    return { summary: '', fileOverrides: [], rowOverrides: [], mediaFixes: [], conflictFixes: [] };
+    return { summary: '', fileOverrides: [], rowOverrides: [], mediaFixes: [], conflictFixes: [], clarificationQuestions: [] };
   }
+
+  const hintBlock = userHint
+    ? `\nPETUNJUK EKSPLISIT DARI ANALIS (IKUTI DENGAN PRIORITAS TINGGI):\n"${userHint}"\n`
+    : '';
 
   const prompt =
     'Anda adalah Supervisor Parser Cerdas untuk aplikasi Uji Disolusi Terbanding (UDT Studio) di laboratorium R&D/QC farmasi.\n' +
@@ -480,7 +485,9 @@ async function auditResolutionsWithGemini(env, input = {}) {
     '2. BUKAN DUPLIKAT AREA (KONFLIK PALSU): Periksa `conflictGroups`. Jika file-file yang dianggap bentrok sebenarnya memiliki media berbeda di nama filenya (misal `Lyrica MD 1,2 5\'.pdf` vs `Lyrica MD 4,5 5\'.pdf` vs `Lyrica MD Release 10\'.pdf`), atau batch berbeda di nama filenya, itu BUKAN duplikat area! Keluarkan `fileOverrides` untuk setiap file tersebut dengan `medium` dan `batch` yang benar, serta isi `conflictFixes` dengan `action: "reclassify"`.\n' +
     '3. PENGGABUNGAN VESSEL BERTAHAP (`combineAll`): Jika 2+ file pada batch & media yang sama merupakan kelanjutan vessel antar-run (misal masing-masing 3 vessel menjadi 6 vessel, atau 6+6 menjadi 12 vessel, `combineTotalVessels <= 12`, tanpa kata `Re-inject`/`Ulang` di nama file), pilih `action: "combineAll"`.\n' +
     '4. RE-INJEKSI ASLI (`file`): Jika salah satu file jelas merupakan pengulangan/re-injeksi yang menggantikan run lama, pilih `action: "file"` dan isi `preferredFile`.\n' +
-    '5. BARIS BELUM TERPETAKAN (`prefixGroups`): Ekstrak `rowOverrides` (`type`: `sample`|`std`|`bsMid`|`bsEnd`|`ignore`, `batch`, `medium`, `time`, `vessel`).\n\n' +
+    '5. BARIS BELUM TERPETAKAN (`prefixGroups`): Ekstrak `rowOverrides` (`type`: `sample`|`std`|`bsMid`|`bsEnd`|`ignore`, `batch`, `medium`, `time`, `vessel`).\n' +
+    '6. PERTANYAAN KLARIFIKASI (`clarificationQuestions`): HANYA isi jika setelah menganalisis konteks Anda masih benar-benar ragu (mis. tumbukan dalam 1 file yang tidak jelas apakah FDC/ISTD/Dual-λ/re-injeksi atau baris sampel yang benar-benar tidak memuat angka menit/vessel sama sekali). Jika sudah yakin, kembalikan `clarificationQuestions: []`.\n' +
+    hintBlock + '\n' +
     `DATA ANOMALI PARSER:\n${JSON.stringify({ mediaIssues, prefixGroups, conflictGroups })}`;
 
   const schema = {
@@ -543,20 +550,41 @@ async function auditResolutionsWithGemini(env, input = {}) {
           },
           required: ['groupKey', 'action', 'reason']
         }
+      },
+      clarificationQuestions: {
+        type: 'ARRAY',
+        items: {
+          type: 'OBJECT',
+          properties: {
+            issueType: { type: 'STRING' },
+            file: { type: 'STRING' },
+            sampleExample: { type: 'STRING' },
+            question: { type: 'STRING' },
+            suggestedOptions: { type: 'ARRAY', items: { type: 'STRING' } }
+          },
+          required: ['issueType', 'question']
+        }
       }
     },
     required: ['summary', 'fileOverrides', 'rowOverrides', 'mediaFixes', 'conflictFixes']
   };
 
-  return await callGeminiJson(env, prompt, schema);
+  const out = await callGeminiJson(env, prompt, schema);
+  if (out && !Array.isArray(out.clarificationQuestions)) out.clarificationQuestions = [];
+  return out;
 }
 
 async function parseRawTableWithGemini(env, input = {}) {
   const fileName = String(input.fileName || '').trim();
   const rawText = String(input.text || '').slice(0, 40000);
+  const userHint = String(input.userHint || '').trim().slice(0, 1000);
   if (rawText.trim().length < 10) {
     return { rows: [], rejectedCount: 0, meta: {} };
   }
+
+  const hintSection = userHint
+    ? `\nPETUNJUK KHUSUS DARI ANALIS (IKUTI ATURAN INI):\n"${userHint}"\n`
+    : '';
 
   const prompt =
     'Anda adalah parser laporan instrumen laboratorium farmasi (HPLC / UHPLC / UV-Vis Spectrophotometer) untuk uji disolusi. ' +
@@ -566,7 +594,8 @@ async function parseRawTableWithGemini(env, input = {}) {
     '2. Jika dokumen memuat LEBIH DARI SATU senyawa, puncak, ISTD, atau panjang gelombang (misal beberapa blok `Compound Name:`, atau beberapa kolom Area/Absorbansi pada λ1 dan λ2), keluarkan setiap pembacaan sebagai baris terpisah dan isi `channel` dengan nama senyawa/puncak/ISTD atau panjang gelombangnya (contoh: "Amlodipine", "Valsartan", "ISTD", "245 nm", "320 nm"). Jika hanya 1 analit tunggal, isi `channel` dengan "" atau nama compound-nya.\n' +
     '3. Abaikan baris statistik/ringkasan seperti Sum, Mean, Average, StdDev, SD, RSD, %RSD, Min, Max, atau Total.\n' +
     '4. Isi `rtStr` dengan waktu retensi (RT menit) persis dari teks bila ada, atau "" jika instrumen UV/tanpa RT.\n' +
-    '5. Ekstrak metadata header bila tertulis: `compound` (nama zat aktif), `operator` (nama analis), `runDate` (format YYYY-MM-DD bila ada, selain itu "").\n\n' +
+    '5. Ekstrak metadata header bila tertulis: `compound` (nama zat aktif), `operator` (nama analis), `runDate` (format YYYY-MM-DD bila ada, selain itu "").\n' +
+    hintSection + '\n' +
     `Nama File: ${fileName}\n--- MULAI TEKS DOKUMEN ---\n${rawText}\n--- AKHIR TEKS DOKUMEN ---`;
 
   const schema = {

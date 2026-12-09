@@ -1588,6 +1588,217 @@ details[open] summary { margin-bottom: 8px; }
   .res-sec { padding: 10px 12px; }
 }
 
+/* Source Highlight Overlay & Clarification / AI Hint UI */
+.pdf-hl-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 7px 12px;
+  background: var(--warn-soft, rgba(245, 158, 11, 0.12));
+  border-bottom: 1px solid var(--warn-line, #fcd34d);
+  font-size: 11.5px;
+  color: var(--fg);
+  flex-shrink: 0;
+}
+.pdf-hl-toolbar-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+  flex: 1 1 200px;
+}
+.pdf-hl-query {
+  font-weight: 700;
+  background: var(--card);
+  border: 1px solid var(--warn-line, #fcd34d);
+  padding: 1px 6px;
+  border-radius: 5px;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pdf-hl-toolbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.pdf-hl-wrap {
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: 14px;
+  background: var(--surface, var(--bg));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.pdf-hl-stage {
+  position: relative;
+  display: inline-block;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.16);
+}
+.pdf-hl-canvas {
+  display: block;
+}
+.pdf-hl-box {
+  position: absolute;
+  background: rgba(250, 204, 21, 0.34);
+  border: 2px solid #d97706;
+  border-radius: 4px;
+  pointer-events: none;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.22);
+}
+.pdf-hl-badge {
+  position: absolute;
+  top: -22px;
+  left: 0;
+  background: #b45309;
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+.raw-src-wrap {
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: 8px 0;
+  background: var(--card);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--fg);
+}
+.raw-src-line {
+  display: flex;
+  gap: 10px;
+  padding: 2px 12px;
+  border-left: 3px solid transparent;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.raw-src-line.is-hl {
+  background: var(--warn-soft, rgba(250, 204, 21, 0.18));
+  border-left-color: var(--warn, #d97706);
+  font-weight: 600;
+}
+.raw-src-ln {
+  flex: 0 0 42px;
+  text-align: right;
+  color: var(--muted);
+  user-select: none;
+  font-size: 10.5px;
+}
+.clarify-box {
+  margin-bottom: 12px;
+  padding: 11px 13px;
+  border-radius: 9px;
+  border: 1px solid var(--warn-line, #fcd34d);
+  background: var(--warn-soft, rgba(245, 158, 11, 0.08));
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.clarify-box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.clarify-box-head h4 {
+  margin: 0;
+  font-size: 13px;
+  color: var(--fg);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.clarify-card {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.clarify-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.clarify-q {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--fg);
+  line-height: 1.45;
+}
+.clarify-meta {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.clarify-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ai-hint-box {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--accent-line);
+  background: var(--card-subtle, var(--surface));
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.ai-hint-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ai-hint-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ai-hint-row textarea {
+  flex: 1 1 260px;
+  min-height: 54px;
+  resize: vertical;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--fg);
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.ai-hint-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 /* Split-View PDF Preview Pane & Source Preview Buttons */
 :root { --pdf-pane-w: clamp(420px, 45vw, 700px); }
 body.has-pdf-preview .wrap,
@@ -6141,17 +6352,34 @@ async function readPdf(file, role){
   if(!pdfjsLib.GlobalWorkerOptions.workerSrc){
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   }
-  const doc=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
-  const pages=[];
+  const pdfBytes = new Uint8Array(await file.arrayBuffer());
+  const doc = await pdfjsLib.getDocument({ data: pdfBytes.slice() }).promise;
+  const pages = [];
+  const pageMeta = [];
   for(let i=1;i<=doc.numPages;i++){
-    const pg=await doc.getPage(i);
-    const tc=await pg.getTextContent();
+    const pg = await doc.getPage(i);
+    const tc = await pg.getTextContent();
+    const vp = pg.getViewport({ scale: 1 });
     pages.push(itemsToLines(tc.items));
+    pageMeta.push({
+      page: i,
+      width: vp.width,
+      height: vp.height,
+      items: (tc.items || [])
+        .map(it => ({
+          str: String(it.str || ''),
+          x: (it.transform && it.transform[4]) || 0,
+          y: (it.transform && it.transform[5]) || 0,
+          w: Math.max(4, Number(it.width) || 0),
+          h: Math.max(8, Math.abs(Number(it.height) || (it.transform && it.transform[3]) || 10))
+        }))
+        .filter(it => it.str.trim())
+    });
   }
-  const r=parsePdfText(pages, file.name);
-  const rawText=pages.map(lines=>lines.join('\n')).join('\n\n');
-  const blobUrl=(typeof URL!=='undefined' && typeof URL.createObjectURL==='function') ? URL.createObjectURL(file) : '';
-  return {role, kind:'pdf', name:file.name, blobUrl, rows:r.rows, meta:r.meta, mode:r.mode, pages:doc.numPages, rawText};
+  const r = parsePdfText(pages, file.name);
+  const rawText = pages.map(lines=>lines.join('\n')).join('\n\n');
+  const blobUrl = (typeof URL!=='undefined' && typeof URL.createObjectURL==='function') ? URL.createObjectURL(file) : '';
+  return {role, kind:'pdf', name:file.name, blobUrl, pdfBytes, pageMeta, rows:r.rows, meta:r.meta, mode:r.mode, pages:doc.numPages, rawText};
 }
 
 function textEntry(name, text, role, isPaste=false){
@@ -6264,10 +6492,14 @@ async function tryAiTableFallback(entry, onProgress, opts = {}){
   if (rawText.length < 15) return false;
   if (typeof onProgress === 'function') onProgress();
   try {
-    const res = await callGoogleScriptTool('parse_raw_table_ai', {
+    const payload = {
       fileName: entry.name || 'dokumen',
       text: rawText.slice(0, 40000)
-    });
+    };
+    if (opts.userHint && String(opts.userHint).trim()){
+      payload.userHint = String(opts.userHint).trim().slice(0, 1000);
+    }
+    const res = await callGoogleScriptTool('parse_raw_table_ai', payload);
     const rawRows = Array.isArray(res && res.rows) ? res.rows : (Array.isArray(res) ? res : []);
     if (!rawRows.length) return false;
     const lookup = buildRawNumberLookup(rawText);
@@ -6303,7 +6535,7 @@ async function tryAiTableFallback(entry, onProgress, opts = {}){
       verified.forEach(v => { if (v.rawCompound) v.channel = v.rawCompound; });
     }
     if (!verified.length) return false;
-    if (opts.force && aiDistinctCh.size < 2) return false;
+    if (opts.force && !opts.userHint && aiDistinctCh.size < 2) return false;
     if (entry.kind === 'csv'){
       entry.kind = 'text';
       entry.wasCsv = true;
@@ -6398,7 +6630,7 @@ async function addFilesForRole(list, role){
   }
 }
 
-const PDF_PREVIEW = { active: false, mode: 'local', fileName: '', role: '', entryId: '', driveId: '', badge: 'PDF Sumber', customWidth: 0 };
+const PDF_PREVIEW = { active: false, mode: 'local', fileName: '', role: '', entryId: '', driveId: '', badge: 'PDF Sumber', customWidth: 0, highlight: null };
 
 function getAllPdfEntries(){
   return [...(S.testFiles || []), ...(S.refFiles || [])].filter(f => f && f.kind === 'pdf');
@@ -6413,6 +6645,199 @@ function findPdfEntry(fileName, role){
     if (exact) return exact;
   }
   return getAllPdfEntries().find(f => f.name === nm) || null;
+}
+
+function findFileEntryAny(fileName, role){
+  const nm = String(fileName || '').trim();
+  if (!nm) return null;
+  const all = [...(S.testFiles || []), ...(S.refFiles || [])].filter(Boolean);
+  if (role === 'ref' || role === 'test'){
+    const arr = role === 'ref' ? (S.refFiles || []) : (S.testFiles || []);
+    const exact = arr.find(f => f && f.name === nm);
+    if (exact) return exact;
+  }
+  return all.find(f => f.name === nm) || null;
+}
+
+function findSourceHighlight(entry, opts = {}){
+  if (!entry) return null;
+  const query = String((opts && opts.query) || '').replace(/\s+/g, ' ').trim();
+  const areaStr = String((opts && opts.areaStr) || '').trim();
+  const qLower = query.toLowerCase();
+  const qTokens = qLower.split(/[\s,;:|]+/).filter(t => t.length >= 2);
+  const aVariants = [];
+  if (areaStr){
+    const aTrim = areaStr.trim();
+    aVariants.push(aTrim.toLowerCase());
+    const nVal = toNum(aTrim);
+    if (isFinite(nVal)){
+      aVariants.push(String(nVal).toLowerCase(), nVal.toFixed(2), nVal.toFixed(1));
+      const p4 = pad4(nVal);
+      aVariants.push(p4, p4.replace('.', ','));
+    }
+  }
+  const uniqArea = [...new Set(aVariants.filter(Boolean))];
+  const scoreString = (txtLower) => {
+    if (!txtLower) return 0;
+    let sc = 0;
+    let qHit = false;
+    let aHit = false;
+    if (qLower && txtLower.includes(qLower)){ sc += 12; qHit = true; }
+    else if (qTokens.length){
+      const matched = qTokens.filter(t => txtLower.includes(t)).length;
+      if (matched > 0){
+        sc += Math.round((matched / qTokens.length) * 8);
+        if (matched >= Math.ceil(qTokens.length * 0.6)) qHit = true;
+      }
+    }
+    if (uniqArea.some(av => txtLower.includes(av))){ sc += 10; aHit = true; }
+    if (qHit && aHit) sc += 14;
+    return sc;
+  };
+
+  let bestPage = 1;
+  let boxes = [];
+  let matchedText = '';
+  const pagesMeta = Array.isArray(entry.pageMeta) ? entry.pageMeta : [];
+  if (pagesMeta.length){
+    let bestScore = 0;
+    let bestRows = [];
+    for (const pm of pagesMeta){
+      const items = (pm && Array.isArray(pm.items)) ? pm.items : [];
+      const rowMap = [];
+      for (const it of items){
+        const y = Number(it.y) || 0;
+        let grp = rowMap.find(r => Math.abs(r.y - y) <= 4.5);
+        if (!grp){
+          grp = { y, items: [] };
+          rowMap.push(grp);
+        }
+        grp.items.push(it);
+      }
+      for (const grp of rowMap){
+        grp.items.sort((a, b) => a.x - b.x);
+        const rowStr = grp.items.map(i => i.str).join(' ').replace(/\s+/g, ' ').trim();
+        const sc = scoreString(rowStr.toLowerCase());
+        if (sc > 0){
+          if (sc > bestScore){
+            bestScore = sc;
+            bestPage = pm.page || 1;
+            bestRows = [{ page: bestPage, items: grp.items, str: rowStr, sc }];
+          } else if (sc === bestScore && (pm.page || 1) === bestPage && bestRows.length < 4){
+            bestRows.push({ page: bestPage, items: grp.items, str: rowStr, sc });
+          }
+        }
+      }
+    }
+    if (bestRows.length){
+      matchedText = bestRows[0].str;
+      boxes = bestRows.map(r => {
+        const minX = Math.min(...r.items.map(i => i.x));
+        const minY = Math.min(...r.items.map(i => i.y));
+        const maxX = Math.max(...r.items.map(i => i.x + (i.w || 12)));
+        const maxY = Math.max(...r.items.map(i => i.y + (i.h || 10)));
+        return {
+          x: minX - 3,
+          y: minY - 2,
+          w: Math.max(18, (maxX - minX) + 6),
+          h: Math.max(11, (maxY - minY) + 4),
+          str: r.str
+        };
+      });
+    }
+  }
+
+  const rawLines = String(entry.rawText || '').split(/\r?\n/);
+  const scoredLines = [];
+  let maxLineSc = 0;
+  rawLines.forEach((ln, idx) => {
+    const sc = scoreString(String(ln || '').toLowerCase());
+    if (sc > 0){
+      if (sc > maxLineSc) maxLineSc = sc;
+      scoredLines.push({ idx, sc, ln });
+    }
+  });
+  const lineIndices = maxLineSc > 0
+    ? scoredLines.filter(x => x.sc >= Math.max(4, maxLineSc - 4)).slice(0, 12).map(x => x.idx)
+    : [];
+  if (!matchedText && lineIndices.length) matchedText = rawLines[lineIndices[0]] || '';
+
+  return {
+    kind: (entry.kind === 'pdf' && pagesMeta.length) ? 'pdf' : 'text',
+    page: bestPage,
+    totalPages: pagesMeta.length || Number(entry.pages) || 1,
+    boxes,
+    lineIndices,
+    matchedText
+  };
+}
+
+async function renderPdfHighlightPage(entry, hlState, bodyEl){
+  if (!entry || !entry.pdfBytes || typeof pdfjsLib === 'undefined'){
+    bodyEl.append(h('div', { class: 'pdf-pane-empty' }, 'Data biner PDF tidak tersedia untuk sorotan visual. Gunakan tampilan Teks atau Unggah Ulang PDF.'));
+    return;
+  }
+  const wrap = h('div', { class: 'pdf-hl-wrap' },
+    h('div', { class: 'small muted', style: 'padding:20px' }, '⏳ Merender halaman PDF dengan tanda sorotan…')
+  );
+  bodyEl.append(wrap);
+  try {
+    if (!pdfjsLib.GlobalWorkerOptions.workerSrc){
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+    const doc = await pdfjsLib.getDocument({ data: entry.pdfBytes.slice() }).promise;
+    const totalPages = doc.numPages || 1;
+    const pageNum = Math.max(1, Math.min(totalPages, Number(hlState.page) || 1));
+    const pg = await doc.getPage(pageNum);
+    const vp1 = pg.getViewport({ scale: 1 });
+    const availW = Math.max(320, (bodyEl.clientWidth || 540) - 34);
+    const scale = Math.min(1.65, Math.max(0.8, availW / Math.max(200, vp1.width)));
+    const viewport = pg.getViewport({ scale });
+
+    const stage = h('div', { class: 'pdf-hl-stage' });
+    const canvas = document.createElement('canvas');
+    canvas.className = 'pdf-hl-canvas';
+    canvas.width = Math.round(viewport.width);
+    canvas.height = Math.round(viewport.height);
+    stage.style.width = canvas.width + 'px';
+    stage.style.height = canvas.height + 'px';
+    stage.append(canvas);
+
+    await pg.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+
+    const match = hlState.match;
+    const pageBoxes = (match && match.page === pageNum && Array.isArray(match.boxes)) ? match.boxes : [];
+    let firstBoxEl = null;
+    pageBoxes.forEach((b, idx) => {
+      const rect = viewport.convertToViewportRectangle([b.x, b.y, b.x + b.w, b.y + b.h]);
+      const left = Math.max(0, Math.min(rect[0], rect[2]));
+      const top = Math.max(0, Math.min(rect[1], rect[3]));
+      const width = Math.max(12, Math.abs(rect[2] - rect[0]));
+      const height = Math.max(12, Math.abs(rect[3] - rect[1]));
+      const boxEl = h('div', {
+        class: 'pdf-hl-box',
+        style: `left:${left.toFixed(1)}px;top:${top.toFixed(1)}px;width:${width.toFixed(1)}px;height:${height.toFixed(1)}px;`
+      }, idx === 0 && hlState.label ? h('span', { class: 'pdf-hl-badge' }, hlState.label) : null);
+      if (!firstBoxEl) firstBoxEl = boxEl;
+      stage.append(boxEl);
+    });
+
+    wrap.innerHTML = '';
+    if (!pageBoxes.length){
+      wrap.append(h('div', { class: 'small muted' },
+        hlState.query
+          ? `Teks "${hlState.query}" tidak berada di halaman ${pageNum}. Gunakan tombol ◀ / ▶ di atas atau klik "Tampilan Teks".`
+          : `Menampilkan halaman ${pageNum} dari ${totalPages}.`
+      ));
+    }
+    wrap.append(stage);
+    if (firstBoxEl && typeof firstBoxEl.scrollIntoView === 'function'){
+      setTimeout(() => { try { firstBoxEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (_){} }, 40);
+    }
+  } catch (err){
+    wrap.innerHTML = '';
+    wrap.append(h('div', { class: 'pdf-pane-empty' }, 'Gagal merender kanvas PDF (' + (err && err.message ? err.message : String(err)) + '). Coba beralih ke Tampilan Teks.'));
+  }
 }
 
 function syncPdfPreviewBtns(){
@@ -6440,13 +6865,14 @@ function renderPdfPreviewPane(){
   if (!PDF_PREVIEW.active) return;
 
   const isDrive = PDF_PREVIEW.mode === 'drive' && !!PDF_PREVIEW.driveId;
-  const entry = isDrive ? null : findPdfEntry(PDF_PREVIEW.fileName, PDF_PREVIEW.role);
+  const hl = (!isDrive && PDF_PREVIEW.highlight) ? PDF_PREVIEW.highlight : null;
+  const entry = isDrive ? null : (hl ? findFileEntryAny(PDF_PREVIEW.fileName, PDF_PREVIEW.role) : findPdfEntry(PDF_PREVIEW.fileName, PDF_PREVIEW.role));
   if (entry){
     PDF_PREVIEW.entryId = entry.id || '';
     PDF_PREVIEW.fileName = entry.name || PDF_PREVIEW.fileName;
     if (!PDF_PREVIEW.role && entry.role) PDF_PREVIEW.role = entry.role;
   }
-  const activeName = isDrive ? (PDF_PREVIEW.fileName || 'Dokumen CoA WS') : (entry ? entry.name : (PDF_PREVIEW.fileName || 'Pratinjau PDF'));
+  const activeName = isDrive ? (PDF_PREVIEW.fileName || 'Dokumen CoA WS') : (entry ? entry.name : (PDF_PREVIEW.fileName || 'Pratinjau Sumber'));
   const activeRole = isDrive ? '' : ((entry && entry.role) || PDF_PREVIEW.role || '');
   const allPdfs = getAllPdfEntries();
 
@@ -6530,6 +6956,72 @@ function renderPdfPreviewPane(){
       title: 'Pratinjau CoA: ' + activeName
     });
     body.append(frameEl);
+  } else if (hl && entry){
+    const canCanvas = Boolean(entry.kind === 'pdf' && entry.pdfBytes && typeof pdfjsLib !== 'undefined');
+    const viewMode = hl.viewMode || (canCanvas ? 'highlight' : 'text');
+    const totalPages = Number((hl.match && hl.match.totalPages) || entry.pages || 1);
+    const curPage = Math.max(1, Math.min(totalPages, Number(hl.page) || 1));
+
+    const tb = h('div', { class: 'pdf-hl-toolbar' },
+      h('div', { class: 'pdf-hl-toolbar-info' },
+        h('span', null, '🔍'),
+        (hl.query || hl.areaStr)
+          ? h('span', { class: 'pdf-hl-query', title: hl.query || hl.areaStr }, hl.query || hl.areaStr)
+          : null,
+        hl.reason ? h('span', { class: 'muted' }, hl.reason) : null
+      ),
+      h('div', { class: 'pdf-hl-toolbar-nav' },
+        (viewMode === 'highlight' && canCanvas && totalPages > 1) ? [
+          h('button', {
+            type: 'button', class: 'btn btn-sm', disabled: curPage <= 1 ? true : null,
+            onclick: () => { hl.page = Math.max(1, curPage - 1); renderPdfPreviewPane(); }
+          }, '◀'),
+          h('span', { class: 'small', style: 'font-weight:600;padding:0 4px' }, `Hal ${curPage}/${totalPages}`),
+          h('button', {
+            type: 'button', class: 'btn btn-sm', disabled: curPage >= totalPages ? true : null,
+            onclick: () => { hl.page = Math.min(totalPages, curPage + 1); renderPdfPreviewPane(); }
+          }, '▶')
+        ] : null,
+        (canCanvas && entry.rawText) ? h('button', {
+          type: 'button', class: 'btn btn-sm',
+          onclick: () => { hl.viewMode = (viewMode === 'text' ? 'highlight' : 'text'); renderPdfPreviewPane(); }
+        }, viewMode === 'text' ? 'Tampilan PDF Bertanda' : 'Tampilan Teks') : null,
+        entry.blobUrl ? h('button', {
+          type: 'button', class: 'btn btn-sm',
+          onclick: () => { hl.viewMode = (viewMode === 'iframe' ? (canCanvas ? 'highlight' : 'text') : 'iframe'); renderPdfPreviewPane(); }
+        }, viewMode === 'iframe' ? 'Kembali ke Sorotan' : 'Iframe Normal') : null
+      )
+    );
+    body.append(tb);
+
+    if (viewMode === 'iframe' && entry.blobUrl){
+      frameEl = h('iframe', {
+        class: 'pdf-pane-frame',
+        src: entry.blobUrl + `#page=${curPage}&navpanes=0&view=FitH`,
+        title: 'Pratinjau PDF: ' + activeName
+      });
+      body.append(frameEl);
+    } else if (viewMode === 'highlight' && canCanvas){
+      renderPdfHighlightPage(entry, hl, body);
+    } else {
+      const lines = String(entry.rawText || '').split(/\r?\n/);
+      const hlSet = new Set((hl.match && Array.isArray(hl.match.lineIndices)) ? hl.match.lineIndices : []);
+      let firstHlEl = null;
+      const srcWrap = h('div', { class: 'raw-src-wrap' });
+      lines.forEach((ln, idx) => {
+        const isHl = hlSet.has(idx);
+        const rowEl = h('div', { class: 'raw-src-line' + (isHl ? ' is-hl' : ''), 'data-line': String(idx + 1) },
+          h('span', { class: 'raw-src-ln' }, String(idx + 1)),
+          h('span', null, ln || ' ')
+        );
+        if (isHl && !firstHlEl) firstHlEl = rowEl;
+        srcWrap.append(rowEl);
+      });
+      body.append(srcWrap);
+      if (firstHlEl && typeof firstHlEl.scrollIntoView === 'function'){
+        setTimeout(() => { try { firstHlEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (_){} }, 30);
+      }
+    }
   } else if (entry && entry.blobUrl){
     frameEl = h('iframe', {
       class: 'pdf-pane-frame',
@@ -6553,10 +7045,37 @@ function openPdfPreview(fileName, role){
   PDF_PREVIEW.active = true;
   PDF_PREVIEW.mode = 'local';
   PDF_PREVIEW.driveId = '';
+  PDF_PREVIEW.highlight = null;
   PDF_PREVIEW.badge = 'PDF Sumber';
   PDF_PREVIEW.fileName = entry ? entry.name : String(fileName || '').trim();
   PDF_PREVIEW.role = entry ? (entry.role || role || '') : (role || '');
   PDF_PREVIEW.entryId = entry ? (entry.id || '') : '';
+  if (typeof document !== 'undefined' && document.body && document.body.classList){
+    document.body.classList.add('has-pdf-preview');
+  }
+  renderPdfPreviewPane();
+  syncPdfPreviewBtns();
+}
+
+function openSourceHighlightPreview(fileName, role, opts = {}){
+  const entry = findFileEntryAny(fileName, role);
+  const match = entry ? findSourceHighlight(entry, opts) : null;
+  PDF_PREVIEW.active = true;
+  PDF_PREVIEW.mode = 'local';
+  PDF_PREVIEW.driveId = '';
+  PDF_PREVIEW.badge = 'Sorotan Sumber';
+  PDF_PREVIEW.fileName = entry ? entry.name : String(fileName || '').trim();
+  PDF_PREVIEW.role = entry ? (entry.role || role || '') : (role || '');
+  PDF_PREVIEW.entryId = entry ? (entry.id || '') : '';
+  PDF_PREVIEW.highlight = {
+    query: String(opts.query || '').trim(),
+    areaStr: String(opts.areaStr || '').trim(),
+    label: String(opts.label || 'Bagian Bermasalah').trim(),
+    reason: String(opts.reason || '').trim(),
+    page: Number(opts.page || (match && match.page) || 1),
+    viewMode: opts.viewMode || '',
+    match
+  };
   if (typeof document !== 'undefined' && document.body && document.body.classList){
     document.body.classList.add('has-pdf-preview');
   }
@@ -6574,6 +7093,7 @@ function openDrivePdfPreview(driveId, fileName, badge = 'CoA WS'){
   PDF_PREVIEW.active = true;
   PDF_PREVIEW.mode = 'drive';
   PDF_PREVIEW.driveId = cleanId;
+  PDF_PREVIEW.highlight = null;
   PDF_PREVIEW.fileName = String(fileName || 'Dokumen CoA WS').trim();
   PDF_PREVIEW.badge = badge || 'CoA WS';
   PDF_PREVIEW.role = '';
@@ -6590,6 +7110,7 @@ function closePdfPreview(){
   PDF_PREVIEW.mode = 'local';
   PDF_PREVIEW.fileName = '';
   PDF_PREVIEW.driveId = '';
+  PDF_PREVIEW.highlight = null;
   PDF_PREVIEW.role = '';
   PDF_PREVIEW.entryId = '';
   if (typeof document !== 'undefined' && document.body && document.body.classList){
@@ -14329,10 +14850,12 @@ async function handleAutoResolveWithAI(unassignedList, opts = {}){
   if (_aiInFlight && !Array.isArray(unassignedList)) return _aiInFlight;
   const runTask = async () => {
     const ctx = _activeModalAiCtx;
+    const userHint = String(opts.userHint || '').trim().slice(0, 1000);
     const list = Array.isArray(unassignedList) && unassignedList.length
       ? unassignedList
       : (ctx ? ctx.pending.prefixGroups.flatMap(g => g.items) : []);
     const hasHolisticIssues = Boolean(ctx && (
+      userHint ||
       (Array.isArray(ctx.pending.mediaIssues) && ctx.pending.mediaIssues.length > 0) ||
       (Array.isArray(ctx.pending.conflictGroups) && ctx.pending.conflictGroups.length > 0)
     ));
@@ -14343,13 +14866,15 @@ async function handleAutoResolveWithAI(unassignedList, opts = {}){
     }
 
     if (ctx){
-      ctx.setBusy(true, opts.isAuto
-        ? '⏳ AI Gemini sedang menganalisis konteks nama file, kode batch, media & potensi konflik palsu…'
-        : '⏳ AI Gemini sedang menganalisis & merapikan seluruh anomali…');
+      ctx.setBusy(true, userHint
+        ? '⏳ AI Gemini sedang memproses ulang sesuai petunjuk Anda…'
+        : (opts.isAuto
+          ? '⏳ AI Gemini sedang menganalisis konteks nama file, kode batch, media & potensi konflik palsu…'
+          : '⏳ AI Gemini sedang menganalisis & merapikan seluruh anomali…'));
     }
 
     try {
-      // Jika hanya daftar nama unassigned eksplisit (tanpa mediaIssues / conflictGroups), gunakan jalur cepat resolve_samples_ai
+      // Jika hanya daftar nama unassigned eksplisit (tanpa mediaIssues / conflictGroups / userHint), gunakan jalur cepat resolve_samples_ai
       if (!hasHolisticIssues || Array.isArray(unassignedList)){
         const uniqueNames = [];
         const seenNames = new Set();
@@ -14364,20 +14889,58 @@ async function handleAutoResolveWithAI(unassignedList, opts = {}){
         return sampleRes;
       }
 
-      // Supervisor Parser menyeluruh (Media Non-Standar + Pola Nama + Audit Konflik Palsu dari Nama File)
+      // Jika pengguna memberi petunjuk tentang struktur tabel/kanal/ISTD/panjang gelombang & ada bentrok 1 file, baca ulang tabel via parse_raw_table_ai terlebih dahulu
+      let activePending = ctx ? ctx.pending : null;
+      let reParsedCount = 0;
+      if (userHint && activePending && Array.isArray(activePending.conflictGroups)){
+        const wantsTableResplit = /\b(compound|kanal|channel|zat|puncak|peak|peaks|istd|internal\s*std|wavelength|panjang\s*gelombang|signal|pisah|ekstrak|fdc|kolom|nm|vwd|dad|mwd|abaikan|ambil)\b/i.test(userHint);
+        if (wantsTableResplit){
+          const seenSrc = new Set();
+          for (const cg of activePending.conflictGroups){
+            if (!cg || !Array.isArray(cg.sources) || cg.sources.length !== 1) continue;
+            const s = cg.sources[0];
+            const sk = (cg.role || '') + '::' + (s && s.file ? s.file : '');
+            if (!s || !s.file || seenSrc.has(sk)) continue;
+            seenSrc.add(sk);
+            const entry = findFileEntryAny(s.file, cg.role);
+            if (!entry) continue;
+            const ok = await tryAiTableFallback(entry, () => {
+              if (ctx) ctx.setBusy(true, `⏳ Membaca ulang tabel "${s.file}" sesuai petunjuk Anda…`);
+            }, { force: true, userHint });
+            if (ok) reParsedCount++;
+          }
+          if (reParsedCount > 0){
+            S.manualStdMapping = {};
+            S.stdMappingByFile = {};
+            S.splitSharedMap = {};
+            rebuild();
+            const nextPending = analyzePendingResolutions();
+            if (!nextPending.hasIssues){
+              S.aiAutoResolvedBanner = `AI berhasil membaca ulang ${reParsedCount} file sesuai petunjuk Anda tanpa konflik tersisa.`;
+              S.lastSkippedSig = '';
+              closeResModal();
+              go(2, { skipResolver: true });
+              return [];
+            }
+            activePending = nextPending;
+          }
+        }
+      }
+
+      // Supervisor Parser menyeluruh (Media Non-Standar + Pola Nama + Audit Konflik Palsu dari Nama File + Petunjuk Analis)
       const auditPayload = {
-        mediaIssues: (ctx.pending.mediaIssues || []).map(mi => ({
+        mediaIssues: ((activePending && activePending.mediaIssues) || []).map(mi => ({
           mId: mi.mId,
           files: (mi.files || []).slice(0, 30),
           sampleExamples: (mi.sampleExamples || []).slice(0, 18)
         })),
-        prefixGroups: (ctx.pending.prefixGroups || []).filter(pg => !pg.isCtrl).map(pg => ({
+        prefixGroups: ((activePending && activePending.prefixGroups) || []).filter(pg => !pg.isCtrl).map(pg => ({
           groupKey: pg.groupKey,
           role: pg.role,
           files: (pg.files || []).slice(0, 15),
           names: [...new Set((pg.items || []).map(it => it.name))].slice(0, 20)
         })),
-        conflictGroups: (ctx.pending.conflictGroups || []).map(cg => ({
+        conflictGroups: ((activePending && activePending.conflictGroups) || []).map(cg => ({
           groupKey: cg.groupKey,
           mId: cg.mId,
           role: cg.role,
@@ -14392,10 +14955,11 @@ async function handleAutoResolveWithAI(unassignedList, opts = {}){
           }))
         }))
       };
+      if (userHint) auditPayload.userHint = userHint;
 
       const auditRes = await callGoogleScriptTool('audit_resolutions_ai', auditPayload);
       if (ctx && typeof ctx.applyAudit === 'function'){
-        await ctx.applyAudit(auditRes, opts);
+        await ctx.applyAudit(auditRes, { ...opts, userHint, updatedPending: reParsedCount > 0 ? activePending : null });
       }
       return Array.isArray(auditRes && auditRes.rowOverrides) ? auditRes.rowOverrides : auditRes;
     } catch (err){
@@ -14487,6 +15051,9 @@ function openPreStep2Modal(pending, modalOpts = {}){
   const aiOverridesDraft = {};
   let aiBusy = false;
   let aiStatus = null;
+  let clarificationQuestions = Array.isArray(modalOpts.clarificationQuestions) ? modalOpts.clarificationQuestions : [];
+  let userHintText = String(modalOpts.userHint || '');
+  let saveHintToKamus = Boolean(modalOpts.saveHintToKamus);
 
   _activeModalAiCtx = {
     pending,
@@ -14499,7 +15066,7 @@ function openPreStep2Modal(pending, modalOpts = {}){
       aiStatus = { kind, msg };
       renderModal();
     },
-    applyMedia(mediaArr){
+    applyMedia(mediaArr, saveToKamus){
       if (!Array.isArray(mediaArr)) return 0;
       let count = 0;
       mediaArr.forEach(item => {
@@ -14510,11 +15077,17 @@ function openPreStep2Modal(pending, modalOpts = {}){
         const tgt = item.targetMedia === '__keep__' ? '__keep__' : normMedium(item.targetMedia);
         if (tgt && tgt !== '__keep__' && allMedChoices.includes(tgt)){
           st.target = tgt;
-          st.savePerm = true;
+          if (saveToKamus === true) st.savePerm = true;
+          else if (saveToKamus === false) st.savePerm = false;
           if (item.reason) st.aiReason = String(item.reason).trim();
+          if (saveToKamus === true){
+            S.mediaAliases = S.mediaAliases || {};
+            S.mediaAliases[normMediaAliasKey(orig)] = tgt;
+          }
           count++;
         }
       });
+      if (count > 0 && saveToKamus === true) saveAliasesToStorage();
       if (count > 0) renderModal();
       return count;
     },
@@ -14525,6 +15098,9 @@ function openPreStep2Modal(pending, modalOpts = {}){
       const mediaFixes = Array.isArray(auditObj.mediaFixes) ? auditObj.mediaFixes : [];
       const conflictFixes = Array.isArray(auditObj.conflictFixes) ? auditObj.conflictFixes : [];
       const summaryTxt = String(auditObj.summary || '').trim();
+      clarificationQuestions = Array.isArray(auditObj.clarificationQuestions) ? auditObj.clarificationQuestions : [];
+      if (typeof opts.userHint === 'string') userHintText = opts.userHint;
+      if (typeof opts.saveToKamus === 'boolean') saveHintToKamus = opts.saveToKamus;
 
       // 1. Jika AI menemukan kesalahan klasifikasi level file (misal batch MD3492 terbaca media / konflik palsu lintas media di nama file),
       // terapkan ke S.sessionFileOverrides, rebuild model, dan periksa apakah seluruh masalah palsu sudah hilang!
@@ -14567,7 +15143,10 @@ function openPreStep2Modal(pending, modalOpts = {}){
         appliedStructural++;
       });
 
-      if (appliedStructural > 0){
+      if (appliedStructural > 0 || opts.updatedPending){
+        if (opts.saveToKamus === true && mediaFixes.length){
+          this.applyMedia(mediaFixes, true);
+        }
         S.manualStdMapping = {};
         S.stdMappingByFile = {};
         S.splitSharedMap = {};
@@ -14580,7 +15159,7 @@ function openPreStep2Modal(pending, modalOpts = {}){
           go(2, { skipResolver: true });
           return appliedStructural;
         }
-        if (nextPending.sig !== pending.sig){
+        if (nextPending.sig !== pending.sig || opts.updatedPending){
           openPreStep2Modal(nextPending, {
             skipAutoAi: true,
             initialAiStatus: {
@@ -14589,14 +15168,36 @@ function openPreStep2Modal(pending, modalOpts = {}){
             },
             conflictFixes,
             mediaFixes,
-            rowOverrides: rowOvs
+            rowOverrides: rowOvs,
+            clarificationQuestions,
+            userHint: userHintText,
+            saveHintToKamus
           });
           return appliedStructural;
         }
       }
 
-      if (mediaFixes.length) this.applyMedia(mediaFixes);
+      if (mediaFixes.length) this.applyMedia(mediaFixes, Boolean(opts.saveToKamus));
       if (rowOvs.length) this.apply(rowOvs);
+      if (opts.saveToKamus && rowOvs.length){
+        S.prefixAliases = S.prefixAliases || {};
+        pending.prefixGroups.forEach(pg => {
+          const st = prefixDraft[pg.groupKey];
+          if (!st || !pg.prefixKey) return;
+          const touched = pg.items.some(it => aiOverridesDraft[(pg.role || 'test') + '::' + String(it.name || '').replace(/\s+/g, ' ').trim()]);
+          if (!touched) return;
+          st.savePerm = true;
+          const medVal = st.medium === '__custom__' ? normMedium(st.customMedium) : st.medium;
+          S.prefixAliases[pg.prefixKey] = {
+            action: st.action,
+            batch: st.batch ? st.batch.trim() : '',
+            medium: st.action === 'ignore' ? '' : (medVal || ''),
+            product: st.product ? st.product.trim() : '',
+            prefix: pg.prefixKey
+          };
+        });
+        saveAliasesToStorage();
+      }
       conflictFixes.forEach(cf => {
         const st = cf && conflictDraft[cf.groupKey];
         if (!st) return;
@@ -14759,6 +15360,221 @@ function openPreStep2Modal(pending, modalOpts = {}){
       }, aiStatus.msg));
     }
     if (activeTab === 'resolve'){
+      // Lapisan 2: Kotak "Beri Petunjuk ke AI"
+      const buildAiHintBox = () => {
+        const ta = h('textarea', {
+          id: 'aiUserHintInput',
+          placeholder: 'Contoh: File ini punya 2 puncak (Amlodipine & ISTD), abaikan puncak ISTD — atau: Semua baris E01 di media 4,5 adalah Uji Batch 26A.',
+          oninput: e => { userHintText = e.target.value; }
+        }, userHintText);
+        ta.value = userHintText;
+        const chkKamus = h('input', {
+          type: 'checkbox',
+          id: 'aiHintSaveKamus',
+          checked: saveHintToKamus,
+          onchange: e => { saveHintToKamus = e.target.checked; }
+        });
+        chkKamus.checked = Boolean(saveHintToKamus);
+        const applyHintBtn = h('button', {
+          type: 'button',
+          id: 'aiApplyHintBtn',
+          class: 'btn primary btn-sm',
+          disabled: aiBusy ? true : null,
+          onclick: () => {
+            const cleanHint = String(userHintText || '').trim();
+            if (!cleanHint){
+              aiStatus = { kind: 'info', msg: 'Ketik petunjuk singkat terlebih dahulu agar AI memahami kondisi file Anda.' };
+              renderModal();
+              setTimeout(() => { const el = document.getElementById('aiUserHintInput'); if (el) el.focus(); }, 20);
+              return;
+            }
+            handleAutoResolveWithAI(undefined, { userHint: cleanHint, saveToKamus: Boolean(saveHintToKamus) });
+          }
+        }, aiBusy ? '⏳ Memproses Petunjuk…' : '✨ Terapkan Petunjuk via AI');
+
+        return h('div', { id: 'aiUserHintBox', class: 'ai-hint-box' },
+          h('div', { class: 'ai-hint-head' },
+            h('b', { style: 'font-size:12.5px;color:var(--fg)' }, '💬 Beri Petunjuk ke AI (Opsional)'),
+            h('span', { class: 'small muted' }, 'Jelaskan kondisi unik file Anda bila parser masih ragu')
+          ),
+          h('div', { class: 'ai-hint-row' }, ta),
+          h('div', { class: 'ai-hint-foot' },
+            h('label', { class: 'res-check', style: 'margin:0' },
+              chkKamus,
+              h('span', { class: 'res-check-text' }, 'Simpan aturan awalan/media ke Kamus (untuk upload berikutnya)')
+            ),
+            applyHintBtn
+          )
+        );
+      };
+
+      // Lapisan 1: Pertanyaan Klarifikasi Spesifik + Tunjukkan di PDF/CSV
+      const buildClarificationCards = () => {
+        const cards = [];
+        if (Array.isArray(clarificationQuestions) && clarificationQuestions.length){
+          clarificationQuestions.slice(0, 4).forEach((q, qIdx) => {
+            if (!q || !q.question) return;
+            const opts = Array.isArray(q.suggestedOptions) ? q.suggestedOptions.filter(Boolean).slice(0, 4) : [];
+            const fn = String(q.file || '').trim();
+            const smp = String(q.sampleExample || '').trim();
+            const showSrcBtn = fn ? h('button', {
+              type: 'button',
+              class: 'pdf-preview-btn is-xs',
+              'data-clarify-src': fn,
+              onclick: () => openSourceHighlightPreview(fn, '', {
+                query: smp || fn,
+                label: q.issueType || 'Lokasi Anomali',
+                reason: q.question
+              })
+            }, '🔍 Tunjukkan di PDF/CSV') : null;
+
+            cards.push(h('div', { class: 'clarify-card', 'data-clarify-idx': String(qIdx) },
+              h('div', { class: 'clarify-head' },
+                h('div', { style: 'display:flex;align-items:center;gap:6px;flex-wrap:wrap' },
+                  h('span', { class: 'badge warn small' }, q.issueType || 'Klarifikasi AI'),
+                  fn ? h('span', { class: 'small muted' }, fn) : null
+                ),
+                showSrcBtn
+              ),
+              h('div', { class: 'clarify-q' }, q.question),
+              smp ? h('div', { class: 'clarify-meta' }, 'Baris/contoh terkait: ', h('code', null, smp)) : null,
+              opts.length ? h('div', { class: 'clarify-actions' },
+                opts.map(opt => h('button', {
+                  type: 'button',
+                  class: 'btn btn-sm',
+                  disabled: aiBusy ? true : null,
+                  onclick: () => {
+                    const hintMsg = (fn ? `Pada file "${fn}": ` : '') + opt;
+                    userHintText = hintMsg;
+                    handleAutoResolveWithAI(undefined, { userHint: hintMsg, saveToKamus: Boolean(saveHintToKamus) });
+                  }
+                }, opt))
+              ) : null
+            ));
+          });
+        } else if (!aiBusy){
+          // Pertanyaan diagnostik otomatis untuk kendala yang masih ragu/menggantung
+          (pending.conflictGroups || []).filter(cg => cg.sources.length === 1).slice(0, 2).forEach(cg => {
+            const fn = cg.sources[0].file;
+            const firstItem = cg.items[0];
+            const firstCand = firstItem && firstItem.candidates && firstItem.candidates[0];
+            const smpName = firstCand ? firstCand.name : '';
+            const areaTxt = firstCand ? pad4(firstCand.area) : '';
+            cards.push(h('div', { class: 'clarify-card' },
+              h('div', { class: 'clarify-head' },
+                h('div', { style: 'display:flex;align-items:center;gap:6px;flex-wrap:wrap' },
+                  h('span', { class: 'badge warn small' }, 'Bentrok 1 File'),
+                  h('span', { class: 'small muted' }, fn)
+                ),
+                h('button', {
+                  type: 'button',
+                  class: 'pdf-preview-btn is-xs',
+                  'data-clarify-src': fn,
+                  onclick: () => openSourceHighlightPreview(fn, cg.role, {
+                    query: smpName,
+                    areaStr: areaTxt,
+                    label: 'Titik Bentrok',
+                    reason: `${cg.items.length} titik bentrok di ${fn}`
+                  })
+                }, '🔍 Tunjukkan di PDF/CSV')
+              ),
+              h('div', { class: 'clarify-q' }, `Di file "${fn}", titik waktu/vessel bentrok (${cg.items.length} titik). Apakah file ini punya lebih dari 1 senyawa/panjang gelombang (FDC/ISTD), atau re-injeksi?`),
+              smpName ? h('div', { class: 'clarify-meta' }, 'Contoh baris bentrok: ', h('code', null, `${smpName} (Area ${areaTxt})`)) : null,
+              h('div', { class: 'clarify-actions' },
+                h('button', {
+                  type: 'button', class: 'btn btn-sm',
+                  onclick: () => { if (conflictDraft[cg.groupKey]) conflictDraft[cg.groupKey].mode = 'last'; renderModal(); }
+                }, 'Re-injeksi (ambil injeksi terakhir)'),
+                h('button', {
+                  type: 'button', class: 'btn btn-sm',
+                  onclick: () => {
+                    userHintText = `Pada file "${fn}", pisahkan puncak/kanal senyawa atau panjang gelombang secara terpisah karena bukan duplikat.`;
+                    handleAutoResolveWithAI(undefined, { userHint: userHintText, saveToKamus: Boolean(saveHintToKamus) });
+                  }
+                }, 'Multi-senyawa / 2 panjang gelombang (ekstrak ulang AI)'),
+                h('button', {
+                  type: 'button', class: 'btn btn-sm',
+                  onclick: () => {
+                    userHintText = `Pada file "${fn}", terdapat Internal Standard (ISTD). Abaikan ISTD dan ambil puncak zat aktif utama saja.`;
+                    handleAutoResolveWithAI(undefined, { userHint: userHintText, saveToKamus: Boolean(saveHintToKamus) });
+                  }
+                }, 'Ada ISTD (abaikan ISTD)')
+              )
+            ));
+          });
+
+          (pending.mediaIssues || []).slice(0, 1).forEach(mi => {
+            const fn = mi.files[0] || '';
+            cards.push(h('div', { class: 'clarify-card' },
+              h('div', { class: 'clarify-head' },
+                h('div', { style: 'display:flex;align-items:center;gap:6px;flex-wrap:wrap' },
+                  h('span', { class: 'badge warn small' }, 'Media Asing'),
+                  fn ? h('span', { class: 'small muted' }, fn) : null
+                ),
+                fn ? h('button', {
+                  type: 'button', class: 'pdf-preview-btn is-xs', 'data-clarify-src': fn,
+                  onclick: () => openSourceHighlightPreview(fn, '', {
+                    query: mi.mId,
+                    label: 'Media Non-Standar',
+                    reason: `Nama media "${mi.mId}" tidak baku`
+                  })
+                }, '🔍 Tunjukkan di PDF/CSV') : null
+              ),
+              h('div', { class: 'clarify-q' }, `Media "${mi.mId}" pada ${mi.files.join(', ')} belum dikenali sebagai pH standar. Ini termasuk media pH berapa?`),
+              h('div', { class: 'clarify-actions' },
+                [['1,2', 'pH 1,2'], ['4,5', 'pH 4,5'], ['6,8', 'pH 6,8'], ['Air', 'Air'], ['__keep__', `Biarkan "${mi.mId}"`]].map(([val, lbl]) =>
+                  h('button', {
+                    type: 'button', class: 'btn btn-sm',
+                    onclick: () => { if (mediaDraft[mi.mId]) mediaDraft[mi.mId].target = val; renderModal(); }
+                  }, lbl)
+                )
+              )
+            ));
+          });
+
+          (pending.prefixGroups || []).filter(pg => !pg.isCtrl).slice(0, 1).forEach(pg => {
+            const fn = pg.files[0] || '';
+            const smp = (pg.items[0] && pg.items[0].name) || '';
+            cards.push(h('div', { class: 'clarify-card' },
+              h('div', { class: 'clarify-head' },
+                h('div', { style: 'display:flex;align-items:center;gap:6px;flex-wrap:wrap' },
+                  h('span', { class: 'badge warn small' }, 'Pola Nama Asing'),
+                  fn ? h('span', { class: 'small muted' }, fn) : null
+                ),
+                fn ? h('button', {
+                  type: 'button', class: 'pdf-preview-btn is-xs', 'data-clarify-src': fn,
+                  onclick: () => openSourceHighlightPreview(fn, pg.role, {
+                    query: smp,
+                    label: 'Pola Nama Belum Dikenali',
+                    reason: `Baris "${smp}" belum mengikuti pola SOP`
+                  })
+                }, '🔍 Tunjukkan di PDF/CSV') : null
+              ),
+              h('div', { class: 'clarify-q' }, `Nama baris "${smp}" (awalan "${pg.prefix}") belum cocok format SOP. Kelompok baris ini termasuk apa?`),
+              h('div', { class: 'clarify-actions' },
+                [['sample', 'Sampel Uji'], ['std', 'Standar'], ['ignore', 'Abaikan / Blanko']].map(([act, lbl]) =>
+                  h('button', {
+                    type: 'button', class: 'btn btn-sm',
+                    onclick: () => { if (prefixDraft[pg.groupKey]) prefixDraft[pg.groupKey].action = act; renderModal(); }
+                  }, lbl)
+                )
+              )
+            ));
+          });
+        }
+        if (!cards.length) return null;
+        return h('div', { id: 'clarifyQuestionsBox', class: 'clarify-box' },
+          h('div', { class: 'clarify-box-head' },
+            h('h4', null, '❓ Pertanyaan Klarifikasi Spesifik'),
+            h('span', { class: 'small muted' }, 'Klik jawaban cepat atau cek lokasi persisnya di dokumen sumber')
+          ),
+          cards
+        );
+      };
+
+      const clarifyEl = buildClarificationCards();
+      if (clarifyEl) body.append(clarifyEl);
+      body.append(buildAiHintBox());
       // Seksi 0: Penyatuan Kode Batch Terpotong / Typo dalam 1 File
       if (pending.batchMerges && pending.batchMerges.length){
         const sec = h('div', { class: 'res-sec' },
@@ -15071,6 +15887,19 @@ function openPreStep2Modal(pending, modalOpts = {}){
               cg.sources.length === 1 && cg.sources[0] && cg.sources[0].file
                 ? h('span', { style: 'display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap' },
                     h('span', { class: 'small muted' }, cg.sources[0].file),
+                    h('button', {
+                      type: 'button',
+                      class: 'pdf-preview-btn is-xs',
+                      onclick: () => {
+                        const firstC = cg.items[0] && cg.items[0].candidates && cg.items[0].candidates[0];
+                        openSourceHighlightPreview(cg.sources[0].file, cg.role, {
+                          query: firstC ? firstC.name : '',
+                          areaStr: firstC ? pad4(firstC.area) : '',
+                          label: 'Titik Bentrok',
+                          reason: `${cg.items.length} titik bentrok`
+                        });
+                      }
+                    }, '🔍 Lokasi Sumber'),
                     makePdfPreviewBtn(cg.sources[0].file, cg.role, { label: 'Preview PDF', isXs: true })
                   )
                 : null
@@ -15363,8 +16192,9 @@ function openPreStep2Modal(pending, modalOpts = {}){
     if (prevScroll > 0) body.scrollTop = prevScroll;
   };
 
-  if (modalOpts.initialAiStatus) aiStatus = modalOpts.initialAiStatus;
-  if (Array.isArray(modalOpts.mediaFixes) && modalOpts.mediaFixes.length) _activeModalAiCtx.applyMedia(modalOpts.mediaFixes);
+  if (Array.isArray(modalOpts.mediaFixes) && modalOpts.mediaFixes.length){
+    _activeModalAiCtx.applyMedia(modalOpts.mediaFixes, typeof modalOpts.saveHintToKamus === 'boolean' ? modalOpts.saveHintToKamus : undefined);
+  }
   if (Array.isArray(modalOpts.rowOverrides) && modalOpts.rowOverrides.length) _activeModalAiCtx.apply(modalOpts.rowOverrides);
   if (Array.isArray(modalOpts.conflictFixes)){
     modalOpts.conflictFixes.forEach(cf => {
@@ -15378,6 +16208,7 @@ function openPreStep2Modal(pending, modalOpts = {}){
       if (cf.reason) st.aiReason = String(cf.reason).trim();
     });
   }
+  if (modalOpts.initialAiStatus) aiStatus = modalOpts.initialAiStatus;
 
   renderModal();
 
@@ -15654,7 +16485,7 @@ function init(){
   go(1);
   initConn();
 }
-window.__udt = {S, rebuild, go, handleBeforeUnload, udtAlert, udtConfirm, udtPrompt, restoreStep3DocumentFocus, toggleTheme, isDarkThemeActive, createDefaultSpecialCalc, exportCSV, showTSV, addFilesForRole, textEntry, fileRows, readPdf, verifyAreaTokenInText, tryAiTableFallback, hasSystematicIntraFileConflicts, extractSurfactantFromString, itemsToLines, parsePdfText, parseCaryPdfPages, parseHeaderMeta, extractRunDatesFromText, fmtDateEN, fmtDateRangeEN, getAutoMediaDatesISO, getAutoMediaDateDisplay, getEffectiveMediaDateStr, resolveStdCalcParams, computeStdDisplayStats, extractTimeFromFilename, extractBatchFromFilename, extractBatchAndProductFromPrefix, PDF_PREVIEW, openPdfPreview, openDrivePdfPreview, closePdfPreview, makePdfPreviewBtn, STD_DB, COA_WS_DB, DEFAULT_RS_DB_ID, DEFAULT_WS_DB_ID, DEFAULT_COA_WS_FOLDER_ID, READONLY_SHEET_IDS, parseRsDbValues, parseWsDbValues, findMatchingCoaWs, loadStdDb, loadCoaWsDb, METHOD_DB, METHOD_DB_TITLE, METHOD_DB_TAB, METHOD_DB_HEADERS, parseMethodDbValues, buildMethodDbRowFromState, applyMethodDbItem, assertWritable, getMethodDbId, setMethodDbId, renderCheck, renderParams, renderSpecialCalcSection, renderResults, renderSend, executeExportCommand, formatTabTitle, lineChart, drawChartCanvas, exportPDF, printReportWindow, parseCSV, classifyName, extractMediumFromString, analyzePendingResolutions, openPreStep2Modal, openAliasManagerModal, checkMediumValidation, statusOf, DEFAULT_BACKEND_URL, DEFAULT_GAS_URL, callGoogleScriptTool, openComposioConnect, handleAutoResolveWithAI, applyAiSuggestionsToModal, detectIntraFileBatchMerges, computeCombineAllPlan, getBatchSourceGroups, getBatchUsedStdGroups, buildCalcStdSpec, calcBatchWithStdMapping, calcBatchProfile, evalSimilarityF2, evalMediumSimilarity, evalBootstrapF2, getTwoStageSpec, isMultiApiActive, setActiveApi, withApiContext, withApiContextAsync, getCalcSheetKey, buildTabWrites, formatMultiStdNote, toNum, escHtml, classifyF2Outcome, formatMedLabel, formatMedDesc, tableExportText};
+window.__udt = {S, rebuild, go, handleBeforeUnload, udtAlert, udtConfirm, udtPrompt, restoreStep3DocumentFocus, toggleTheme, isDarkThemeActive, createDefaultSpecialCalc, exportCSV, showTSV, addFilesForRole, textEntry, fileRows, readPdf, verifyAreaTokenInText, tryAiTableFallback, hasSystematicIntraFileConflicts, extractSurfactantFromString, itemsToLines, parsePdfText, parseCaryPdfPages, parseHeaderMeta, extractRunDatesFromText, fmtDateEN, fmtDateRangeEN, getAutoMediaDatesISO, getAutoMediaDateDisplay, getEffectiveMediaDateStr, resolveStdCalcParams, computeStdDisplayStats, extractTimeFromFilename, extractBatchFromFilename, extractBatchAndProductFromPrefix, PDF_PREVIEW, findFileEntryAny, findSourceHighlight, openPdfPreview, openSourceHighlightPreview, openDrivePdfPreview, closePdfPreview, makePdfPreviewBtn, STD_DB, COA_WS_DB, DEFAULT_RS_DB_ID, DEFAULT_WS_DB_ID, DEFAULT_COA_WS_FOLDER_ID, READONLY_SHEET_IDS, parseRsDbValues, parseWsDbValues, findMatchingCoaWs, loadStdDb, loadCoaWsDb, METHOD_DB, METHOD_DB_TITLE, METHOD_DB_TAB, METHOD_DB_HEADERS, parseMethodDbValues, buildMethodDbRowFromState, applyMethodDbItem, assertWritable, getMethodDbId, setMethodDbId, renderCheck, renderParams, renderSpecialCalcSection, renderResults, renderSend, executeExportCommand, formatTabTitle, lineChart, drawChartCanvas, exportPDF, printReportWindow, parseCSV, classifyName, extractMediumFromString, analyzePendingResolutions, openPreStep2Modal, openAliasManagerModal, checkMediumValidation, statusOf, DEFAULT_BACKEND_URL, DEFAULT_GAS_URL, callGoogleScriptTool, openComposioConnect, handleAutoResolveWithAI, applyAiSuggestionsToModal, detectIntraFileBatchMerges, computeCombineAllPlan, getBatchSourceGroups, getBatchUsedStdGroups, buildCalcStdSpec, calcBatchWithStdMapping, calcBatchProfile, evalSimilarityF2, evalMediumSimilarity, evalBootstrapF2, getTwoStageSpec, isMultiApiActive, setActiveApi, withApiContext, withApiContextAsync, getCalcSheetKey, buildTabWrites, formatMultiStdNote, toNum, escHtml, classifyF2Outcome, formatMedLabel, formatMedDesc, tableExportText};
 init();
 </script>
 <div id="resModalRoot"></div>
